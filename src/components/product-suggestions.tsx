@@ -41,7 +41,7 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
       >
         <CarouselContent className="-ml-2">
           {products.map((product, index) => (
-            <CarouselItem key={index} className="pl-2 basis-1/2 sm:basis-1/3 lg:basis-1/4">
+            <CarouselItem key={index} className="pl-2 basis-1/2 md:basis-1/3">
               <div className="p-1 h-full">
                 <Card className="overflow-hidden h-full">
                   <CardContent className="flex flex-col items-center justify-between p-2 h-full">
@@ -63,7 +63,7 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
                     </div>
                     <Button
                       asChild
-                      size="sm"
+                      size="default"
                       className="mt-2 w-full flex-shrink-0"
                       variant="outline"
                     >
