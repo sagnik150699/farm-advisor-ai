@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -359,7 +360,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
                     />
                     <Button
                     variant="outline"
-                    onClick={() => fileInputref.current?.click()}
+                    onClick={() => fileInputRef.current?.click()}
                     disabled={loading}
                     className="flex-shrink-0"
                     >
@@ -401,5 +402,3 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
     </Card>
   );
 }
-
-    
