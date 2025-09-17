@@ -210,7 +210,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             <Button type="submit" size="icon" disabled={followUp.loading || !followUp.question.trim()}>
               {followUp.loading ? <Loader2 className="animate-spin" /> : <Send />}
             </Button>
-            <Button type="button" size="icon" variant={isRecording ? "destructive" : "outline"} onClick={handleVoiceInput} disabled={followUp.loading} aria-label={isRecording ? t('stopRecording') : t('startRecording')}>
+            <Button type="button" size="icon" variant={isRecording ? "destructive" : "outline"} onClick={handleVoiceInput} disabled={followUp.loading} aria-label={isRecording ? t('startRecording') : t('stopRecording')}>
               {isRecording ? <MicOff /> : <Mic />}
             </Button>
           </form>
@@ -277,7 +277,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
            toast({
               variant: 'destructive',
               title: t('error.title'),
-              description: t('geolocationError.description'), // Generic API error
+              description: t('geolocationError.descriptionApi'),
            });
         } finally {
             setLoadingLocation(false);
@@ -285,12 +285,23 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       },
       (error) => {
         console.error("Geolocation Error:", error.message);
+        let description = t('geolocationError.description');
+        if (error.code === error.PERMISSION_DENIED) {
+            description = t('geolocationError.permissionDenied');
+        } else if (error.code === error.TIMEOUT) {
+            description = t('geolocationError.timeout');
+        }
         toast({
           variant: 'destructive',
           title: t('geolocationError.title'),
-          description: t('geolocationError.description'), // More specific error for permissions
+          description: description,
         });
         setLoadingLocation(false);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000, // 10 seconds
+        maximumAge: 0,
       }
     );
   };
