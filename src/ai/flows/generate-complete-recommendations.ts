@@ -10,6 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import type {GenerateOptions} from 'genkit';
 
 const GenerateCompleteRecommendationsInputSchema = z.object({
   soilTestReportDataUri: z
@@ -32,11 +33,7 @@ export async function generateCompleteRecommendations(input: GenerateCompleteRec
   return completeRecommendationsFlow(input);
 }
 
-const completeRecommendationsPrompt = ai.definePrompt({
-    name: 'generateCompleteRecommendationsPrompt',
-    input: { schema: GenerateCompleteRecommendationsInputSchema },
-    output: { schema: GenerateCompleteRecommendationsOutputSchema },
-    prompt: `You are an expert agricultural scientist specializing in soil health and crop management for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations.
+const promptText = `You are an expert agricultural scientist specializing in soil health and crop management for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations.
 
 Analyze the provided soil test report in detail. Based on the report's findings and the user's location, provide the following in a clear, well-structured response:
 
@@ -51,8 +48,7 @@ IMPORTANT: You must respond entirely in the following language: {{{language}}}
 
 Location: {{{location}}}
 Soil Test Report: {{media url=soilTestReportDataUri}}
-`,
-});
+`;
 
 
 const completeRecommendationsFlow = ai.defineFlow(
@@ -67,15 +63,23 @@ const completeRecommendationsFlow = ai.defineFlow(
     },
   },
   async (input) => {
+    const sharedConfig: GenerateOptions = {
+        output: { schema: GenerateCompleteRecommendationsOutputSchema },
+        prompt: promptText,
+        input,
+    };
+    
     let response;
     try {
-        response = await completeRecommendationsPrompt(input, {
-            model: 'googleai/gemini-2.5-pro'
+        response = await ai.generate({
+            model: 'googleai/gemini-2.5-pro',
+            ...sharedConfig
         });
     } catch(e) {
         console.error("Gemini 2.5 Pro failed for generateCompleteRecommendations, falling back to Flash", e);
-        response = await completeRecommendationsPrompt(input, {
-            model: 'googleai/gemini-2.5-flash'
+        response = await ai.generate({
+            model: 'googleai/gemini-2.5-flash',
+            ...sharedConfig
         });
     }
 
