@@ -45,10 +45,8 @@ export default function Home() {
               setLoading={setLoading}
             />
             <CompleteRecommendation form={form}/>
-             <div className="grid gap-6 md:grid-cols-2">
-              <WeatherReport location={location} />
-              <MarketPrices location={location} />
-            </div>
+            <WeatherReport location={location} />
+            <MarketPrices location={location} />
           </div>
           <div className="lg:row-span-2">
             <PestIdentification />
