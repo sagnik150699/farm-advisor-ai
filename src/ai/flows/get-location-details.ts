@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent that gets location and weather details from latitude and longitude.
@@ -63,7 +64,7 @@ const getLocationDetailsFlow = ai.defineFlow(
     },
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, { model: 'googleai/gemini-2.5-flash'});
     return output!;
   }
 );
