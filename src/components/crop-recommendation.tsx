@@ -210,7 +210,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             <Button type="submit" size="icon" disabled={followUp.loading || !followUp.question.trim()}>
               {followUp.loading ? <Loader2 className="animate-spin" /> : <Send />}
             </Button>
-            <Button type="button" size="icon" variant={isRecording ? "destructive" : "outline"} onClick={handleVoiceInput} disabled={followUp.loading} aria-label={isRecording ? t('startRecording') : t('stopRecording')}>
+            <Button type="button" size="icon" variant={isRecording ? "destructive" : "outline"} onClick={handleVoiceInput} disabled={followUp.loading} aria-label={isRecording ? t('stopRecording') : t('startRecording')}>
               {isRecording ? <MicOff /> : <Mic />}
             </Button>
           </form>
@@ -319,7 +319,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         });
       } else {
         // Don't show an error toast if soil guess fails, it's a non-critical enhancement
-        console.error("Failed to guess soil type:", response.error);
+        console.warn("Failed to guess soil type:", response.error);
       }
     } catch (error) {
        console.error("Exception in handleSoilTypeGuess:", error);
@@ -524,3 +524,5 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
     </Card>
   );
 }
+
+    
