@@ -359,7 +359,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
                     />
                     <Button
                     variant="outline"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => fileInputref.current?.click()}
                     disabled={loading}
                     className="flex-shrink-0"
                     >
@@ -401,3 +401,5 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
     </Card>
   );
 }
+
+    
