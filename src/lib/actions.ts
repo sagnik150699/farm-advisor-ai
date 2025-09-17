@@ -9,6 +9,7 @@ import { getMarketPrices, type GetMarketPricesInput } from '@/ai/flows/get-marke
 import { guessSoilType, type GuessSoilTypeInput } from '@/ai/flows/guess-soil-type';
 import { followUpRemedyQuestion, type FollowUpRemedyQuestionInput } from '@/ai/flows/follow-up-remedy-question';
 import { followUpCropQuestion, type FollowUpCropQuestionInput } from '@/ai/flows/follow-up-crop-question';
+import { generateCompleteRecommendations, type GenerateCompleteRecommendationsInput } from '@/ai/flows/generate-complete-recommendations';
 
 
 export async function handleCropRecommendation(input: GenerateCropRecommendationsInput) {
@@ -98,5 +99,15 @@ export async function handleFollowUpCropQuestion(input: FollowUpCropQuestionInpu
   } catch (error) {
     console.error(error);
     return { success: false, error: 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
+  }
+}
+
+export async function handleCompleteRecommendation(input: GenerateCompleteRecommendationsInput) {
+  try {
+    const result = await generateCompleteRecommendations(input);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: 'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.' };
   }
 }
