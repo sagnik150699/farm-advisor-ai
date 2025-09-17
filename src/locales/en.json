@@ -55,7 +55,10 @@
   },
   "geolocationError": {
     "title": "Geolocation Error",
-    "description": "Could not get your location. Please check your browser's site permissions and try again."
+    "description": "Could not get your location. Please check your browser's site permissions and try again.",
+    "permissionDenied": "Location permission was denied. Please enable it in your browser settings.",
+    "timeout": "Could not get location in time. Please try again in an area with a clearer view of the sky.",
+    "descriptionApi": "Could not get location details from the server. Please try again."
   },
   "geolocationNotSupported": {
     "title": "Geolocation Not Supported",
