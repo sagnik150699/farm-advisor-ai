@@ -77,6 +77,10 @@ const completeRecommendationsFlow = ai.defineFlow(
     }
 
     const output = response.output;
-    return output!;
+    if (!output) {
+      throw new Error('No output from prompt');
+    }
+    return output;
   }
 );
+
