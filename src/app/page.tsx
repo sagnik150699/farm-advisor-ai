@@ -9,6 +9,7 @@ import { CropRecommendation } from "@/components/crop-recommendation";
 import { PestIdentification } from "@/components/pest-identification";
 import { WeatherReport } from "@/components/weather-report";
 import { MarketPrices } from "@/components/market-prices";
+import { CompleteRecommendation } from '@/components/complete-recommendation';
 
 const formSchema = z.object({
   location: z.string().min(2, { message: 'Location is required.' }),
@@ -37,21 +38,20 @@ export default function Home() {
       <Header form={form} />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-start">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             <CropRecommendation
               form={form}
               loading={loading}
               setLoading={setLoading}
             />
+            <CompleteRecommendation form={form}/>
+             <div className="grid gap-6 md:grid-cols-2">
+              <WeatherReport location={location} />
+              <MarketPrices location={location} />
+            </div>
           </div>
           <div className="lg:row-span-2">
             <PestIdentification />
-          </div>
-          <div className="lg:col-span-2">
-            <WeatherReport location={location} />
-          </div>
-          <div className="lg:col-span-2">
-            <MarketPrices location={location} />
           </div>
         </div>
       </main>

@@ -130,7 +130,22 @@
     "description": "An error occurred during speech recognition. Please try again."
   },
   "whereToBuy": "Where to Buy",
-  "buyNow": "Buy Now"
+  "buyNow": "Buy Now",
+  "completeRecommendation": {
+    "title": "Complete Agricultural Recommendations",
+    "description": "Upload your soil test report for personalized crop and farming practice advice.",
+    "uploadButton": "Upload Soil Report"
+  },
+  "fileTooLarge": {
+    "title": "File Too Large",
+    "description": "Please upload a file smaller than 4MB."
+  },
+  "noFile": {
+    "title": "No File Selected",
+    "description": "Please select a soil test report to upload."
+  },
+  "noLocation": {
+    "title": "Location Not Set",
+    "description": "Please set your location in the card above before getting a recommendation."
+  }
 }
-
-    
