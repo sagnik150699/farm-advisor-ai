@@ -62,8 +62,17 @@ const getWeatherReportFlow = ai.defineFlow(
       per: 'minute',
     },
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    let response;
+    try {
+      // First, try with the faster model
+      response = await prompt(input, { model: 'googleai/gemini-2.5-flash' });
+    } catch (e) {
+      console.warn("Gemini 2.5 Flash failed for getWeatherReport, falling back to 2.5 Pro", e);
+      // If flash fails, fallback to the more powerful model
+      response = await prompt(input, { model: 'googleai/gemini-2.5-pro' });
+    }
+
+    return response.output!;
   }
 );
