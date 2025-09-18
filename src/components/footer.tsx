@@ -18,7 +18,7 @@ export function Footer() {
           >
             Sagnik Bhattacharya
           </Link>
-          . “Farm Advisor AI”™ All rights reserved.
+          . Farm Advisor AI™ All rights reserved.
         </p>
       </div>
     </footer>
