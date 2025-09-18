@@ -1,6 +1,6 @@
-# Kisan Salahkaar - AI Agricultural Advisor
+# Farm Advisor AI - AI Agricultural Advisor
 
-Kisan Salahkaar is an AI-powered agricultural advisor application designed to assist Indian farmers with their daily farming needs. Built with Next.js, Genkit, and Gemini, this application provides real-time, multilingual support for crop recommendations, pest and disease identification, and market information.
+Farm Advisor AI is an AI-powered agricultural advisor application designed to assist Indian farmers with their daily farming needs. Built with Next.js, Genkit, and Gemini, this application provides real-time, multilingual support for crop recommendations, pest and disease identification, and market information.
 
 ## Live Demo
 

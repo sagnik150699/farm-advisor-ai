@@ -1,8 +1,8 @@
 
-# Prompt for ChatGPT: Create a PowerPoint Presentation for "Kisan Salahkaar"
+# Prompt for ChatGPT: Create a PowerPoint Presentation for "Farm Advisor AI"
 
 ## Your Role
-You are a presentation design and content expert. Your task is to generate the complete text content for a professional 10-slide PowerPoint presentation for the project "Kisan Salahkaar - AI Agricultural Advisor."
+You are a presentation design and content expert. Your task is to generate the complete text content for a professional 10-slide PowerPoint presentation for the project "Farm Advisor AI - AI Agricultural Advisor."
 
 ## Objective
 The goal of this presentation is to showcase the project to a general audience, including potential stakeholders, developers, and users. It should clearly explain the problem it solves, its features, and its technological foundation.
@@ -13,7 +13,7 @@ For each slide, provide a "Title" and "Content" (as bullet points or short parag
 ---
 
 ### **Slide 1: Title Slide**
-*   **Title:** Kisan Salahkaar: AI Agricultural Advisor for Indian Farmers
+*   **Title:** Farm Advisor AI: AI Agricultural Advisor for Indian Farmers
 *   **Content:**
     *   A sub-heading: "Empowering Farmers with Data-Driven Decisions."
     *   Presenter's Name/Team Name: [Your Name/Team Name]
@@ -27,10 +27,10 @@ For each slide, provide a "Title" and "Content" (as bullet points or short parag
     *   **Information Gap:** Lack of access to real-time, localized information for market prices and weather forecasts leads to reduced profitability.
     *   **Language Barrier:** Digital tools are often available only in English, excluding a large portion of the farming community.
 
-### **Slide 3: Our Solution - Introducing Kisan Salahkaar**
-*   **Title:** Our Solution: Kisan Salahkaar
+### **Slide 3: Our Solution - Introducing Farm Advisor AI**
+*   **Title:** Our Solution: Farm Advisor AI
 *   **Content:**
-    *   Kisan Salahkaar is an AI-powered web application designed to be a farmer's personal agricultural assistant.
+    *   Farm Advisor AI is an AI-powered web application designed to be a farmer's personal agricultural assistant.
     *   It provides instant, accessible, and multilingual advice to help farmers make informed decisions, increase yield, and improve profitability.
     *   Accessible on any device with a web browser, designed for low-bandwidth environments.
 
@@ -59,7 +59,7 @@ For each slide, provide a "Title" and "Content" (as bullet points or short parag
     *   **Benefit:** Helps farmers plan daily activities and decide the best time and place to sell their produce.
 
 ### **Slide 7: Technology Stack - How It's Built**
-*   **Title:** The Technology Behind Kisan Salahkaar
+*   **Title:** The Technology Behind Farm Advisor AI
 *   **Content:**
     *   **Framework:** Next.js (App Router) for a fast and modern web experience.
     *   **Generative AI:** Google's Gemini family of models (including Gemini Pro, Flash, and TTS) via the Genkit framework.
@@ -78,7 +78,7 @@ For each slide, provide a "Title" and "Content" (as bullet points or short parag
         *   Promotion of sustainable and informed farming practices.
 
 ### **Slide 9: Future Roadmap**
-*   **Title:** What's Next for Kisan Salahkaar?
+*   **Title:** What's Next for Farm Advisor AI?
 *   **Content:**
     *   **Flutter Mobile App:** Development of a native mobile app for Android and iOS for enhanced performance and offline capabilities.
     *   **Community Forum:** A platform for farmers to connect with each other and with agricultural experts.

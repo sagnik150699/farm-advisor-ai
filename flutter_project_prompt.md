@@ -1,8 +1,9 @@
-# Prompt for Creating "Kisan Salahkaar" Flutter Application
+
+# Prompt for Creating "Farm Advisor AI" Flutter Application
 
 ## 1. Project Overview
 
-You are an expert Flutter developer tasked with creating a mobile application version of the "Kisan Salahkaar" web app. The goal is to build a high-quality, production-ready Flutter app that mirrors the functionality and design of the existing Next.js web application. The mobile app must connect to the same Firebase project to ensure data and AI service consistency.
+You are an expert Flutter developer tasked with creating a mobile application version of the "Farm Advisor AI" web app. The goal is to build a high-quality, production-ready Flutter app that mirrors the functionality and design of the existing Next.js web application. The mobile app must connect to the same Firebase project to ensure data and AI service consistency.
 
 ## 2. Core Features
 

@@ -1,6 +1,6 @@
 
 {
-  "title": "Kisan Salahkaar",
+  "title": "Farm Advisor AI",
   "changeLanguage": "Change language",
   "language": {
     "en": "English",
@@ -14,15 +14,15 @@
     "pa": "ਪੰਜਾਬੀ (Punjabi)"
   },
   "seo": {
-    "title": "Kisan Salahkaar | AI Agricultural Advisor for Indian Farmers",
+    "title": "Farm Advisor AI | AI Agricultural Advisor for Indian Farmers",
     "description": "Get AI-driven crop recommendations, pest and disease identification, real-time market prices, and localized weather reports to help Indian farmers make informed decisions. Your personal AI farming assistant.",
-    "keywords": "kisan, agricultural advisor, ai farming, crop recommendation, pest identification, indian farmer, agriculture app, salahkaar, farming assistant",
+    "keywords": "farm advisor, agricultural advisor, ai farming, crop recommendation, pest identification, indian farmer, agriculture app, farming assistant",
     "og": {
-      "title": "Kisan Salahkaar | AI Agricultural Advisor",
+      "title": "Farm Advisor AI | AI Agricultural Advisor",
       "description": "AI-powered farming assistant for crop recommendations, pest ID, market prices, and weather reports."
     },
     "twitter": {
-      "title": "Kisan Salahkaar | AI Agricultural Advisor",
+      "title": "Farm Advisor AI | AI Agricultural Advisor",
       "description": "AI-powered farming assistant for crop recommendations, pest ID, market prices, and weather reports."
     }
   },
