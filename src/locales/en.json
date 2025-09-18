@@ -4,19 +4,15 @@
   "changeLanguage": "Change language",
   "language": {
     "en": "English",
-    "hi": "हिंदी (Hindi)",
-    "ta": "தமிழ் (Tamil)",
-    "kn": "ಕನ್ನಡ (Kannada)",
-    "bn": "বাংলা (Bengali)",
-    "raj": "राजस्थानी (Rajasthani)",
-    "mr": "मराठी (Marathi)",
-    "gu": "ગુજરાતી (Gujarati)",
-    "pa": "ਪੰਜਾਬੀ (Punjabi)"
+    "es": "Español (Spanish)",
+    "fr": "Français (French)",
+    "de": "Deutsch (German)",
+    "it": "Italiano (Italian)"
   },
   "seo": {
-    "title": "Farm Advisor AI | AI Agricultural Advisor for Indian Farmers",
-    "description": "Get AI-driven crop recommendations, pest and disease identification, real-time market prices, and localized weather reports to help Indian farmers make informed decisions. Your personal AI farming assistant.",
-    "keywords": "farm advisor, agricultural advisor, ai farming, crop recommendation, pest identification, indian farmer, agriculture app, farming assistant",
+    "title": "Farm Advisor AI | AI Agricultural Advisor for European Farmers",
+    "description": "Get AI-driven crop recommendations, pest and disease identification, real-time market prices, and localized weather reports to help European farmers make informed decisions.",
+    "keywords": "farm advisor, agricultural advisor, ai farming, crop recommendation, pest identification, european farmer, agriculture app, farming assistant",
     "og": {
       "title": "Farm Advisor AI | AI Agricultural Advisor",
       "description": "AI-powered farming assistant for crop recommendations, pest ID, market prices, and weather reports."
@@ -32,15 +28,15 @@
   },
   "useMyLocation": "Use My Location",
   "location": "Location",
-  "location.placeholder": "e.g., Mysore",
+  "location.placeholder": "e.g., Tuscany",
   "soilType": {
     "label": "Soil Type",
     "placeholder": "Select a soil type",
     "alluvial": "Alluvial",
-    "black": "Black (Cotton) Soil",
-    "redAndYellow": "Red and Yellow Soil",
-    "laterite": "Laterite Soil",
-    "arid": "Arid Soil"
+    "black": "Black (Chernozem)",
+    "redAndYellow": "Red and Yellow (Podsol)",
+    "laterite": "Laterite",
+    "arid": "Aridisol (Desert)"
   },
   "weatherPatterns": {
     "label": "Weather Patterns",
@@ -145,8 +141,7 @@
   "buyNow": "Buy Now",
   "completeRecommendation": {
     "title": "Complete Agricultural Recommendations",
-    "description": "Upload your soil test report for personalized crop and farming practice advice.",
-    "uploadButton": "Upload Soil Report"
+    "description": "Upload your soil test report for personalized crop and farming practice advice."
   },
   "fileTooLarge": {
     "title": "File Too Large",

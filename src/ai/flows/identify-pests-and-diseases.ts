@@ -18,13 +18,13 @@ const IdentifyPestOrDiseaseInputSchema = z.object({
     .describe(
       "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
-   language: z.string().describe('The language for the response (e.g., "English", "Hindi").'),
+   language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
 });
 export type IdentifyPestOrDiseaseInput = z.infer<typeof IdentifyPestOrDiseaseInputSchema>;
 
 const ProductSuggestionSchema = z.object({
     name: z.string().describe('The name of the product.'),
-    buyLink: z.string().url().describe("A valid, working URL to a search results page for this product on a major Indian online retailer (like amazon.in). The URL should be a search query (e.g., 'https://www.amazon.in/s?k=product+name'). This link must not be broken."),
+    buyLink: z.string().url().describe("A valid, working URL to a search results page for this product on a major online retailer (like amazon). The URL should be a search query (e.g., 'https://www.amazon.com/s?k=product+name'). This link must not be broken."),
     imageUrl: z.string().url().describe("The direct URL of the product's thumbnail image from an e-commerce page. This must be a direct link to an image file (e.g., .jpg, .png), not a webpage. If a real image URL cannot be found, return an empty string.").optional(),
     dataAiHint: z.string().describe('One or two keywords for the product image, e.g., "neem oil".'),
 });
@@ -51,7 +51,7 @@ const prompt = ai.definePrompt({
 
 For each remedy type (organic and inorganic), provide a list of up to 4 commercially available products. For each product, you must provide:
 1. The product name (e.g., "Neem Oil Concentrate").
-2. A valid, working search URL. To get this, generate a search query URL for the product on a major Indian online retailer like amazon.in. For example, for "Neem Oil", the URL should be 'https://www.amazon.in/s?k=Neem+Oil'. **The most important rule is that this URL must be a search link and must work.**
+2. A valid, working search URL. To get this, generate a search query URL for the product on a major online retailer like Amazon for the user's likely region (e.g., amazon.de, amazon.fr, amazon.es). For example, for "Neem Oil", the URL should be 'https://www.amazon.com/s?k=Neem+Oil'. **The most important rule is that this URL must be a search link and must work.**
 3. A preview image URL. To get this, inspect a product page for a thumbnail or an Open Graph image meta tag (og:image). Provide the direct URL to that image. This must be a full, valid image URL ending in a file extension like .jpg or .png. It CANNOT be a webpage link. If you absolutely cannot find a real, direct image URL, you must return an empty string for the imageUrl.
 4. A 'dataAiHint' with one or two keywords for the product (e.g., "neem oil", "pesticide bottle").
 

@@ -1,0 +1,158 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Cambia lingua",
+  "language": {
+    "en": "English",
+    "es": "Español (Spagnolo)",
+    "fr": "Français (Francese)",
+    "de": "Deutsch (Tedesco)",
+    "it": "Italiano (Italian)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Consulente Agricolo IA per Agricoltori Europei",
+    "description": "Ottieni raccomandazioni sui raccolti basate sull'IA, identificazione di parassiti e malattie, prezzi di mercato in tempo reale e bollettini meteorologici localizzati per aiutare gli agricoltori a prendere decisioni informate.",
+    "keywords": "consulente agricolo, agricoltura IA, raccomandazione raccolti, identificazione parassiti, agricoltore europeo, app agricoltura, assistente agricolo",
+    "og": {
+      "title": "Farm Advisor AI | Consulente Agricolo IA",
+      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato e bollettini meteorologici."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Consulente Agricolo IA",
+      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato e bollettini meteorologici."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Raccomandazioni sui Raccolti",
+    "description": "Ottieni suggerimenti sui raccolti basati sull'IA in base alle tue condizioni locali."
+  },
+  "useMyLocation": "Usa la mia posizione",
+  "location": "Posizione",
+  "location.placeholder": "es: Toscana",
+  "soilType": {
+    "label": "Tipo di Terreno",
+    "placeholder": "Seleziona un tipo di terreno",
+    "alluvial": "Alluvionale",
+    "black": "Chernozem (Terra Nera)",
+    "redAndYellow": "Podzol (Rosso e Giallo)",
+    "laterite": "Laterite",
+    "arid": "Aridisol (Deserto)"
+  },
+  "weatherPatterns": {
+    "label": "Modelli Meteorologici",
+    "placeholder": "Seleziona modelli meteorologici",
+    "tropicalMonsoon": "Monsone Tropicale",
+    "hotAndDry": "Estate Calda e Secca",
+    "mildWinter": "Inverno Mite e Umido",
+    "semiArid": "Semi-arido",
+    "tropicalWetAndDry": "Tropicale Umido e Secco",
+    "humidSubtropical": "Subtropicale Umido",
+    "mountain": "Montagna"
+  },
+  "getRecommendations": "Ottieni Raccomandazioni",
+  "ourRecommendation": "La Nostra Raccomandazione:",
+  "locationDetected": {
+    "title": "Posizione Rilevata",
+    "description": "Posizione e modelli meteorologici sono stati compilati."
+  },
+  "soilTypeGuessed": {
+    "title": "Tipo di Terreno Suggerito",
+    "description": "Abbiamo suggerito un tipo di terreno in base alla tua posizione:"
+  },
+  "error": {
+    "title": "Errore"
+  },
+  "geolocationError": {
+    "title": "Errore di Geolocalizzazione",
+    "description": "Impossibile ottenere la tua posizione. Controlla i permessi del sito del tuo browser e riprova.",
+    "permissionDenied": "Il permesso di localizzazione è stato negato. Abilitalo nelle impostazioni del tuo browser.",
+    "timeout": "Impossibile ottenere la posizione in tempo. Riprova in un'area con una vista più chiara del cielo.",
+    "descriptionApi": "Impossibile ottenere i dettagli della posizione dal server. Riprova."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocalizzazione non Supportata",
+    "description": "Il tuo browser non supporta la geolocalizzazione."
+  },
+  "pestIdentification": {
+    "title": "ID Parassiti e Malattie",
+    "description": "Carica una foto di una pianta malata per ottenere una diagnosi."
+  },
+  "chooseFile": "Scegli File",
+  "noFileChosen": "Nessun file scelto",
+  "cropImage": "Ritaglia Immagine",
+  "diagnosePlant": "Diagnostica Pianta",
+  "diagnosis": "Diagnosi",
+  "organicRemedies": "Rimedi Organici",
+  "inorganicRemedies": "Rimedi Inorganici",
+  "imageCropped": {
+    "title": "Immagine Ritagliata",
+    "description": "L'immagine è stata ritagliata con successo."
+  },
+  "croppingFailed": {
+    "title": "Ritaglio Fallito",
+    "description": "Impossibile ritagliare l'immagine."
+  },
+  "noImage": {
+    "title": "Nessuna Immagine",
+    "description": "Per favore, carica prima un'immagine."
+  },
+  "cropInProgress": {
+    "title": "Ritaglia in Corso",
+    "description": "Per favore, ritaglia l'immagine prima di diagnosticare."
+  },
+  "weatherReport": {
+    "title": "Bollettino Meteorologico",
+    "temperature": "Temperatura",
+    "humidity": "Umidità",
+    "wind": "Vento",
+    "forecast": "Previsione",
+    "noData": "Inserisci una posizione per vedere il bollettino meteorologico."
+  },
+  "marketPrices": {
+    "title": "Prezzi di Mercato",
+    "crop": "Raccolto",
+    "market": "Mercato",
+    "price": "Prezzo",
+    "noData": "Inserisci una posizione per vedere i prezzi di mercato."
+  },
+  "readAloud": "Leggi ad alta voce",
+  "audioFailed": {
+    "title": "Audio Fallito",
+    "description": "Impossibile generare l'audio per il testo."
+  },
+  "followUp": {
+    "placeholder": "Fai una domanda di approfondimento...",
+    "placeholderRecommendation": "Chiedi informazioni su queste raccomandazioni..."
+  },
+  "you": "Tu",
+  "assistant": "Assistente",
+  "send": "Invia",
+  "startRecording": "Inizia a registrare",
+  "stopRecording": "Interrompi registrazione",
+  "speechNotSupported": {
+    "title": "Riconoscimento Vocale non Supportato",
+    "description": "Il tuo browser non supporta il riconoscimento vocale."
+  },
+  "speechError": {
+    "title": "Errore di Riconoscimento Vocale",
+    "description": "Si è verificato un errore durante il riconoscimento vocale. Riprova."
+  },
+  "whereToBuy": "Dove Comprare",
+  "buyNow": "Compra Ora",
+  "completeRecommendation": {
+    "title": "Raccomandazioni Agricole Complete",
+    "description": "Carica il tuo referto di analisi del terreno per consigli personalizzati su raccolti e pratiche agricole."
+  },
+  "fileTooLarge": {
+    "title": "File Troppo Grande",
+    "description": "Carica un file più piccolo di 4MB."
+  },
+  "noFile": {
+    "title": "Nessun File Selezionato",
+    "description": "Seleziona un referto di analisi del terreno da caricare."
+  },
+  "noLocation": {
+    "title": "Posizione non Impostata",
+    "description": "Imposta la tua posizione nella scheda sopra prima di ottenere una raccomandazione."
+  }
+}
