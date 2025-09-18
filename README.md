@@ -21,6 +21,10 @@ Kisan Salahkaar is an AI-powered agricultural advisor application designed to as
 *   **Generative AI**: Google's Gemini models (gemini-1.5-pro, gemini-2.5-flash, and TTS) via Genkit
 *   **UI**: React, TypeScript, ShadCN UI, Tailwind CSS
 *   **Deployment**: Firebase App Hosting
+    
+## Intellectual Property
+
+All intellectual property rights for this project, including the code, design, and concept, belong exclusively to **[Sagnik Bhattacharya](https://www.udemy.com/user/sagnik-bhattacharya-5/)**. Unauthorized use, reproduction, or distribution of this project is strictly prohibited.
 
 ## Built By
 
