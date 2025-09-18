@@ -75,7 +75,8 @@
   },
   "pestIdentification": {
     "title": "Schädlings- & Krankheits-ID",
-    "description": "Laden Sie ein Foto einer befallenen Pflanze hoch, um eine Diagnose zu erhalten."
+    "description": "Laden Sie ein Foto einer befallenen Pflanze hoch, um eine Diagnose zu erhalten.",
+    "uploadPlaceholder": "Laden Sie ein Bild hoch, um zu beginnen"
   },
   "chooseFile": "Datei wählen",
   "noFileChosen": "Keine Datei ausgewählt",

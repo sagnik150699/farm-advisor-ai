@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "ID de Pragas e Doenças",
-    "description": "Envie uma foto de uma planta afetada para obter um diagnóstico."
+    "description": "Envie uma foto de uma planta afetada para obter um diagnóstico.",
+    "uploadPlaceholder": "Envie uma imagem para começar"
   },
   "chooseFile": "Escolher Ficheiro",
   "noFileChosen": "Nenhum ficheiro escolhido",

@@ -75,7 +75,8 @@
   },
   "pestIdentification": {
     "title": "ID Parassiti e Malattie",
-    "description": "Carica una foto di una pianta malata per ottenere una diagnosi."
+    "description": "Carica una foto di una pianta malata per ottenere una diagnosi.",
+    "uploadPlaceholder": "Carica un'immagine per iniziare"
   },
   "chooseFile": "Scegli File",
   "noFileChosen": "Nessun file scelto",

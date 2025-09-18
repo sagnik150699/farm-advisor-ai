@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "ID de Plagues i Malalties",
-    "description": "Pengeu una foto d'una planta afectada per obtenir un diagnòstic."
+    "description": "Pengeu una foto d'una planta afectada per obtenir un diagnòstic.",
+    "uploadPlaceholder": "Pengeu una imatge per començar"
   },
   "chooseFile": "Tria un Fitxer",
   "noFileChosen": "No s'ha triat cap fitxer",

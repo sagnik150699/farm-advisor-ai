@@ -75,7 +75,8 @@
   },
   "pestIdentification": {
     "title": "ID Ravageurs & Maladies",
-    "description": "Téléchargez une photo d'une plante affectée pour obtenir un diagnostic."
+    "description": "Téléchargez une photo d'une plante affectée pour obtenir un diagnostic.",
+    "uploadPlaceholder": "Téléchargez une image pour commencer"
   },
   "chooseFile": "Choisir un Fichier",
   "noFileChosen": "Aucun fichier choisi",

@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "ID Szkodników i Chorób",
-    "description": "Prześlij zdjęcie chorej rośliny, aby uzyskać diagnozę."
+    "description": "Prześlij zdjęcie chorej rośliny, aby uzyskać diagnozę.",
+    "uploadPlaceholder": "Prześlij obraz, aby rozpocząć"
   },
   "chooseFile": "Wybierz Plik",
   "noFileChosen": "Nie wybrano pliku",
