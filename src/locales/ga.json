@@ -154,7 +154,8 @@
   "buyNow": "Ceannaigh Anois",
   "completeRecommendation": {
     "title": "Moltaí Talmhaíochta Comhlána",
-    "description": "Uaslódáil do thuairisc ar thástáil ithreach le haghaidh comhairle phearsantaithe ar bharra agus ar chleachtais feirmeoireachta."
+    "description": "Uaslódáil do thuairisc ar thástáil ithreach le haghaidh comhairle phearsantaithe ar bharra agus ar chleachtais feirmeoireachta.",
+    "uploadButton": "Uaslódáil Tuarascáil Ithreach"
   },
   "fileTooLarge": {
     "title": "Comhad Ró-Mhór",

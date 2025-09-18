@@ -141,7 +141,8 @@
   "buyNow": "Comprar Ahora",
   "completeRecommendation": {
     "title": "Recomendaciones Agrícolas Completas",
-    "description": "Suba su informe de análisis de suelo para obtener consejos personalizados sobre cultivos y prácticas agrícolas."
+    "description": "Suba su informe de análisis de suelo para obtener consejos personalizados sobre cultivos y prácticas agrícolas.",
+    "uploadButton": "Subir Informe de Suelo"
   },
   "fileTooLarge": {
     "title": "Archivo Demasiado Grande",

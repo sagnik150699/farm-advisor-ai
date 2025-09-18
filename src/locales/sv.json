@@ -154,7 +154,8 @@
   "buyNow": "Köp Nu",
   "completeRecommendation": {
     "title": "Fullständiga Jordbruksrekommendationer",
-    "description": "Ladda upp din markanalysrapport för personlig rådgivning om grödor och odlingsmetoder."
+    "description": "Ladda upp din markanalysrapport för personlig rådgivning om grödor och odlingsmetoder.",
+    "uploadButton": "Ladda upp markrapport"
   },
   "fileTooLarge": {
     "title": "Filen är för stor",

@@ -154,7 +154,8 @@
   "buyNow": "Osta kohe",
   "completeRecommendation": {
     "title": "Täielikud põllumajandussoovitused",
-    "description": "Laadige üles oma mulla analüüsi aruanne, et saada isikupärastatud nõuandeid põllukultuuride ja põllumajandustavade kohta."
+    "description": "Laadige üles oma mulla analüüsi aruanne, et saada isikupärastatud nõuandeid põllukultuuride ja põllumajandustavade kohta.",
+    "uploadButton": "Laadige üles mullaaruanne"
   },
   "fileTooLarge": {
     "title": "Fail on liiga suur",

@@ -141,7 +141,8 @@
   "buyNow": "Jetzt kaufen",
   "completeRecommendation": {
     "title": "Vollständige landwirtschaftliche Empfehlungen",
-    "description": "Laden Sie Ihren Bodenanalysebericht für personalisierte Ernte- und Anbauhinweise hoch."
+    "description": "Laden Sie Ihren Bodenanalysebericht für personalisierte Ernte- und Anbauhinweise hoch.",
+    "uploadButton": "Bodenbericht hochladen"
   },
   "fileTooLarge": {
     "title": "Datei zu groß",

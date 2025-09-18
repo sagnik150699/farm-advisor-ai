@@ -154,7 +154,8 @@
   "buyNow": "Buy Now",
   "completeRecommendation": {
     "title": "Complete Agricultural Recommendations",
-    "description": "Upload your soil test report for personalized crop and farming practice advice."
+    "description": "Upload your soil test report for personalized crop and farming practice advice.",
+    "uploadButton": "Upload Soil Report"
   },
   "fileTooLarge": {
     "title": "File Too Large",

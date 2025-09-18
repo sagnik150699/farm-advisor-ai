@@ -154,7 +154,8 @@
   "buyNow": "Compra Ara",
   "completeRecommendation": {
     "title": "Recomanacions Agrícoles Completes",
-    "description": "Pengeu el vostre informe d'anàlisi de sòl per obtenir consells personalitzats sobre cultius i pràctiques agrícoles."
+    "description": "Pengeu el vostre informe d'anàlisi de sòl per obtenir consells personalitzats sobre cultius i pràctiques agrícoles.",
+    "uploadButton": "Pengeu l'informe del sòl"
   },
   "fileTooLarge": {
     "title": "Fitxer Massa Gran",

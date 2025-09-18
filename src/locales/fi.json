@@ -154,7 +154,8 @@
   "buyNow": "Osta Nyt",
   "completeRecommendation": {
     "title": "Täydelliset Maataloussuositukset",
-    "description": "Lataa maaperän analyysiraporttisi saadaksesi henkilökohtaisia neuvoja viljelykasveista ja viljelykäytännöistä."
+    "description": "Lataa maaperän analyysiraporttisi saadaksesi henkilökohtaisia neuvoja viljelykasveista ja viljelykäytännöistä.",
+    "uploadButton": "Lataa maaperän raportti"
   },
   "fileTooLarge": {
     "title": "Tiedosto Liian Suuri",

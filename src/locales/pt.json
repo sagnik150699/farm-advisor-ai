@@ -154,7 +154,8 @@
   "buyNow": "Comprar Agora",
   "completeRecommendation": {
     "title": "Recomendações Agrícolas Completas",
-    "description": "Envie o seu relatório de análise de solo para aconselhamento personalizado sobre culturas e práticas agrícolas."
+    "description": "Envie o seu relatório de análise de solo para aconselhamento personalizado sobre culturas e práticas agrícolas.",
+    "uploadButton": "Carregar Relatório de Solo"
   },
   "fileTooLarge": {
     "title": "Ficheiro Demasiado Grande",

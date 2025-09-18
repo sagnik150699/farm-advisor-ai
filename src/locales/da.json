@@ -154,7 +154,8 @@
   "buyNow": "Køb Nu",
   "completeRecommendation": {
     "title": "Komplette Landbrugsanbefalinger",
-    "description": "Upload din jordprøverapport for personlig rådgivning om afgrøder og landbrugspraksis."
+    "description": "Upload din jordprøverapport for personlig rådgivning om afgrøder og landbrugspraksis.",
+    "uploadButton": "Upload Jordrapport"
   },
   "fileTooLarge": {
     "title": "Filen er for stor",
