@@ -1,3 +1,4 @@
+'use server';
 
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getAnalytics } from "firebase/analytics";
@@ -8,7 +9,7 @@ const firebaseConfig = {
   "storageBucket": "farm-advisor-ai-51172076-2e1c1.firebasestorage.app",
   "apiKey": "AIzaSyBzsrR05vucaoPmzDy_9uH6bJyH6QyXlT0",
   "authDomain": "farm-advisor-ai-51172076-2e1c1.firebaseapp.com",
-  "measurementId": "",
+  "measurementId": "G-559D3G332G",
   "messagingSenderId": "1058648451408"
 };
 
