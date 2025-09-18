@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { I18nProvider } from '@/context/i18n-provider';
+import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kisansalahkaar.codingliquids.com'),
@@ -42,10 +43,13 @@ export default function RootLayout({
       <head>
         <meta charSet="UTF-8" />
       </head>
-      <body className="font-body antialiased">
+      <body className="font-body antialiased flex flex-col min-h-screen">
         <I18nProvider>
-          {children}
+          <div className="flex-grow">
+            {children}
+          </div>
           <Toaster />
+          <Footer />
         </I18nProvider>
       </body>
     </html>
