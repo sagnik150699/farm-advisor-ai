@@ -154,7 +154,8 @@
   "buyNow": "Vásárlás most",
   "completeRecommendation": {
     "title": "Teljes körű mezőgazdasági ajánlások",
-    "description": "Töltse fel a talajvizsgálati jelentését személyre szabott termény- és gazdálkodási gyakorlati tanácsokért."
+    "description": "Töltse fel a talajvizsgálati jelentését személyre szabott termény- és gazdálkodási gyakorlati tanácsokért.",
+    "uploadButton": "Talajjelentés feltöltése"
   },
   "fileTooLarge": {
     "title": "Túl nagy fájl",

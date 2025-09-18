@@ -154,7 +154,8 @@
   "buyNow": "Cumpără Acum",
   "completeRecommendation": {
     "title": "Recomandări Agricole Complete",
-    "description": "Încărcați raportul de analiză a solului pentru sfaturi personalizate privind culturile și practicile agricole."
+    "description": "Încărcați raportul de analiză a solului pentru sfaturi personalizate privind culturile și practicile agricole.",
+    "uploadButton": "Încărcați Raportul de Sol"
   },
   "fileTooLarge": {
     "title": "Fișier Prea Mare",

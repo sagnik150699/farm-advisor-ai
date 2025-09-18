@@ -154,7 +154,8 @@
   "buyNow": "Koop Nu",
   "completeRecommendation": {
     "title": "Volledige Landbouwadviezen",
-    "description": "Upload uw bodemonderzoeksrapport voor gepersonaliseerd gewas- en landbouwpraktijkadvies."
+    "description": "Upload uw bodemonderzoeksrapport voor gepersonaliseerd gewas- en landbouwpraktijkadvies.",
+    "uploadButton": "Bodemrapport uploaden"
   },
   "fileTooLarge": {
     "title": "Bestand te Groot",

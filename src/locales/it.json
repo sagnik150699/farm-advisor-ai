@@ -141,7 +141,8 @@
   "buyNow": "Compra Ora",
   "completeRecommendation": {
     "title": "Raccomandazioni Agricole Complete",
-    "description": "Carica il tuo referto di analisi del terreno per consigli personalizzati su raccolti e pratiche agricole."
+    "description": "Carica il tuo referto di analisi del terreno per consigli personalizzati su raccolti e pratiche agricole.",
+    "uploadButton": "Carica Referto Terreno"
   },
   "fileTooLarge": {
     "title": "File Troppo Grande",

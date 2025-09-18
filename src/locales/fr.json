@@ -141,7 +141,8 @@
   "buyNow": "Acheter Maintenant",
   "completeRecommendation": {
     "title": "Recommandations Agricoles Complètes",
-    "description": "Téléchargez votre rapport d'analyse de sol pour des conseils personnalisés sur les cultures et les pratiques agricoles."
+    "description": "Téléchargez votre rapport d'analyse de sol pour des conseils personnalisés sur les cultures et les pratiques agricoles.",
+    "uploadButton": "Télécharger le Rapport de Sol"
   },
   "fileTooLarge": {
     "title": "Fichier Trop Volumineux",

@@ -154,7 +154,8 @@
   "buyNow": "Kup Teraz",
   "completeRecommendation": {
     "title": "Pełne Rekomendacje Rolnicze",
-    "description": "Prześlij raport z badania gleby, aby uzyskać spersonalizowane porady dotyczące upraw i praktyk rolniczych."
+    "description": "Prześlij raport z badania gleby, aby uzyskać spersonalizowane porady dotyczące upraw i praktyk rolniczych.",
+    "uploadButton": "Prześlij Raport Gleby"
   },
   "fileTooLarge": {
     "title": "Plik Zbyt Duży",
