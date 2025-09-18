@@ -13,6 +13,19 @@
     "gu": "ગુજરાતી (Gujarati)",
     "pa": "ਪੰਜਾਬੀ (Punjabi)"
   },
+  "seo": {
+    "title": "Kisan Salahkaar | AI Agricultural Advisor for Indian Farmers",
+    "description": "Get AI-driven crop recommendations, pest and disease identification, real-time market prices, and localized weather reports to help Indian farmers make informed decisions. Your personal AI farming assistant.",
+    "keywords": "kisan, agricultural advisor, ai farming, crop recommendation, pest identification, indian farmer, agriculture app, salahkaar, farming assistant",
+    "og": {
+      "title": "Kisan Salahkaar | AI Agricultural Advisor",
+      "description": "AI-powered farming assistant for crop recommendations, pest ID, market prices, and weather reports."
+    },
+    "twitter": {
+      "title": "Kisan Salahkaar | AI Agricultural Advisor",
+      "description": "AI-powered farming assistant for crop recommendations, pest ID, market prices, and weather reports."
+    }
+  },
   "cropRecommendation": {
     "title": "Crop Recommendations",
     "description": "Get AI-powered crop suggestions based on your local conditions."
@@ -66,10 +79,7 @@
   },
   "pestIdentification": {
     "title": "Pest & Disease ID",
-    "description": "Upload a photo of an affected plant to get a diagnosis.",
-    "cropAlt": "Plant to crop",
-    "previewAlt": "Plant preview",
-    "uploadPlaceholder": "Upload an image to get started"
+    "description": "Upload a photo of an affected plant to get a diagnosis."
   },
   "chooseFile": "Choose File",
   "noFileChosen": "No file chosen",
