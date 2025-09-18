@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Kártevő- és Betegségazonosító",
-    "description": "Töltsön fel egy képet egy érintett növényről a diagnózishoz."
+    "description": "Töltsön fel egy képet egy érintett növényről a diagnózishoz.",
+    "uploadPlaceholder": "Töltsön fel egy képet a kezdéshez"
   },
   "chooseFile": "Fájl kiválasztása",
   "noFileChosen": "Nincs fájl kiválasztva",

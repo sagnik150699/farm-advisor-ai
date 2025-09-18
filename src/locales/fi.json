@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Tuholais- ja Tautitunnistus",
-    "description": "Lataa kuva sairaasta kasvista saadaksesi diagnoosin."
+    "description": "Lataa kuva sairaasta kasvista saadaksesi diagnoosin.",
+    "uploadPlaceholder": "Lataa kuva aloittaaksesi"
   },
   "chooseFile": "Valitse Tiedosto",
   "noFileChosen": "Ei tiedostoa valittu",

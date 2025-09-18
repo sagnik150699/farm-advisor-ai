@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "ID Dăunători și Boli",
-    "description": "Încărcați o fotografie a unei plante afectate pentru a obține un diagnostic."
+    "description": "Încărcați o fotografie a unei plante afectate pentru a obține un diagnostic.",
+    "uploadPlaceholder": "Încărcați o imagine pentru a începe"
   },
   "chooseFile": "Alege Fișier",
   "noFileChosen": "Niciun fișier ales",

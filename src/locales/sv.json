@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Skadedjurs- & Sjukdoms-ID",
-    "description": "Ladda upp ett foto på en drabbad växt för att få en diagnos."
+    "description": "Ladda upp ett foto på en drabbad växt för att få en diagnos.",
+    "uploadPlaceholder": "Ladda upp en bild för att komma igång"
   },
   "chooseFile": "Välj Fil",
   "noFileChosen": "Ingen fil vald",

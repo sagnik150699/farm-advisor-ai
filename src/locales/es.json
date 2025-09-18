@@ -75,7 +75,8 @@
   },
   "pestIdentification": {
     "title": "ID de Plagas y Enfermedades",
-    "description": "Suba una foto de una planta afectada para obtener un diagnóstico."
+    "description": "Suba una foto de una planta afectada para obtener un diagnóstico.",
+    "uploadPlaceholder": "Sube una imagen para empezar"
   },
   "chooseFile": "Elegir Archivo",
   "noFileChosen": "Ningún archivo elegido",

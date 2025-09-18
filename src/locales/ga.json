@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Aitheantas Lotnaidí & Galar",
-    "description": "Uaslódáil grianghraf de phlanda a bhfuil tionchar air chun diagnóis a fháil."
+    "description": "Uaslódáil grianghraf de phlanda a bhfuil tionchar air chun diagnóis a fháil.",
+    "uploadPlaceholder": "Uaslódáil íomhá chun tús a chur leis"
   },
   "chooseFile": "Roghnaigh Comhad",
   "noFileChosen": "Níl aon chomhad roghnaithe",

@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Kahjurite ja haiguste ID",
-    "description": "Diagnoosi saamiseks laadige üles foto kahjustatud taimest."
+    "description": "Diagnoosi saamiseks laadige üles foto kahjustatud taimest.",
+    "uploadPlaceholder": "Alustamiseks laadige üles pilt"
   },
   "chooseFile": "Vali fail",
   "noFileChosen": "Faili pole valitud",

@@ -88,7 +88,8 @@
   },
   "pestIdentification": {
     "title": "Plaag- & Ziekte-ID",
-    "description": "Upload een foto van een aangetaste plant voor een diagnose."
+    "description": "Upload een foto van een aangetaste plant voor een diagnose.",
+    "uploadPlaceholder": "Upload een afbeelding om te beginnen"
   },
   "chooseFile": "Kies Bestand",
   "noFileChosen": "Geen bestand gekozen",
