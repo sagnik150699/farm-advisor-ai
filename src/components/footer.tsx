@@ -2,8 +2,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useI18n } from '@/context/i18n-provider';
 
 export function Footer() {
+  const { t } = useI18n();
 
   return (
     <footer className="w-full border-t border-border/40 py-4 px-4 md:px-6 mt-auto bg-card">
@@ -18,7 +20,7 @@ export function Footer() {
           >
             Sagnik Bhattacharya
           </Link>
-          . Farm Advisor AI™ All rights reserved.
+          . {t('title')}™ All rights reserved.
         </p>
       </div>
     </footer>
