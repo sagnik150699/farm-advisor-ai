@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GetMarketPricesInputSchema = z.object({
-  location: z.string().describe('The location to get market prices for.'),
+  location: z.string().describe('The location to get market prices for (e.g., a city, region, or country).'),
   language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type GetMarketPricesInput = z.infer<typeof GetMarketPricesInputSchema>;
@@ -20,7 +20,7 @@ export type GetMarketPricesInput = z.infer<typeof GetMarketPricesInputSchema>;
 const MarketPriceSchema = z.object({
     crop: z.string().describe('The name of the crop.'),
     market: z.string().describe('The name of the nearby market.'),
-    price: z.string().describe('The current price of the crop (e.g., "€2.5/kg", "€2125/ton"). The price must be formatted as a string including the currency symbol and unit, translated appropriately for the requested language.'),
+    price: z.string().describe('The current price of the crop (e.g., "€2.5/kg", "₹2125/quintal", "$5/bushel"). The price must be a string including the local currency symbol and unit, translated appropriately for the requested language.'),
 });
 
 const GetMarketPricesOutputSchema = z.object({
@@ -37,13 +37,24 @@ const prompt = ai.definePrompt({
   name: 'getMarketPricesPrompt',
   input: {schema: GetMarketPricesInputSchema},
   output: {schema: GetMarketPricesOutputSchema},
-  prompt: `You are a helpful assistant that provides current market prices for crops. Given a location, provide a list of 5 common crops with their prices at a nearby major market. Ensure the currency is relevant for the location (e.g., Euros for Europe).
+  prompt: `You are a helpful assistant that provides current market prices for crops. Given a location, you must determine the correct local currency (e.g., EUR, PLN, INR, USD) and provide a list of 5 common crops with their prices at a nearby major market.
 
-The 'price' field in the output MUST be a string that includes the currency symbol and the unit (e.g., /kg, /ton), and this entire string must be translated to the requested language.
+The 'price' field in the output MUST be a string that includes the correct local currency symbol and the unit (e.g., /kg, /quintal, /tonne, /bushel), and this entire string must be translated to the requested language.
 
 IMPORTANT: You must provide your ENTIRE response, including crop names, market names, and fully formatted prices, in the following language: {{{language}}}
 
 Location: {{{location}}}
+
+Example response for "Mysore, India" in English (language: "English"):
+{
+  "prices": [
+    { "crop": "Ragi (Finger Millet)", "market": "Mysore APMC Yard", "price": "₹3,500/quintal" },
+    { "crop": "Paddy (Rice)", "market": "Mysore APMC Yard", "price": "₹2,800/quintal" },
+    { "crop": "Maize", "market": "Mysore APMC Yard", "price": "₹2,100/quintal" },
+    { "crop": "Tomato", "market": "Mysore APMC Yard", "price": "₹1,500/quintal" },
+    { "crop": "Onion", "market": "Mysore APMC Yard", "price": "₹2,000/quintal" }
+  ]
+}
 
 Example response for a location in France, in French (language: "French"):
 {
