@@ -7,7 +7,20 @@
     "es": "Español (Spanisch)",
     "fr": "Français (Französisch)",
     "de": "Deutsch (German)",
-    "it": "Italiano (Italienisch)"
+    "it": "Italiano (Italienisch)",
+    "pl": "Polski (Polnisch)",
+    "pt": "Português (Portugiesisch)",
+    "uk": "Українська (Ukrainisch)",
+    "nl": "Nederlands (Holländisch)",
+    "da": "Dansk (Dänisch)",
+    "sv": "Svenska (Schwedisch)",
+    "ro": "Română (Rumänisch)",
+    "bg": "Български (Bulgarisch)",
+    "ca": "Català (Katalanisch)",
+    "fi": "Suomi (Finnisch)",
+    "ga": "Gaeilge (Irisch)",
+    "et": "Eesti (Estnisch)",
+    "hu": "Magyar (Ungarisch)"
   },
   "seo": {
     "title": "Farm Advisor AI | KI-Agrarberater für europäische Landwirte",
@@ -28,7 +41,7 @@
   },
   "useMyLocation": "Meinen Standort verwenden",
   "location": "Standort",
-  "location.placeholder": "z.B. Berlin",
+  "location.placeholder": "z.B. Bayern",
   "soilType": {
     "label": "Bodentyp",
     "placeholder": "Wählen Sie einen Bodentyp",

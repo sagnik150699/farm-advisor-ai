@@ -7,7 +7,20 @@
     "es": "Español (Spanish)",
     "fr": "Français (Francés)",
     "de": "Deutsch (Alemán)",
-    "it": "Italiano (Italiano)"
+    "it": "Italiano (Italiano)",
+    "pl": "Polski (Polaco)",
+    "pt": "Português (Portugués)",
+    "uk": "Українська (Ucraniano)",
+    "nl": "Nederlands (Holandés)",
+    "da": "Dansk (Danés)",
+    "sv": "Svenska (Sueco)",
+    "ro": "Română (Rumano)",
+    "bg": "Български (Búlgaro)",
+    "ca": "Català (Catalán)",
+    "fi": "Suomi (Finlandés)",
+    "ga": "Gaeilge (Irlandés)",
+    "et": "Eesti (Estonio)",
+    "hu": "Magyar (Húngaro)"
   },
   "seo": {
     "title": "Farm Advisor AI | Asesor Agrícola de IA para Agricultores Europeos",
