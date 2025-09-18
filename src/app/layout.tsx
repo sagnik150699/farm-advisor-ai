@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: { params: { lang: string } })
   };
 
   return {
-    metadataBase: new URL('https://kisansalahkaar.codingliquids.com'),
+    metadataBase: new URL('https://farmadvisorai.codingliquids.com'),
     title: t('seo.title'),
     description: t('seo.description'),
     keywords: t('seo.keywords').split(', '),
     openGraph: {
       title: t('seo.og.title'),
       description: t('seo.og.description'),
-      url: 'https://kisansalahkaar.codingliquids.com',
+      url: 'https://farmadvisorai.codingliquids.com',
       siteName: t('title'),
       images: [
         {
