@@ -19,7 +19,7 @@ const GenerateCompleteRecommendationsInputSchema = z.object({
       "The user's soil test report, as a data URI that must include a MIME type and use Base64 encoding. It could be an image or a PDF. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   location: z.string().describe('The location of the farm.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Hindi").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
 });
 export type GenerateCompleteRecommendationsInput = z.infer<typeof GenerateCompleteRecommendationsInputSchema>;
 
@@ -73,7 +73,12 @@ const completeRecommendationsFlow = ai.defineFlow(
         response = await prompt(input, { model: 'googleai/gemini-2.5-pro' });
     } catch(e) {
         console.error("Gemini 2.5 Pro failed for generateCompleteRecommendations, falling back to Flash", e);
-        response = await prompt(input, { model: 'googleai/gemini-2.5-flash' });
+        try {
+            response = await prompt(input, { model: 'googleai/gemini-2.5-flash' });
+        } catch (e2) {
+            console.error("Gemini 2.5 Flash also failed for generateCompleteRecommendations", e2);
+            throw e2; // Re-throw the second error if fallback also fails
+        }
     }
 
     const output = response.output;
@@ -83,4 +88,3 @@ const completeRecommendationsFlow = ai.defineFlow(
     return output;
   }
 );
-

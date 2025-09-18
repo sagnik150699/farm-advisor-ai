@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent that gets a weather report for a location.
@@ -12,14 +13,14 @@ import {z} from 'genkit';
 
 const GetWeatherReportInputSchema = z.object({
   location: z.string().describe('The location to get the weather report for.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Hindi").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
 });
 export type GetWeatherReportInput = z.infer<typeof GetWeatherReportInputSchema>;
 
 const GetWeatherReportOutputSchema = z.object({
-  temperature: z.string().describe('The current temperature in Celsius (e.g., "25°C", "২৫°C"). This value must be translated to the requested language script if appropriate.'),
-  humidity: z.string().describe('The current humidity level (e.g., "60%", "৬০%"). This value must be translated to the requested language script if appropriate.'),
-  wind: z.string().describe('The current wind speed and direction (e.g., "15 km/h SW", "১৫ কিমি/ঘন্টা দঃপঃ"). This value must be translated to the requested language script if appropriate.'),
+  temperature: z.string().describe('The current temperature in Celsius (e.g., "25°C"). This value must be translated to the requested language script if appropriate.'),
+  humidity: z.string().describe('The current humidity level (e.g., "60%"). This value must be translated to the requested language script if appropriate.'),
+  wind: z.string().describe('The current wind speed and direction (e.g., "15 km/h SW"). This value must be translated to the requested language script if appropriate.'),
   forecast: z.string().describe('A brief weather forecast for the next 24 hours.'),
 });
 export type GetWeatherReportOutput = z.infer<typeof GetWeatherReportOutputSchema>;
@@ -39,12 +40,12 @@ IMPORTANT: You must provide your ENTIRE response in the following language, tran
 
 Location: {{{location}}}
 
-Example response for Bangalore in Bengali (language: "Bengali"):
+Example response for Paris in French (language: "French"):
 {
-  "temperature": "২৮°C",
-  "humidity": "৫৫%",
-  "wind": "১২ কিমি/ঘন্টা পঃ",
-  "forecast": "আংশিক মেঘলা এবং সন্ধ্যায় হালকা বৃষ্টির সম্ভাবনা।"
+  "temperature": "18°C",
+  "humidity": "65%",
+  "wind": "10 km/h O",
+  "forecast": "Partiellement nuageux avec une chance de faibles averses en soirée."
 }`,
 });
 

@@ -1,0 +1,158 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Cambiar idioma",
+  "language": {
+    "en": "English",
+    "es": "Español (Spanish)",
+    "fr": "Français (Francés)",
+    "de": "Deutsch (Alemán)",
+    "it": "Italiano (Italiano)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Asesor Agrícola de IA para Agricultores Europeos",
+    "description": "Obtenga recomendaciones de cultivos impulsadas por IA, identificación de plagas y enfermedades, precios de mercado en tiempo real e informes meteorológicos localizados para ayudar a los agricultores a tomar decisiones informadas.",
+    "keywords": "asesor agrícola, agricultura de IA, recomendación de cultivos, identificación de plagas, agricultor europeo, aplicación de agricultura, asistente de agricultura",
+    "og": {
+      "title": "Farm Advisor AI | Asesor Agrícola de IA",
+      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado e informes meteorológicos."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Asesor Agrícola de IA",
+      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado e informes meteorológicos."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Recomendaciones de Cultivos",
+    "description": "Obtenga sugerencias de cultivos impulsadas por IA basadas en sus condiciones locales."
+  },
+  "useMyLocation": "Usar mi ubicación",
+  "location": "Ubicación",
+  "location.placeholder": "p. ej., Andalucía",
+  "soilType": {
+    "label": "Tipo de Suelo",
+    "placeholder": "Seleccione un tipo de suelo",
+    "alluvial": "Aluvial",
+    "black": "Chernozem (Suelo Negro)",
+    "redAndYellow": "Podsol (Rojo y Amarillo)",
+    "laterite": "Laterita",
+    "arid": "Aridisol (Desierto)"
+  },
+  "weatherPatterns": {
+    "label": "Patrones Climáticos",
+    "placeholder": "Seleccione patrones climáticos",
+    "tropicalMonsoon": "Monzón Tropical",
+    "hotAndDry": "Verano Caluroso y Seco",
+    "mildWinter": "Invierno Suave y Húmedo",
+    "semiArid": "Semiárido",
+    "tropicalWetAndDry": "Tropical Húmedo y Seco",
+    "humidSubtropical": "Subtropical Húmedo",
+    "mountain": "Montaña"
+  },
+  "getRecommendations": "Obtener Recomendaciones",
+  "ourRecommendation": "Nuestra Recomendación:",
+  "locationDetected": {
+    "title": "Ubicación Detectada",
+    "description": "La ubicación y los patrones climáticos han sido rellenados."
+  },
+  "soilTypeGuessed": {
+    "title": "Tipo de Suelo Sugerido",
+    "description": "Hemos sugerido un tipo de suelo basado en su ubicación:"
+  },
+  "error": {
+    "title": "Error"
+  },
+  "geolocationError": {
+    "title": "Error de Geolocalización",
+    "description": "No se pudo obtener su ubicación. Por favor, verifique los permisos de sitio de su navegador y vuelva a intentarlo.",
+    "permissionDenied": "Se denegó el permiso de ubicación. Por favor, habilítelo en la configuración de su navegador.",
+    "timeout": "No se pudo obtener la ubicación a tiempo. Por favor, inténtelo de nuevo en un área con una vista más clara del cielo.",
+    "descriptionApi": "No se pudieron obtener los detalles de la ubicación del servidor. Por favor, inténtelo de nuevo."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocalización no Soportada",
+    "description": "Su navegador no soporta la geolocalización."
+  },
+  "pestIdentification": {
+    "title": "ID de Plagas y Enfermedades",
+    "description": "Suba una foto de una planta afectada para obtener un diagnóstico."
+  },
+  "chooseFile": "Elegir Archivo",
+  "noFileChosen": "Ningún archivo elegido",
+  "cropImage": "Recortar Imagen",
+  "diagnosePlant": "Diagnosticar Planta",
+  "diagnosis": "Diagnóstico",
+  "organicRemedies": "Remedios Orgánicos",
+  "inorganicRemedies": "Remedios Inorgánicos",
+  "imageCropped": {
+    "title": "Imagen Recortada",
+    "description": "La imagen ha sido recortada con éxito."
+  },
+  "croppingFailed": {
+    "title": "Recorte Fallido",
+    "description": "No se pudo recortar la imagen."
+  },
+  "noImage": {
+    "title": "Sin Imagen",
+    "description": "Por favor, suba una imagen primero."
+  },
+  "cropInProgress": {
+    "title": "Recorte en Progreso",
+    "description": "Por favor, recorte la imagen antes de diagnosticar."
+  },
+  "weatherReport": {
+    "title": "Informe Meteorológico",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "wind": "Viento",
+    "forecast": "Pronóstico",
+    "noData": "Ingrese una ubicación para ver el informe meteorológico."
+  },
+  "marketPrices": {
+    "title": "Precios de Mercado",
+    "crop": "Cultivo",
+    "market": "Mercado",
+    "price": "Precio",
+    "noData": "Ingrese una ubicación para ver los precios de mercado."
+  },
+  "readAloud": "Leer en voz alta",
+  "audioFailed": {
+    "title": "Audio Fallido",
+    "description": "No se pudo generar audio para el texto."
+  },
+  "followUp": {
+    "placeholder": "Haga una pregunta de seguimiento...",
+    "placeholderRecommendation": "Pregunte sobre estas recomendaciones..."
+  },
+  "you": "Usted",
+  "assistant": "Asistente",
+  "send": "Enviar",
+  "startRecording": "Comenzar a grabar",
+  "stopRecording": "Detener grabación",
+  "speechNotSupported": {
+    "title": "Reconocimiento de Voz no Soportado",
+    "description": "Su navegador no soporta el reconocimiento de voz."
+  },
+  "speechError": {
+    "title": "Error de Reconocimiento de Voz",
+    "description": "Ocurrió un error durante el reconocimiento de voz. Por favor, inténtelo de nuevo."
+  },
+  "whereToBuy": "Dónde Comprar",
+  "buyNow": "Comprar Ahora",
+  "completeRecommendation": {
+    "title": "Recomendaciones Agrícolas Completas",
+    "description": "Suba su informe de análisis de suelo para obtener consejos personalizados sobre cultivos y prácticas agrícolas."
+  },
+  "fileTooLarge": {
+    "title": "Archivo Demasiado Grande",
+    "description": "Por favor, suba un archivo de menos de 4MB."
+  },
+  "noFile": {
+    "title": "Ningún Archivo Seleccionado",
+    "description": "Por favor, seleccione un informe de análisis de suelo para subir."
+  },
+  "noLocation": {
+    "title": "Ubicación no Establecida",
+    "description": "Por favor, establezca su ubicación en la tarjeta de arriba antes de obtener una recomendación."
+  }
+}

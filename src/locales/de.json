@@ -1,0 +1,158 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Sprache ändern",
+  "language": {
+    "en": "English",
+    "es": "Español (Spanisch)",
+    "fr": "Français (Französisch)",
+    "de": "Deutsch (German)",
+    "it": "Italiano (Italienisch)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | KI-Agrarberater für europäische Landwirte",
+    "description": "Erhalten Sie KI-gesteuerte Ernteempfehlungen, Schädlings- und Krankheitserkennung, Echtzeit-Marktpreise und lokale Wetterberichte, um Landwirten zu helfen, fundierte Entscheidungen zu treffen.",
+    "keywords": "Agrarberater, KI-Landwirtschaft, Ernteempfehlung, Schädlingserkennung, europäische Landwirtschaft, Landwirtschafts-App, landwirtschaftlicher Assistent",
+    "og": {
+      "title": "Farm Advisor AI | KI-Agrarberater",
+      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise und Wetterberichte."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | KI-Agrarberater",
+      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise und Wetterberichte."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Ernteempfehlungen",
+    "description": "Erhalten Sie KI-gestützte Erntevorschläge basierend auf Ihren lokalen Bedingungen."
+  },
+  "useMyLocation": "Meinen Standort verwenden",
+  "location": "Standort",
+  "location.placeholder": "z.B. Berlin",
+  "soilType": {
+    "label": "Bodentyp",
+    "placeholder": "Wählen Sie einen Bodentyp",
+    "alluvial": "Alluvial (Auenboden)",
+    "black": "Schwarzerde (Tschernosem)",
+    "redAndYellow": "Rot- und Gelbboden (Podsol)",
+    "laterite": "Laterit",
+    "arid": "Aridisol (Wüstenboden)"
+  },
+  "weatherPatterns": {
+    "label": "Wettermuster",
+    "placeholder": "Wählen Sie Wettermuster",
+    "tropicalMonsoon": "Tropischer Monsun",
+    "hotAndDry": "Heißer und trockener Sommer",
+    "mildWinter": "Milder, feuchter Winter",
+    "semiArid": "Semi-arid",
+    "tropicalWetAndDry": "Tropisch feucht und trocken",
+    "humidSubtropical": "Feucht-subtropisch",
+    "mountain": "Gebirge"
+  },
+  "getRecommendations": "Empfehlungen erhalten",
+  "ourRecommendation": "Unsere Empfehlung:",
+  "locationDetected": {
+    "title": "Standort erkannt",
+    "description": "Standort und Wettermuster wurden ausgefüllt."
+  },
+  "soilTypeGuessed": {
+    "title": "Bodentyp vorgeschlagen",
+    "description": "Wir haben basierend auf Ihrem Standort einen Bodentyp vorgeschlagen:"
+  },
+  "error": {
+    "title": "Fehler"
+  },
+  "geolocationError": {
+    "title": "Geolocation-Fehler",
+    "description": "Ihr Standort konnte nicht abgerufen werden. Bitte überprüfen Sie die Standortberechtigungen Ihres Browsers und versuchen Sie es erneut.",
+    "permissionDenied": "Standortberechtigung wurde verweigert. Bitte aktivieren Sie sie in Ihren Browsereinstellungen.",
+    "timeout": "Standort konnte nicht rechtzeitig abgerufen werden. Bitte versuchen Sie es in einem Bereich mit klarerem Himmel erneut.",
+    "descriptionApi": "Standortdetails konnten nicht vom Server abgerufen werden. Bitte versuchen Sie es erneut."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocation wird nicht unterstützt",
+    "description": "Ihr Browser unterstützt Geolocation nicht."
+  },
+  "pestIdentification": {
+    "title": "Schädlings- & Krankheits-ID",
+    "description": "Laden Sie ein Foto einer befallenen Pflanze hoch, um eine Diagnose zu erhalten."
+  },
+  "chooseFile": "Datei wählen",
+  "noFileChosen": "Keine Datei ausgewählt",
+  "cropImage": "Bild zuschneiden",
+  "diagnosePlant": "Pflanze diagnostizieren",
+  "diagnosis": "Diagnose",
+  "organicRemedies": "Organische Heilmittel",
+  "inorganicRemedies": "Anorganische Heilmittel",
+  "imageCropped": {
+    "title": "Bild zugeschnitten",
+    "description": "Das Bild wurde erfolgreich zugeschnitten."
+  },
+  "croppingFailed": {
+    "title": "Zuschneiden fehlgeschlagen",
+    "description": "Das Bild konnte nicht zugeschnitten werden."
+  },
+  "noImage": {
+    "title": "Kein Bild",
+    "description": "Bitte laden Sie zuerst ein Bild hoch."
+  },
+  "cropInProgress": {
+    "title": "Zuschneiden läuft",
+    "description": "Bitte schneiden Sie das Bild zu, bevor Sie eine Diagnose stellen."
+  },
+  "weatherReport": {
+    "title": "Wetterbericht",
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchtigkeit",
+    "wind": "Wind",
+    "forecast": "Vorhersage",
+    "noData": "Geben Sie einen Standort ein, um den Wetterbericht anzuzeigen."
+  },
+  "marketPrices": {
+    "title": "Marktpreise",
+    "crop": "Ernte",
+    "market": "Markt",
+    "price": "Preis",
+    "noData": "Geben Sie einen Standort ein, um Marktpreise anzuzeigen."
+  },
+  "readAloud": "Vorlesen",
+  "audioFailed": {
+    "title": "Audio fehlgeschlagen",
+    "description": "Audio für den Text konnte nicht generiert werden."
+  },
+  "followUp": {
+    "placeholder": "Stellen Sie eine Folgefrage...",
+    "placeholderRecommendation": "Fragen Sie nach diesen Empfehlungen..."
+  },
+  "you": "Sie",
+  "assistant": "Assistent",
+  "send": "Senden",
+  "startRecording": "Aufnahme starten",
+  "stopRecording": "Aufnahme stoppen",
+  "speechNotSupported": {
+    "title": "Spracherkennung nicht unterstützt",
+    "description": "Ihr Browser unterstützt keine Spracherkennung."
+  },
+  "speechError": {
+    "title": "Fehler bei der Spracherkennung",
+    "description": "Bei der Spracherkennung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "whereToBuy": "Wo zu kaufen",
+  "buyNow": "Jetzt kaufen",
+  "completeRecommendation": {
+    "title": "Vollständige landwirtschaftliche Empfehlungen",
+    "description": "Laden Sie Ihren Bodenanalysebericht für personalisierte Ernte- und Anbauhinweise hoch."
+  },
+  "fileTooLarge": {
+    "title": "Datei zu groß",
+    "description": "Bitte laden Sie eine Datei hoch, die kleiner als 4 MB ist."
+  },
+  "noFile": {
+    "title": "Keine Datei ausgewählt",
+    "description": "Bitte wählen Sie einen Bodenanalysebericht zum Hochladen aus."
+  },
+  "noLocation": {
+    "title": "Standort nicht festgelegt",
+    "description": "Bitte legen Sie Ihren Standort in der obigen Karte fest, bevor Sie eine Empfehlung erhalten."
+  }
+}

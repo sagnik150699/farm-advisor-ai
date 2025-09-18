@@ -1,0 +1,158 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Changer de langue",
+  "language": {
+    "en": "English",
+    "es": "Español (Espagnol)",
+    "fr": "Français (French)",
+    "de": "Deutsch (Allemand)",
+    "it": "Italiano (Italien)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Conseiller Agricole IA pour les Agriculteurs Européens",
+    "description": "Obtenez des recommandations de cultures basées sur l'IA, l'identification des ravageurs et des maladies, les prix du marché en temps réel et les rapports météorologiques localisés pour aider les agriculteurs à prendre des décisions éclairées.",
+    "keywords": "conseiller agricole, agriculture IA, recommandation de culture, identification des ravageurs, agriculteur européen, application agricole, assistant agricole",
+    "og": {
+      "title": "Farm Advisor AI | Conseiller Agricole IA",
+      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché et les rapports météorologiques."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Conseiller Agricole IA",
+      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché et les rapports météorologiques."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Recommandations de Cultures",
+    "description": "Obtenez des suggestions de cultures basées sur l'IA en fonction de vos conditions locales."
+  },
+  "useMyLocation": "Utiliser ma position",
+  "location": "Lieu",
+  "location.placeholder": "ex: Provence",
+  "soilType": {
+    "label": "Type de Sol",
+    "placeholder": "Sélectionnez un type de sol",
+    "alluvial": "Alluvial",
+    "black": "Tchernozem (Sol Noir)",
+    "redAndYellow": "Podzol (Rouge et Jaune)",
+    "laterite": "Latérite",
+    "arid": "Aridisol (Désert)"
+  },
+  "weatherPatterns": {
+    "label": "Modèles Météorologiques",
+    "placeholder": "Sélectionnez les modèles météorologiques",
+    "tropicalMonsoon": "Mousson Tropicale",
+    "hotAndDry": "Été Chaud et Sec",
+    "mildWinter": "Hiver Doux et Humide",
+    "semiArid": "Semi-aride",
+    "tropicalWetAndDry": "Tropical Humide et Sec",
+    "humidSubtropical": "Subtropical Humide",
+    "mountain": "Montagne"
+  },
+  "getRecommendations": "Obtenir des Recommandations",
+  "ourRecommendation": "Notre Recommandation :",
+  "locationDetected": {
+    "title": "Position Détectée",
+    "description": "La position et les modèles météorologiques ont été remplis."
+  },
+  "soilTypeGuessed": {
+    "title": "Type de Sol Suggéré",
+    "description": "Nous avons suggéré un type de sol en fonction de votre position :"
+  },
+  "error": {
+    "title": "Erreur"
+  },
+  "geolocationError": {
+    "title": "Erreur de Géolocalisation",
+    "description": "Impossible d'obtenir votre position. Veuillez vérifier les autorisations de site de votre navigateur et réessayer.",
+    "permissionDenied": "L'autorisation de localisation a été refusée. Veuillez l'activer dans les paramètres de votre navigateur.",
+    "timeout": "Impossible d'obtenir la position à temps. Veuillez réessayer dans une zone avec une vue plus dégagée du ciel.",
+    "descriptionApi": "Impossible d'obtenir les détails de la position depuis le serveur. Veuillez réessayer."
+  },
+  "geolocationNotSupported": {
+    "title": "Géolocalisation non Prise en Charge",
+    "description": "Votre navigateur ne prend pas en charge la géolocalisation."
+  },
+  "pestIdentification": {
+    "title": "ID Ravageurs & Maladies",
+    "description": "Téléchargez une photo d'une plante affectée pour obtenir un diagnostic."
+  },
+  "chooseFile": "Choisir un Fichier",
+  "noFileChosen": "Aucun fichier choisi",
+  "cropImage": "Rogner l'Image",
+  "diagnosePlant": "Diagnostiquer la Plante",
+  "diagnosis": "Diagnostic",
+  "organicRemedies": "Remèdes Organiques",
+  "inorganicRemedies": "Remèdes Inorganiques",
+  "imageCropped": {
+    "title": "Image Rognée",
+    "description": "L'image a été rognée avec succès."
+  },
+  "croppingFailed": {
+    "title": "Échec du Rognage",
+    "description": "Impossible de rogner l'image."
+  },
+  "noImage": {
+    "title": "Pas d'Image",
+    "description": "Veuillez d'abord télécharger une image."
+  },
+  "cropInProgress": {
+    "title": "Rognage en Cours",
+    "description": "Veuillez rogner l'image avant de diagnostiquer."
+  },
+  "weatherReport": {
+    "title": "Rapport Météo",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "wind": "Vent",
+    "forecast": "Prévisions",
+    "noData": "Entrez un lieu pour voir le rapport météo."
+  },
+  "marketPrices": {
+    "title": "Prix du Marché",
+    "crop": "Culture",
+    "market": "Marché",
+    "price": "Prix",
+    "noData": "Entrez un lieu pour voir les prix du marché."
+  },
+  "readAloud": "Lire à voix haute",
+  "audioFailed": {
+    "title": "Échec de l'Audio",
+    "description": "Impossible de générer l'audio pour le texte."
+  },
+  "followUp": {
+    "placeholder": "Posez une question de suivi...",
+    "placeholderRecommendation": "Posez une question sur ces recommandations..."
+  },
+  "you": "Vous",
+  "assistant": "Assistant",
+  "send": "Envoyer",
+  "startRecording": "Démarrer l'enregistrement",
+  "stopRecording": "Arrêter l'enregistrement",
+  "speechNotSupported": {
+    "title": "Reconnaissance Vocale non Prise en Charge",
+    "description": "Votre navigateur ne prend pas en charge la reconnaissance vocale."
+  },
+  "speechError": {
+    "title": "Erreur de Reconnaissance Vocale",
+    "description": "Une erreur s'est produite lors de la reconnaissance vocale. Veuillez réessayer."
+  },
+  "whereToBuy": "Où Acheter",
+  "buyNow": "Acheter Maintenant",
+  "completeRecommendation": {
+    "title": "Recommandations Agricoles Complètes",
+    "description": "Téléchargez votre rapport d'analyse de sol pour des conseils personnalisés sur les cultures et les pratiques agricoles."
+  },
+  "fileTooLarge": {
+    "title": "Fichier Trop Volumineux",
+    "description": "Veuillez télécharger un fichier de moins de 4 Mo."
+  },
+  "noFile": {
+    "title": "Aucun Fichier Sélectionné",
+    "description": "Veuillez sélectionner un rapport d'analyse de sol à télécharger."
+  },
+  "noLocation": {
+    "title": "Lieu non Défini",
+    "description": "Veuillez définir votre lieu dans la carte ci-dessus avant d'obtenir une recommandation."
+  }
+}
