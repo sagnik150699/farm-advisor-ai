@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Nyelvváltás",
+  "language": {
+    "en": "English (Angol)",
+    "es": "Español (Spanyol)",
+    "fr": "Français (Francia)",
+    "de": "Deutsch (Német)",
+    "it": "Italiano (Olasz)",
+    "pl": "Polski (Lengyel)",
+    "pt": "Português (Portugál)",
+    "uk": "Українська (Ukrán)",
+    "nl": "Nederlands (Holland)",
+    "da": "Dansk (Dán)",
+    "sv": "Svenska (Svéd)",
+    "ro": "Română (Román)",
+    "bg": "Български (Bolgár)",
+    "ca": "Català (Katalán)",
+    "fi": "Suomi (Finn)",
+    "ga": "Gaeilge (Ír)",
+    "et": "Eesti (Észt)",
+    "hu": "Magyar (Hungarian)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó Európai Gazdáknak",
+    "description": "Kapjon AI-alapú terményajánlásokat, kártevő- és betegségazonosítást, valós idejű piaci árakat és helyi időjárás-jelentéseket, hogy segítse az európai gazdákat megalapozott döntések meghozatalában.",
+    "keywords": "mezőgazdasági tanácsadó, AI mezőgazdaság, terményajánlás, kártevő-azonosítás, európai gazda, mezőgazdasági alkalmazás, gazdálkodási asszisztens",
+    "og": {
+      "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó",
+      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz és időjárás-jelentésekhez."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó",
+      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz és időjárás-jelentésekhez."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Terményajánlások",
+    "description": "Kapjon AI-alapú terményjavaslatokat a helyi körülmények alapján."
+  },
+  "useMyLocation": "Saját helyzetem használata",
+  "location": "Helyzet",
+  "location.placeholder": "pl. Alföld",
+  "soilType": {
+    "label": "Talajtípus",
+    "placeholder": "Válasszon talajtípust",
+    "alluvial": "Alluviális",
+    "black": "Csernozjom (Fekete)",
+    "redAndYellow": "Podzol (Vörös és Sárga)",
+    "laterite": "Laterit",
+    "arid": "Aridiszol (Sivatagi)"
+  },
+  "weatherPatterns": {
+    "label": "Időjárási minták",
+    "placeholder": "Válasszon időjárási mintákat",
+    "tropicalMonsoon": "Trópusi monszun",
+    "hotAndDry": "Forró és száraz nyár",
+    "mildWinter": "Enyhe, nedves tél",
+    "semiArid": "Félszáraz",
+    "tropicalWetAndDry": "Trópusi nedves és száraz",
+    "humidSubtropical": "Nedves szubtrópusi",
+    "mountain": "Hegyi"
+  },
+  "getRecommendations": "Ajánlások kérése",
+  "ourRecommendation": "Ajánlásunk:",
+  "locationDetected": {
+    "title": "Helyzet észlelve",
+    "description": "A helyzet és az időjárási minták kitöltve."
+  },
+  "soilTypeGuessed": {
+    "title": "Talajtípus javasolva",
+    "description": "Javasoltunk egy talajtípust a helyzete alapján:"
+  },
+  "error": {
+    "title": "Hiba"
+  },
+  "geolocationError": {
+    "title": "Geolokációs hiba",
+    "description": "Nem sikerült lekérni a helyzetét. Kérjük, ellenőrizze a böngésző helyengedélyeit, és próbálja újra.",
+    "permissionDenied": "A helymeghatározási engedélyt elutasították. Kérjük, engedélyezze a böngésző beállításaiban.",
+    "timeout": "Nem sikerült időben lekérni a helyzetet. Kérjük, próbálja újra egy tisztább égbolttal rendelkező területen.",
+    "descriptionApi": "Nem sikerült lekérni a helyadatokat a szerverről. Kérjük, próbálja újra."
+  },
+  "geolocationNotSupported": {
+    "title": "A geolokáció nem támogatott",
+    "description": "A böngészője nem támogatja a geolokációt."
+  },
+  "pestIdentification": {
+    "title": "Kártevő- és Betegségazonosító",
+    "description": "Töltsön fel egy képet egy érintett növényről a diagnózishoz."
+  },
+  "chooseFile": "Fájl kiválasztása",
+  "noFileChosen": "Nincs fájl kiválasztva",
+  "cropImage": "Kép körülvágása",
+  "diagnosePlant": "Növény diagnosztizálása",
+  "diagnosis": "Diagnózis",
+  "organicRemedies": "Organikus szerek",
+  "inorganicRemedies": "Szervetlen szerek",
+  "imageCropped": {
+    "title": "Kép körülvágva",
+    "description": "A kép sikeresen körül lett vágva."
+  },
+  "croppingFailed": {
+    "title": "Körülvágás sikertelen",
+    "description": "Nem sikerült körülvágni a képet."
+  },
+  "noImage": {
+    "title": "Nincs kép",
+    "description": "Kérjük, először töltsön fel egy képet."
+  },
+  "cropInProgress": {
+    "title": "Körülvágás folyamatban",
+    "description": "Kérjük, vágja körül a képet a diagnosztizálás előtt."
+  },
+  "weatherReport": {
+    "title": "Időjárás-jelentés",
+    "temperature": "Hőmérséklet",
+    "humidity": "Páratartalom",
+    "wind": "Szél",
+    "forecast": "Előrejelzés",
+    "noData": "Adjon meg egy helyet az időjárás-jelentés megtekintéséhez."
+  },
+  "marketPrices": {
+    "title": "Piaci árak",
+    "crop": "Termény",
+    "market": "Piac",
+    "price": "Ár",
+    "noData": "Adjon meg egy helyet a piaci árak megtekintéséhez."
+  },
+  "readAloud": "Olvassa fel",
+  "audioFailed": {
+    "title": "Hanghiba",
+    "description": "Nem sikerült hangot generálni a szöveghez."
+  },
+  "followUp": {
+    "placeholder": "Tegyen fel egy követő kérdést...",
+    "placeholderRecommendation": "Kérdezzen ezekről az ajánlásokról..."
+  },
+  "you": "Ön",
+  "assistant": "Asszisztens",
+  "send": "Küldés",
+  "startRecording": "Felvétel indítása",
+  "stopRecording": "Felvétel leállítása",
+  "speechNotSupported": {
+    "title": "A beszédfelismerés nem támogatott",
+    "description": "A böngészője nem támogatja a beszédfelismerést."
+  },
+  "speechError": {
+    "title": "Beszédfelismerési hiba",
+    "description": "Hiba történt a beszédfelismerés során. Kérjük, próbálja újra."
+  },
+  "whereToBuy": "Hol kapható",
+  "buyNow": "Vásárlás most",
+  "completeRecommendation": {
+    "title": "Teljes körű mezőgazdasági ajánlások",
+    "description": "Töltse fel a talajvizsgálati jelentését személyre szabott termény- és gazdálkodási gyakorlati tanácsokért."
+  },
+  "fileTooLarge": {
+    "title": "Túl nagy fájl",
+    "description": "Kérjük, töltsön fel egy 4 MB-nál kisebb fájlt."
+  },
+  "noFile": {
+    "title": "Nincs fájl kiválasztva",
+    "description": "Kérjük, válasszon ki egy talajvizsgálati jelentést a feltöltéshez."
+  },
+  "noLocation": {
+    "title": "Helyzet nincs beállítva",
+    "description": "Kérjük, állítsa be a helyzetét a fenti kártyán, mielőtt ajánlást kapna."
+  }
+}

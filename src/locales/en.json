@@ -7,7 +7,20 @@
     "es": "Español (Spanish)",
     "fr": "Français (French)",
     "de": "Deutsch (German)",
-    "it": "Italiano (Italian)"
+    "it": "Italiano (Italian)",
+    "pl": "Polski (Polish)",
+    "pt": "Português (Portuguese)",
+    "uk": "Українська (Ukrainian)",
+    "nl": "Nederlands (Dutch)",
+    "da": "Dansk (Danish)",
+    "sv": "Svenska (Swedish)",
+    "ro": "Română (Romanian)",
+    "bg": "Български (Bulgarian)",
+    "ca": "Català (Catalan)",
+    "fi": "Suomi (Finnish)",
+    "ga": "Gaeilge (Irish)",
+    "et": "Eesti (Estonian)",
+    "hu": "Magyar (Hungarian)"
   },
   "seo": {
     "title": "Farm Advisor AI | AI Agricultural Advisor for European Farmers",

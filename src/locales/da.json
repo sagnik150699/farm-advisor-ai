@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Skift sprog",
+  "language": {
+    "en": "English (Engelsk)",
+    "es": "Español (Spansk)",
+    "fr": "Français (Fransk)",
+    "de": "Deutsch (Tysk)",
+    "it": "Italiano (Italiensk)",
+    "pl": "Polski (Polsk)",
+    "pt": "Português (Portugisisk)",
+    "uk": "Українська (Ukrainsk)",
+    "nl": "Nederlands (Hollandsk)",
+    "da": "Dansk (Danish)",
+    "sv": "Svenska (Svensk)",
+    "ro": "Română (Rumænsk)",
+    "bg": "Български (Bulgarsk)",
+    "ca": "Català (Catalansk)",
+    "fi": "Suomi (Finsk)",
+    "ga": "Gaeilge (Irsk)",
+    "et": "Eesti (Estisk)",
+    "hu": "Magyar (Ungarsk)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Landbrugsrådgiver for Europæiske Landmænd",
+    "description": "Få AI-drevne afgrødeanbefalinger, skadedyrs- og sygdomsidentifikation, realtidsmarkedspriser og lokale vejrrapporter for at hjælpe europæiske landmænd med at træffe informerede beslutninger.",
+    "keywords": "landbrugsrådgiver, AI landbrug, afgrødeanbefaling, skadedyrsidentifikation, europæisk landmand, landbrugsapp, landbrugsassistent",
+    "og": {
+      "title": "Farm Advisor AI | AI Landbrugsrådgiver",
+      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser og vejrrapporter."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Landbrugsrådgiver",
+      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser og vejrrapporter."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Afgrødeanbefalinger",
+    "description": "Få AI-drevne afgrødeforslag baseret på dine lokale forhold."
+  },
+  "useMyLocation": "Brug min placering",
+  "location": "Placering",
+  "location.placeholder": "f.eks. Jylland",
+  "soilType": {
+    "label": "Jordtype",
+    "placeholder": "Vælg en jordtype",
+    "alluvial": "Alluvial",
+    "black": "Sortjord (Chernozem)",
+    "redAndYellow": "Rød og Gul (Podsol)",
+    "laterite": "Laterit",
+    "arid": "Aridisol (Ørken)"
+  },
+  "weatherPatterns": {
+    "label": "Vejrmønstre",
+    "placeholder": "Vælg vejrmønstre",
+    "tropicalMonsoon": "Tropisk monsun",
+    "hotAndDry": "Varm og tør sommer",
+    "mildWinter": "Mild, våd vinter",
+    "semiArid": "Semi-tør",
+    "tropicalWetAndDry": "Tropisk våd og tør",
+    "humidSubtropical": "Fugtig subtropisk",
+    "mountain": "Bjerg"
+  },
+  "getRecommendations": "Få Anbefalinger",
+  "ourRecommendation": "Vores Anbefaling:",
+  "locationDetected": {
+    "title": "Placering Registreret",
+    "description": "Placering og vejrmønstre er blevet udfyldt."
+  },
+  "soilTypeGuessed": {
+    "title": "Jordtype Foreslået",
+    "description": "Vi har foreslået en jordtype baseret på din placering:"
+  },
+  "error": {
+    "title": "Fejl"
+  },
+  "geolocationError": {
+    "title": "Geolokationsfejl",
+    "description": "Kunne ikke hente din placering. Tjek venligst din browsers webstedstilladelser og prøv igen.",
+    "permissionDenied": "Placeringstilladelse blev nægtet. Aktiver den venligst i dine browserindstillinger.",
+    "timeout": "Kunne ikke hente placering i tide. Prøv venligst igen i et område med klarere udsyn til himlen.",
+    "descriptionApi": "Kunne ikke hente placeringsoplysninger fra serveren. Prøv venligst igen."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolokation Ikke Understøttet",
+    "description": "Din browser understøtter ikke geolokation."
+  },
+  "pestIdentification": {
+    "title": "Skadedyrs- & Sygdoms-ID",
+    "description": "Upload et billede af en angrebet plante for at få en diagnose."
+  },
+  "chooseFile": "Vælg Fil",
+  "noFileChosen": "Ingen fil valgt",
+  "cropImage": "Beskær Billede",
+  "diagnosePlant": "Diagnosticer Plante",
+  "diagnosis": "Diagnose",
+  "organicRemedies": "Organiske Midler",
+  "inorganicRemedies": "Uorganiske Midler",
+  "imageCropped": {
+    "title": "Billede Beskåret",
+    "description": "Billedet er blevet beskåret med succes."
+  },
+  "croppingFailed": {
+    "title": "Beskæring Mislykkedes",
+    "description": "Kunne ikke beskære billedet."
+  },
+  "noImage": {
+    "title": "Intet Billede",
+    "description": "Upload venligst et billede først."
+  },
+  "cropInProgress": {
+    "title": "Beskæring I Gang",
+    "description": "Beskær venligst billedet før diagnosticering."
+  },
+  "weatherReport": {
+    "title": "Vejrudsigt",
+    "temperature": "Temperatur",
+    "humidity": "Fugtighed",
+    "wind": "Vind",
+    "forecast": "Prognose",
+    "noData": "Indtast en placering for at se vejrrapporten."
+  },
+  "marketPrices": {
+    "title": "Markedspriser",
+    "crop": "Afgrøde",
+    "market": "Marked",
+    "price": "Pris",
+    "noData": "Indtast en placering for at se markedspriser."
+  },
+  "readAloud": "Læs højt",
+  "audioFailed": {
+    "title": "Lyd Fejlede",
+    "description": "Kunne ikke generere lyd til teksten."
+  },
+  "followUp": {
+    "placeholder": "Stil et opfølgende spørgsmål...",
+    "placeholderRecommendation": "Spørg om disse anbefalinger..."
+  },
+  "you": "Du",
+  "assistant": "Assistent",
+  "send": "Send",
+  "startRecording": "Start optagelse",
+  "stopRecording": "Stop optagelse",
+  "speechNotSupported": {
+    "title": "Talegenkendelse Understøttes Ikke",
+    "description": "Din browser understøtter ikke talegenkendelse."
+  },
+  "speechError": {
+    "title": "Fejl i Talegenkendelse",
+    "description": "Der opstod en fejl under talegenkendelse. Prøv venligst igen."
+  },
+  "whereToBuy": "Hvor kan man købe",
+  "buyNow": "Køb Nu",
+  "completeRecommendation": {
+    "title": "Komplette Landbrugsanbefalinger",
+    "description": "Upload din jordprøverapport for personlig rådgivning om afgrøder og landbrugspraksis."
+  },
+  "fileTooLarge": {
+    "title": "Filen er for stor",
+    "description": "Upload venligst en fil, der er mindre end 4MB."
+  },
+  "noFile": {
+    "title": "Ingen Fil Valgt",
+    "description": "Vælg venligst en jordprøverapport til upload."
+  },
+  "noLocation": {
+    "title": "Placering Ikke Angivet",
+    "description": "Angiv venligst din placering på kortet ovenfor, før du får en anbefaling."
+  }
+}

@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Mudar idioma",
+  "language": {
+    "en": "English (Inglês)",
+    "es": "Español (Espanhol)",
+    "fr": "Français (Francês)",
+    "de": "Deutsch (Alemão)",
+    "it": "Italiano (Italiano)",
+    "pl": "Polski (Polonês)",
+    "pt": "Português (Portuguese)",
+    "uk": "Українська (Ucraniano)",
+    "nl": "Nederlands (Holandês)",
+    "da": "Dansk (Dinamarquês)",
+    "sv": "Svenska (Sueco)",
+    "ro": "Română (Romeno)",
+    "bg": "Български (Búlgaro)",
+    "ca": "Català (Catalão)",
+    "fi": "Suomi (Finlandês)",
+    "ga": "Gaeilge (Irlandês)",
+    "et": "Eesti (Estoniano)",
+    "hu": "Magyar (Húngaro)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Consultor Agrícola de IA para Agricultores Europeus",
+    "description": "Receba recomendações de culturas orientadas por IA, identificação de pragas e doenças, preços de mercado em tempo real e relatórios meteorológicos localizados para ajudar os agricultores europeus a tomar decisões informadas.",
+    "keywords": "consultor agrícola, agricultura de IA, recomendação de culturas, identificação de pragas, agricultor europeu, aplicativo de agricultura, assistente de agricultura",
+    "og": {
+      "title": "Farm Advisor AI | Consultor Agrícola de IA",
+      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado e relatórios meteorológicos."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Consultor Agrícola de IA",
+      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado e relatórios meteorológicos."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Recomendações de Culturas",
+    "description": "Receba sugestões de culturas orientadas por IA com base nas suas condições locais."
+  },
+  "useMyLocation": "Usar Minha Localização",
+  "location": "Localização",
+  "location.placeholder": "ex: Alentejo",
+  "soilType": {
+    "label": "Tipo de Solo",
+    "placeholder": "Selecione um tipo de solo",
+    "alluvial": "Aluvial",
+    "black": "Chernozem (Preto)",
+    "redAndYellow": "Podzol (Vermelho e Amarelo)",
+    "laterite": "Laterita",
+    "arid": "Aridisol (Deserto)"
+  },
+  "weatherPatterns": {
+    "label": "Padrões Climáticos",
+    "placeholder": "Selecione os padrões climáticos",
+    "tropicalMonsoon": "Monção Tropical",
+    "hotAndDry": "Verão Quente e Seco",
+    "mildWinter": "Inverno Suave e Úmido",
+    "semiArid": "Semi-árido",
+    "tropicalWetAndDry": "Tropical Úmido e Seco",
+    "humidSubtropical": "Subtropical Úmido",
+    "mountain": "Montanha"
+  },
+  "getRecommendations": "Obter Recomendações",
+  "ourRecommendation": "Nossa Recomendação:",
+  "locationDetected": {
+    "title": "Localização Detectada",
+    "description": "Localização e padrões climáticos foram preenchidos."
+  },
+  "soilTypeGuessed": {
+    "title": "Tipo de Solo Sugerido",
+    "description": "Sugerimos um tipo de solo com base na sua localização:"
+  },
+  "error": {
+    "title": "Erro"
+  },
+  "geolocationError": {
+    "title": "Erro de Geolocalização",
+    "description": "Não foi possível obter a sua localização. Verifique as permissões do site no seu navegador e tente novamente.",
+    "permissionDenied": "A permissão de localização foi negada. Ative-a nas configurações do seu navegador.",
+    "timeout": "Não foi possível obter a localização a tempo. Tente novamente numa área com uma visão mais clara do céu.",
+    "descriptionApi": "Não foi possível obter detalhes da localização do servidor. Por favor, tente novamente."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocalização Não Suportada",
+    "description": "O seu navegador não suporta geolocalização."
+  },
+  "pestIdentification": {
+    "title": "ID de Pragas e Doenças",
+    "description": "Envie uma foto de uma planta afetada para obter um diagnóstico."
+  },
+  "chooseFile": "Escolher Ficheiro",
+  "noFileChosen": "Nenhum ficheiro escolhido",
+  "cropImage": "Cortar Imagem",
+  "diagnosePlant": "Diagnosticar Planta",
+  "diagnosis": "Diagnóstico",
+  "organicRemedies": "Remédios Orgânicos",
+  "inorganicRemedies": "Remédios Inorgânicos",
+  "imageCropped": {
+    "title": "Imagem Cortada",
+    "description": "A imagem foi cortada com sucesso."
+  },
+  "croppingFailed": {
+    "title": "Falha ao Cortar",
+    "description": "Não foi possível cortar a imagem."
+  },
+  "noImage": {
+    "title": "Sem Imagem",
+    "description": "Por favor, envie uma imagem primeiro."
+  },
+  "cropInProgress": {
+    "title": "Corte em Andamento",
+    "description": "Por favor, corte a imagem antes de diagnosticar."
+  },
+  "weatherReport": {
+    "title": "Boletim Meteorológico",
+    "temperature": "Temperatura",
+    "humidity": "Umidade",
+    "wind": "Vento",
+    "forecast": "Previsão",
+    "noData": "Insira uma localização para ver o boletim meteorológico."
+  },
+  "marketPrices": {
+    "title": "Preços de Mercado",
+    "crop": "Cultura",
+    "market": "Mercado",
+    "price": "Preço",
+    "noData": "Insira uma localização para ver os preços de mercado."
+  },
+  "readAloud": "Ler em voz alta",
+  "audioFailed": {
+    "title": "Falha no Áudio",
+    "description": "Não foi possível gerar áudio para o texto."
+  },
+  "followUp": {
+    "placeholder": "Faça uma pergunta de seguimento...",
+    "placeholderRecommendation": "Pergunte sobre estas recomendações..."
+  },
+  "you": "Você",
+  "assistant": "Assistente",
+  "send": "Enviar",
+  "startRecording": "Começar a gravar",
+  "stopRecording": "Parar de gravar",
+  "speechNotSupported": {
+    "title": "Reconhecimento de Fala Não Suportado",
+    "description": "O seu navegador não suporta reconhecimento de fala."
+  },
+  "speechError": {
+    "title": "Erro no Reconhecimento de Fala",
+    "description": "Ocorreu um erro durante o reconhecimento de fala. Por favor, tente novamente."
+  },
+  "whereToBuy": "Onde Comprar",
+  "buyNow": "Comprar Agora",
+  "completeRecommendation": {
+    "title": "Recomendações Agrícolas Completas",
+    "description": "Envie o seu relatório de análise de solo para aconselhamento personalizado sobre culturas e práticas agrícolas."
+  },
+  "fileTooLarge": {
+    "title": "Ficheiro Demasiado Grande",
+    "description": "Por favor, envie um ficheiro com menos de 4MB."
+  },
+  "noFile": {
+    "title": "Nenhum Ficheiro Selecionado",
+    "description": "Por favor, selecione um relatório de análise de solo para enviar."
+  },
+  "noLocation": {
+    "title": "Localização Não Definida",
+    "description": "Por favor, defina a sua localização no cartão acima antes de obter uma recomendação."
+  }
+}

@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const GetMarketPricesInputSchema = z.object({
   location: z.string().describe('The location to get market prices for.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type GetMarketPricesInput = z.infer<typeof GetMarketPricesInputSchema>;
 
