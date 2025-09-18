@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Vaihda kieli",
+  "language": {
+    "en": "English (Englanti)",
+    "es": "Español (Espanja)",
+    "fr": "Français (Ranska)",
+    "de": "Deutsch (Saksa)",
+    "it": "Italiano (Italia)",
+    "pl": "Polski (Puola)",
+    "pt": "Português (Portugali)",
+    "uk": "Українська (Ukraina)",
+    "nl": "Nederlands (Hollanti)",
+    "da": "Dansk (Tanska)",
+    "sv": "Svenska (Ruotsi)",
+    "ro": "Română (Romania)",
+    "bg": "Български (Bulgaria)",
+    "ca": "Català (Katalaani)",
+    "fi": "Suomi (Finnish)",
+    "ga": "Gaeilge (Irlanti)",
+    "et": "Eesti (Viro)",
+    "hu": "Magyar (Unkari)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Maatalousneuvoja Eurooppalaisille Viljelijöille",
+    "description": "Hanki tekoälyyn perustuvia viljelykasvisuosituksia, tuholaisten ja tautien tunnistusta, reaaliaikaisia markkinahintoja ja paikallisia sääraportteja auttaaksesi eurooppalaisia viljelijöitä tekemään tietoon perustuvia päätöksiä.",
+    "keywords": "maatalousneuvoja, tekoälymaatalous, viljelykasvisuositus, tuholaisten tunnistus, eurooppalainen viljelijä, maataloussovellus, viljelyassistentti",
+    "og": {
+      "title": "Farm Advisor AI | AI Maatalousneuvoja",
+      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin ja sääraportteihin."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Maatalousneuvoja",
+      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin ja sääraportteihin."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Viljelykasvisuositukset",
+    "description": "Hanki tekoälyyn perustuvia viljelykasviehdotuksia paikallisten olosuhteidesi perusteella."
+  },
+  "useMyLocation": "Käytä sijaintiani",
+  "location": "Sijainti",
+  "location.placeholder": "esim. Savo",
+  "soilType": {
+    "label": "Maaperätyyppi",
+    "placeholder": "Valitse maaperätyyppi",
+    "alluvial": "Alluviaalimaa",
+    "black": "Mustamulta (Chernozem)",
+    "redAndYellow": "Puna- ja Keltamaa (Podsol)",
+    "laterite": "Lateriitti",
+    "arid": "Aridisoli (Aavikko)"
+  },
+  "weatherPatterns": {
+    "label": "Säämallit",
+    "placeholder": "Valitse säämallit",
+    "tropicalMonsoon": "Trooppinen monsuuni",
+    "hotAndDry": "Kuuma ja kuiva kesä",
+    "mildWinter": "Lievä, kostea talvi",
+    "semiArid": "Puolikuiva",
+    "tropicalWetAndDry": "Trooppinen kostea ja kuiva",
+    "humidSubtropical": "Kostea subtrooppinen",
+    "mountain": "Vuoristo"
+  },
+  "getRecommendations": "Hae Suositukset",
+  "ourRecommendation": "Meidän Suosituksemme:",
+  "locationDetected": {
+    "title": "Sijainti Havaittu",
+    "description": "Sijainti ja säämallit on täytetty."
+  },
+  "soilTypeGuessed": {
+    "title": "Maaperätyyppi Ehdotettu",
+    "description": "Olemme ehdottaneet maaperätyyppiä sijaintisi perusteella:"
+  },
+  "error": {
+    "title": "Virhe"
+  },
+  "geolocationError": {
+    "title": "Geosijaintivirhe",
+    "description": "Sijaintiasi ei voitu hakea. Tarkista selaimesi sivustoasetukset ja yritä uudelleen.",
+    "permissionDenied": "Sijaintilupa evättiin. Ota se käyttöön selaimesi asetuksissa.",
+    "timeout": "Sijaintia ei voitu hakea ajoissa. Yritä uudelleen alueella, josta on selkeämpi näkymä taivaalle.",
+    "descriptionApi": "Sijaintitietoja ei voitu hakea palvelimelta. Yritä myöhemmin uudelleen."
+  },
+  "geolocationNotSupported": {
+    "title": "Geosijaintia Ei Tueta",
+    "description": "Selaimesi ei tue geosijaintia."
+  },
+  "pestIdentification": {
+    "title": "Tuholais- ja Tautitunnistus",
+    "description": "Lataa kuva sairaasta kasvista saadaksesi diagnoosin."
+  },
+  "chooseFile": "Valitse Tiedosto",
+  "noFileChosen": "Ei tiedostoa valittu",
+  "cropImage": "Rajaa Kuva",
+  "diagnosePlant": "Diagnosoi Kasvi",
+  "diagnosis": "Diagnoosi",
+  "organicRemedies": "Orgaaniset Torjuntakeinot",
+  "inorganicRemedies": "Epäorgaaniset Torjuntakeinot",
+  "imageCropped": {
+    "title": "Kuva Rajattu",
+    "description": "Kuva on rajattu onnistuneesti."
+  },
+  "croppingFailed": {
+    "title": "Rajaaminen Epäonnistui",
+    "description": "Kuvaa ei voitu rajata."
+  },
+  "noImage": {
+    "title": "Ei Kuvaa",
+    "description": "Lataa ensin kuva."
+  },
+  "cropInProgress": {
+    "title": "Rajaaminen Kesken",
+    "description": "Rajaa kuva ennen diagnoosin tekemistä."
+  },
+  "weatherReport": {
+    "title": "Sääraportti",
+    "temperature": "Lämpötila",
+    "humidity": "Kosteus",
+    "wind": "Tuuli",
+    "forecast": "Ennuste",
+    "noData": "Syötä sijainti nähdäksesi sääraportin."
+  },
+  "marketPrices": {
+    "title": "Markkinahinnat",
+    "crop": "Viljelykasvi",
+    "market": "Markkinat",
+    "price": "Hinta",
+    "noData": "Syötä sijainti nähdäksesi markkinahinnat."
+  },
+  "readAloud": "Lue ääneen",
+  "audioFailed": {
+    "title": "Äänivirhe",
+    "description": "Ääntä ei voitu luoda tekstille."
+  },
+  "followUp": {
+    "placeholder": "Kysy jatkokysymys...",
+    "placeholderRecommendation": "Kysy näistä suosituksista..."
+  },
+  "you": "Sinä",
+  "assistant": "Assistentti",
+  "send": "Lähetä",
+  "startRecording": "Aloita nauhoitus",
+  "stopRecording": "Lopeta nauhoitus",
+  "speechNotSupported": {
+    "title": "Puheentunnistusta Ei Tueta",
+    "description": "Selaimesi ei tue puheentunnistusta."
+  },
+  "speechError": {
+    "title": "Puheentunnistusvirhe",
+    "description": "Puheentunnistuksessa tapahtui virhe. Yritä uudelleen."
+  },
+  "whereToBuy": "Mistä Ostaa",
+  "buyNow": "Osta Nyt",
+  "completeRecommendation": {
+    "title": "Täydelliset Maataloussuositukset",
+    "description": "Lataa maaperän analyysiraporttisi saadaksesi henkilökohtaisia neuvoja viljelykasveista ja viljelykäytännöistä."
+  },
+  "fileTooLarge": {
+    "title": "Tiedosto Liian Suuri",
+    "description": "Lataa tiedosto, joka on pienempi kuin 4 Mt."
+  },
+  "noFile": {
+    "title": "Tiedostoa Ei Valittu",
+    "description": "Valitse ladattava maaperän analyysiraportti."
+  },
+  "noLocation": {
+    "title": "Sijaintia Ei Asetettu",
+    "description": "Aseta sijaintisi yllä olevaan korttiin ennen suosituksen saamista."
+  }
+}

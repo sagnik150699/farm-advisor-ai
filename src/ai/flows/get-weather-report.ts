@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const GetWeatherReportInputSchema = z.object({
   location: z.string().describe('The location to get the weather report for.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type GetWeatherReportInput = z.infer<typeof GetWeatherReportInputSchema>;
 

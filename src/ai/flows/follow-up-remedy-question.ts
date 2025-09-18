@@ -15,7 +15,7 @@ const FollowUpRemedyQuestionInputSchema = z.object({
   diagnosis: z.string().describe('The original diagnosis of the plant issue.'),
   remedy: z.string().describe('The specific remedy the user is asking about.'),
   question: z.string().describe('The user\'s follow-up question.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type FollowUpRemedyQuestionInput = z.infer<typeof FollowUpRemedyQuestionInputSchema>;
 

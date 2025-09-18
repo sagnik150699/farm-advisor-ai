@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Athraigh teanga",
+  "language": {
+    "en": "English (Béarla)",
+    "es": "Español (Spáinnis)",
+    "fr": "Français (Fraincis)",
+    "de": "Deutsch (Gearmáinis)",
+    "it": "Italiano (Iodáilis)",
+    "pl": "Polski (Polainnis)",
+    "pt": "Português (Portaingéilis)",
+    "uk": "Українська (Úcráinis)",
+    "nl": "Nederlands (Ollainnis)",
+    "da": "Dansk (Danmhairgis)",
+    "sv": "Svenska (Sualainnis)",
+    "ro": "Română (Rómáinis)",
+    "bg": "Български (Bulgáiris)",
+    "ca": "Català (Catalóinis)",
+    "fi": "Suomi (Fionlainnis)",
+    "ga": "Gaeilge (Irish)",
+    "et": "Eesti (Eastóinis)",
+    "hu": "Magyar (Ungáiris)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI d'Fheirmeoirí na hEorpa",
+    "description": "Faigh moltaí barr AI-bhunaithe, sainaithint lotnaidí agus galair, praghsanna margaidh fíor-ama, agus tuarascálacha aimsire logánta chun cabhrú le feirmeoirí Eorpacha cinntí eolasacha a dhéanamh.",
+    "keywords": "comhairleoir talmhaíochta, talmhaíocht AI, moladh barr, sainaithint lotnaidí, feirmeoir Eorpach, aip talmhaíochta, cúntóir feirmeoireachta",
+    "og": {
+      "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI",
+      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, agus tuarascálacha aimsire."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI",
+      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, agus tuarascálacha aimsire."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Moltaí Barr",
+    "description": "Faigh moltaí barr AI-bhunaithe bunaithe ar do dhálaí áitiúla."
+  },
+  "useMyLocation": "Úsáid Mo Láthair",
+  "location": "Láthair",
+  "location.placeholder": "m.sh. Cúige Mumhan",
+  "soilType": {
+    "label": "Cineál Ithreach",
+    "placeholder": "Roghnaigh cineál ithreach",
+    "alluvial": "Alluvium",
+    "black": "Chernozem (Dubh)",
+    "redAndYellow": "Podsol (Dearg agus Buí)",
+    "laterite": "Laterite",
+    "arid": "Aridisol (Fásach)"
+  },
+  "weatherPatterns": {
+    "label": "Patrúin Aimsire",
+    "placeholder": "Roghnaigh patrúin aimsire",
+    "tropicalMonsoon": "Monsún trópaiceach",
+    "hotAndDry": "Samhradh te agus tirim",
+    "mildWinter": "Geimhreadh séimh, fliuch",
+    "semiArid": "Leath-arid",
+    "tropicalWetAndDry": "Trópaiceach fliuch agus tirim",
+    "humidSubtropical": "Fothrópaiceach tais",
+    "mountain": "Sliabh"
+  },
+  "getRecommendations": "Faigh Moltaí",
+  "ourRecommendation": "Ár Moladh:",
+  "locationDetected": {
+    "title": "Láthair Aimsithe",
+    "description": "Tá an láthair agus na patrúin aimsire líonta isteach."
+  },
+  "soilTypeGuessed": {
+    "title": "Cineál Ithreach Molta",
+    "description": "Mhol muid cineál ithreach bunaithe ar do láthair:"
+  },
+  "error": {
+    "title": "Earráid"
+  },
+  "geolocationError": {
+    "title": "Earráid Geolocation",
+    "description": "Níorbh fhéidir do láthair a fháil. Seiceáil ceadanna an tsuímh i do bhrabhsálaí agus bain triail as arís.",
+    "permissionDenied": "Diúltaíodh cead suímh. Cumasaigh é i socruithe do bhrabhsálaí.",
+    "timeout": "Níorbh fhéidir an láthair a fháil in am. Bain triail as arís i gceantar le radharc níos soiléire ar an spéir.",
+    "descriptionApi": "Níorbh fhéidir sonraí suímh a fháil ón bhfreastalaí. Bain triail as arís."
+  },
+  "geolocationNotSupported": {
+    "title": "Ní Thacaítear le Geolocation",
+    "description": "Ní thacaíonn do bhrabhsálaí le geolocation."
+  },
+  "pestIdentification": {
+    "title": "Aitheantas Lotnaidí & Galar",
+    "description": "Uaslódáil grianghraf de phlanda a bhfuil tionchar air chun diagnóis a fháil."
+  },
+  "chooseFile": "Roghnaigh Comhad",
+  "noFileChosen": "Níl aon chomhad roghnaithe",
+  "cropImage": "Bearr an Íomhá",
+  "diagnosePlant": "Diagnóisigh an Planda",
+  "diagnosis": "Diagnóis",
+  "organicRemedies": "Leigheasanna Orgánacha",
+  "inorganicRemedies": "Leigheasanna Neamhorgánacha",
+  "imageCropped": {
+    "title": "Íomhá Bearrtha",
+    "description": "D'éirigh leis an íomhá a bhearradh."
+  },
+  "croppingFailed": {
+    "title": "Theip ar Bhearradh",
+    "description": "Níorbh fhéidir an íomhá a bhearradh."
+  },
+  "noImage": {
+    "title": "Gan Íomhá",
+    "description": "Uaslódáil íomhá ar dtús."
+  },
+  "cropInProgress": {
+    "title": "Bearradh ar siúl",
+    "description": "Bearr an íomhá le do thoil sula ndéanann tú diagnóis."
+  },
+  "weatherReport": {
+    "title": "Tuarascáil Aimsire",
+    "temperature": "Teocht",
+    "humidity": "Bogthaise",
+    "wind": "Gaoth",
+    "forecast": "Réamhaisnéis",
+    "noData": "Cuir isteach láthair chun an tuarascáil aimsire a fheiceáil."
+  },
+  "marketPrices": {
+    "title": "Praghsanna Margaidh",
+    "crop": "Barr",
+    "market": "Margadh",
+    "price": "Praghas",
+    "noData": "Cuir isteach láthair chun praghsanna margaidh a fheiceáil."
+  },
+  "readAloud": "Léigh os ard",
+  "audioFailed": {
+    "title": "Theip ar an Fuaim",
+    "description": "Níorbh fhéidir fuaim a ghiniúint don téacs."
+  },
+  "followUp": {
+    "placeholder": "Cuir ceist leantach...",
+    "placeholderRecommendation": "Fiafraigh faoi na moltaí seo..."
+  },
+  "you": "Tú",
+  "assistant": "Cúntóir",
+  "send": "Seol",
+  "startRecording": "Tosaigh ag taifeadadh",
+  "stopRecording": "Stop ag taifeadadh",
+  "speechNotSupported": {
+    "title": "Ní Thacaítear le hAithint Urlabhra",
+    "description": "Ní thacaíonn do bhrabhsálaí le haithint urlabhra."
+  },
+  "speechError": {
+    "title": "Earráid Aithint Urlabhra",
+    "description": "Tharla earráid le linn aithint urlabhra. Bain triail as arís."
+  },
+  "whereToBuy": "Cá háit le Ceannach",
+  "buyNow": "Ceannaigh Anois",
+  "completeRecommendation": {
+    "title": "Moltaí Talmhaíochta Comhlána",
+    "description": "Uaslódáil do thuairisc ar thástáil ithreach le haghaidh comhairle phearsantaithe ar bharra agus ar chleachtais feirmeoireachta."
+  },
+  "fileTooLarge": {
+    "title": "Comhad Ró-Mhór",
+    "description": "Uaslódáil comhad níos lú ná 4MB le do thoil."
+  },
+  "noFile": {
+    "title": "Níl Aon Chomhad Roghnaithe",
+    "description": "Roghnaigh tuairisc ar thástáil ithreach le huaslódáil le do thoil."
+  },
+  "noLocation": {
+    "title": "Láthair Gan Socrú",
+    "description": "Socraigh do láthair sa chárta thuas le do thoil sula bhfaigheann tú moladh."
+  }
+}

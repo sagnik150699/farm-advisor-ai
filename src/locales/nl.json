@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Taal wijzigen",
+  "language": {
+    "en": "English (Engels)",
+    "es": "Español (Spaans)",
+    "fr": "Français (Frans)",
+    "de": "Deutsch (Duits)",
+    "it": "Italiano (Italiaans)",
+    "pl": "Polski (Pools)",
+    "pt": "Português (Portugees)",
+    "uk": "Українська (Oekraïens)",
+    "nl": "Nederlands (Dutch)",
+    "da": "Dansk (Deens)",
+    "sv": "Svenska (Zweeds)",
+    "ro": "Română (Roemeens)",
+    "bg": "Български (Bulgaars)",
+    "ca": "Català (Catalaans)",
+    "fi": "Suomi (Fins)",
+    "ga": "Gaeilge (Iers)",
+    "et": "Eesti (Ests)",
+    "hu": "Magyar (Hongaars)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Landbouwadviseur voor Europese Boeren",
+    "description": "Ontvang AI-gestuurde gewasadviezen, plaag- en ziekte-identificatie, realtime marktprijzen en lokale weersvoorspellingen om Europese boeren te helpen geïnformeerde beslissingen te nemen.",
+    "keywords": "landbouwadviseur, AI landbouw, gewasadvies, plaagidentificatie, europese boer, landbouw app, boerenassistent",
+    "og": {
+      "title": "Farm Advisor AI | AI Landbouwadviseur",
+      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen en weersvoorspellingen."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Landbouwadviseur",
+      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen en weersvoorspellingen."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Gewasadviezen",
+    "description": "Ontvang AI-gestuurde gewassuggesties op basis van uw lokale omstandigheden."
+  },
+  "useMyLocation": "Gebruik mijn locatie",
+  "location": "Locatie",
+  "location.placeholder": "bijv. Flevoland",
+  "soilType": {
+    "label": "Grondsoort",
+    "placeholder": "Selecteer een grondsoort",
+    "alluvial": "Alluviaal",
+    "black": "Zwarte aarde (Chernozem)",
+    "redAndYellow": "Rode en Gele (Podzol)",
+    "laterite": "Lateriet",
+    "arid": "Aridisol (Woestijn)"
+  },
+  "weatherPatterns": {
+    "label": "Weerpatronen",
+    "placeholder": "Selecteer weerpatronen",
+    "tropicalMonsoon": "Tropische moesson",
+    "hotAndDry": "Hete en droge zomer",
+    "mildWinter": "Milde, natte winter",
+    "semiArid": "Semi-aride",
+    "tropicalWetAndDry": "Tropisch nat en droog",
+    "humidSubtropical": "Vochtig subtropisch",
+    "mountain": "Berg"
+  },
+  "getRecommendations": "Advies Ophalen",
+  "ourRecommendation": "Ons Advies:",
+  "locationDetected": {
+    "title": "Locatie Gedetecteerd",
+    "description": "Locatie en weerpatronen zijn ingevuld."
+  },
+  "soilTypeGuessed": {
+    "title": "Grondsoort Voorgesteld",
+    "description": "We hebben een grondsoort voorgesteld op basis van uw locatie:"
+  },
+  "error": {
+    "title": "Fout"
+  },
+  "geolocationError": {
+    "title": "Geolocatiefout",
+    "description": "Kon uw locatie niet ophalen. Controleer de sitemachtigingen van uw browser en probeer het opnieuw.",
+    "permissionDenied": "Locatietoestemming is geweigerd. Schakel deze in uw browserinstellingen in.",
+    "timeout": "Kon locatie niet op tijd ophalen. Probeer het opnieuw in een gebied met een duidelijker zicht op de lucht.",
+    "descriptionApi": "Kan locatiegegevens niet ophalen van de server. Probeer het opnieuw."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocatie Niet Ondersteund",
+    "description": "Uw browser ondersteunt geen geolocatie."
+  },
+  "pestIdentification": {
+    "title": "Plaag- & Ziekte-ID",
+    "description": "Upload een foto van een aangetaste plant voor een diagnose."
+  },
+  "chooseFile": "Kies Bestand",
+  "noFileChosen": "Geen bestand gekozen",
+  "cropImage": "Afbeelding Bijsnijden",
+  "diagnosePlant": "Plant Diagnosticeren",
+  "diagnosis": "Diagnose",
+  "organicRemedies": "Organische Middelen",
+  "inorganicRemedies": "Anorganische Middelen",
+  "imageCropped": {
+    "title": "Afbeelding Bijgesneden",
+    "description": "De afbeelding is succesvol bijgesneden."
+  },
+  "croppingFailed": {
+    "title": "Bijsnijden Mislukt",
+    "description": "Kon de afbeelding niet bijsnijden."
+  },
+  "noImage": {
+    "title": "Geen Afbeelding",
+    "description": "Upload eerst een afbeelding."
+  },
+  "cropInProgress": {
+    "title": "Bijsnijden Bezig",
+    "description": "Snijd de afbeelding bij voordat u een diagnose stelt."
+  },
+  "weatherReport": {
+    "title": "Weerbericht",
+    "temperature": "Temperatuur",
+    "humidity": "Vochtigheid",
+    "wind": "Wind",
+    "forecast": "Voorspelling",
+    "noData": "Voer een locatie in om het weerbericht te zien."
+  },
+  "marketPrices": {
+    "title": "Marktprijzen",
+    "crop": "Gewas",
+    "market": "Markt",
+    "price": "Prijs",
+    "noData": "Voer een locatie in om marktprijzen te zien."
+  },
+  "readAloud": "Lees voor",
+  "audioFailed": {
+    "title": "Audio Mislukt",
+    "description": "Kon geen audio genereren voor de tekst."
+  },
+  "followUp": {
+    "placeholder": "Stel een vervolgvraag...",
+    "placeholderRecommendation": "Vraag naar deze aanbevelingen..."
+  },
+  "you": "U",
+  "assistant": "Assistent",
+  "send": "Verstuur",
+  "startRecording": "Start opname",
+  "stopRecording": "Stop opname",
+  "speechNotSupported": {
+    "title": "Spraakherkenning Niet Ondersteund",
+    "description": "Uw browser ondersteunt geen spraakherkenning."
+  },
+  "speechError": {
+    "title": "Fout bij Spraakherkenning",
+    "description": "Er is een fout opgetreden tijdens de spraakherkenning. Probeer het opnieuw."
+  },
+  "whereToBuy": "Waar te Koop",
+  "buyNow": "Koop Nu",
+  "completeRecommendation": {
+    "title": "Volledige Landbouwadviezen",
+    "description": "Upload uw bodemonderzoeksrapport voor gepersonaliseerd gewas- en landbouwpraktijkadvies."
+  },
+  "fileTooLarge": {
+    "title": "Bestand te Groot",
+    "description": "Upload een bestand kleiner dan 4MB."
+  },
+  "noFile": {
+    "title": "Geen Bestand Geselecteerd",
+    "description": "Selecteer een bodemonderzoeksrapport om te uploaden."
+  },
+  "noLocation": {
+    "title": "Locatie Niet Ingesteld",
+    "description": "Stel uw locatie in op de kaart hierboven voordat u een aanbeveling krijgt."
+  }
+}

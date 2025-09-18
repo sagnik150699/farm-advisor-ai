@@ -16,7 +16,7 @@ const GenerateCropRecommendationsInputSchema = z.object({
   location: z.string().describe('The location of the farm.'),
   soilType: z.string().describe('The type of soil on the farm.'),
   weatherPatterns: z.string().describe('The typical weather patterns for the location.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type GenerateCropRecommendationsInput = z.infer<typeof GenerateCropRecommendationsInputSchema>;
 

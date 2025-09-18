@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Schimbă limba",
+  "language": {
+    "en": "English (Engleză)",
+    "es": "Español (Spaniolă)",
+    "fr": "Français (Franceză)",
+    "de": "Deutsch (Germană)",
+    "it": "Italiano (Italiană)",
+    "pl": "Polski (Poloneză)",
+    "pt": "Português (Portugheză)",
+    "uk": "Українська (Ucraineană)",
+    "nl": "Nederlands (Olandeză)",
+    "da": "Dansk (Daneză)",
+    "sv": "Svenska (Suedeză)",
+    "ro": "Română (Romanian)",
+    "bg": "Български (Bulgară)",
+    "ca": "Català (Catalană)",
+    "fi": "Suomi (Finlandeză)",
+    "ga": "Gaeilge (Irlandeză)",
+    "et": "Eesti (Estonă)",
+    "hu": "Magyar (Maghiară)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Consultant Agricol AI pentru Fermierii Europeni",
+    "description": "Obțineți recomandări de culturi bazate pe AI, identificarea dăunătorilor și bolilor, prețuri de piață în timp real și rapoarte meteo localizate pentru a ajuta fermierii europeni să ia decizii informate.",
+    "keywords": "consultant agricol, agricultură AI, recomandare culturi, identificare dăunători, fermier european, aplicație agricultură, asistent agricol",
+    "og": {
+      "title": "Farm Advisor AI | Consultant Agricol AI",
+      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață și rapoarte meteo."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Consultant Agricol AI",
+      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață și rapoarte meteo."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Recomandări de Culturi",
+    "description": "Obțineți sugestii de culturi bazate pe AI, în funcție de condițiile locale."
+  },
+  "useMyLocation": "Folosește locația mea",
+  "location": "Locație",
+  "location.placeholder": "ex: Transilvania",
+  "soilType": {
+    "label": "Tip de Sol",
+    "placeholder": "Selectați un tip de sol",
+    "alluvial": "Aluvial",
+    "black": "Cernoziom (Negru)",
+    "redAndYellow": "Podzol (Roșu și Galben)",
+    "laterite": "Laterit",
+    "arid": "Aridisol (Deșert)"
+  },
+  "weatherPatterns": {
+    "label": "Modele Meteorologice",
+    "placeholder": "Selectați modelele meteorologice",
+    "tropicalMonsoon": "Muson tropical",
+    "hotAndDry": "Vară caldă și uscată",
+    "mildWinter": "Iarnă blândă și umedă",
+    "semiArid": "Semi-arid",
+    "tropicalWetAndDry": "Tropical umed și uscat",
+    "humidSubtropical": "Subtropical umed",
+    "mountain": "Munte"
+  },
+  "getRecommendations": "Obține Recomandări",
+  "ourRecommendation": "Recomandarea Noastră:",
+  "locationDetected": {
+    "title": "Locație Detectată",
+    "description": "Locația și modelele meteorologice au fost completate."
+  },
+  "soilTypeGuessed": {
+    "title": "Tip de Sol Sugerat",
+    "description": "Am sugerat un tip de sol pe baza locației dvs.:"
+  },
+  "error": {
+    "title": "Eroare"
+  },
+  "geolocationError": {
+    "title": "Eroare de Geolocație",
+    "description": "Nu s-a putut obține locația dvs. Vă rugăm să verificați permisiunile site-ului în browser și să încercați din nou.",
+    "permissionDenied": "Permisiunea de localizare a fost refuzată. Vă rugăm să o activați în setările browserului.",
+    "timeout": "Nu s-a putut obține locația la timp. Vă rugăm să încercați din nou într-o zonă cu o vedere mai clară spre cer.",
+    "descriptionApi": "Nu s-au putut obține detaliile locației de pe server. Vă rugăm să încercați din nou."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocație Neacceptată",
+    "description": "Browserul dvs. nu acceptă geolocația."
+  },
+  "pestIdentification": {
+    "title": "ID Dăunători și Boli",
+    "description": "Încărcați o fotografie a unei plante afectate pentru a obține un diagnostic."
+  },
+  "chooseFile": "Alege Fișier",
+  "noFileChosen": "Niciun fișier ales",
+  "cropImage": "Decupează Imaginea",
+  "diagnosePlant": "Diagnostichează Planta",
+  "diagnosis": "Diagnostic",
+  "organicRemedies": "Remedii Organice",
+  "inorganicRemedies": "Remedii Anorganice",
+  "imageCropped": {
+    "title": "Imagine Decupată",
+    "description": "Imaginea a fost decupată cu succes."
+  },
+  "croppingFailed": {
+    "title": "Decupare Eșuată",
+    "description": "Nu s-a putut decupa imaginea."
+  },
+  "noImage": {
+    "title": "Nicio Imagine",
+    "description": "Vă rugăm să încărcați mai întâi o imagine."
+  },
+  "cropInProgress": {
+    "title": "Decupare în Curs",
+    "description": "Vă rugăm să decupați imaginea înainte de a diagnostica."
+  },
+  "weatherReport": {
+    "title": "Raport Meteo",
+    "temperature": "Temperatură",
+    "humidity": "Umiditate",
+    "wind": "Vânt",
+    "forecast": "Prognoză",
+    "noData": "Introduceți o locație pentru a vedea raportul meteo."
+  },
+  "marketPrices": {
+    "title": "Prețuri de Piață",
+    "crop": "Cultură",
+    "market": "Piață",
+    "price": "Preț",
+    "noData": "Introduceți o locație pentru a vedea prețurile de piață."
+  },
+  "readAloud": "Citește cu voce tare",
+  "audioFailed": {
+    "title": "Eroare Audio",
+    "description": "Nu s-a putut genera audio pentru text."
+  },
+  "followUp": {
+    "placeholder": "Pune o întrebare suplimentară...",
+    "placeholderRecommendation": "Întreabă despre aceste recomandări..."
+  },
+  "you": "Tu",
+  "assistant": "Asistent",
+  "send": "Trimite",
+  "startRecording": "Începe înregistrarea",
+  "stopRecording": "Oprește înregistrarea",
+  "speechNotSupported": {
+    "title": "Recunoaștere Vocală Neacceptată",
+    "description": "Browserul dvs. nu acceptă recunoașterea vocală."
+  },
+  "speechError": {
+    "title": "Eroare de Recunoaștere Vocală",
+    "description": "A apărut o eroare în timpul recunoașterii vocale. Vă rugăm să încercați din nou."
+  },
+  "whereToBuy": "De Unde să Cumperi",
+  "buyNow": "Cumpără Acum",
+  "completeRecommendation": {
+    "title": "Recomandări Agricole Complete",
+    "description": "Încărcați raportul de analiză a solului pentru sfaturi personalizate privind culturile și practicile agricole."
+  },
+  "fileTooLarge": {
+    "title": "Fișier Prea Mare",
+    "description": "Vă rugăm să încărcați un fișier mai mic de 4MB."
+  },
+  "noFile": {
+    "title": "Niciun Fișier Selectat",
+    "description": "Vă rugăm să selectați un raport de analiză a solului pentru a-l încărca."
+  },
+  "noLocation": {
+    "title": "Locație Nesetată",
+    "description": "Vă rugăm să setați locația pe cardul de mai sus înainte de a obține o recomandare."
+  }
+}

@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Zmień język",
+  "language": {
+    "en": "English (Angielski)",
+    "es": "Español (Hiszpański)",
+    "fr": "Français (Francuski)",
+    "de": "Deutsch (Niemiecki)",
+    "it": "Italiano (Włoski)",
+    "pl": "Polski (Polish)",
+    "pt": "Português (Portugalski)",
+    "uk": "Українська (Ukraiński)",
+    "nl": "Nederlands (Holenderski)",
+    "da": "Dansk (Duński)",
+    "sv": "Svenska (Szwedzki)",
+    "ro": "Română (Rumuński)",
+    "bg": "Български (Bułgarski)",
+    "ca": "Català (Kataloński)",
+    "fi": "Suomi (Fiński)",
+    "ga": "Gaeilge (Irlandzki)",
+    "et": "Eesti (Estoński)",
+    "hu": "Magyar (Węgierski)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Doradca Rolniczy AI dla Europejskich Rolników",
+    "description": "Otrzymuj rekomendacje upraw oparte na AI, identyfikację szkodników i chorób, ceny rynkowe w czasie rzeczywistym i lokalne prognozy pogody, aby pomóc europejskim rolnikom podejmować świadome decyzje.",
+    "keywords": "doradca rolniczy, rolnictwo AI, rekomendacje upraw, identyfikacja szkodników, europejski rolnik, aplikacja rolnicza, asystent rolniczy",
+    "og": {
+      "title": "Farm Advisor AI | Doradca Rolniczy AI",
+      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych i prognoz pogody."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Doradca Rolniczy AI",
+      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych i prognoz pogody."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Rekomendacje Upraw",
+    "description": "Otrzymuj sugestie upraw oparte na AI, dostosowane do lokalnych warunków."
+  },
+  "useMyLocation": "Użyj mojej lokalizacji",
+  "location": "Lokalizacja",
+  "location.placeholder": "np. Mazowsze",
+  "soilType": {
+    "label": "Rodzaj Gleby",
+    "placeholder": "Wybierz rodzaj gleby",
+    "alluvial": "Mady rzeczne",
+    "black": "Czarnoziem",
+    "redAndYellow": "Czerwone i żółte (Płowe)",
+    "laterite": "Lateryt",
+    "arid": "Aridisol (Pustynna)"
+  },
+  "weatherPatterns": {
+    "label": "Wzorce Pogodowe",
+    "placeholder": "Wybierz wzorce pogodowe",
+    "tropicalMonsoon": "Monsun tropikalny",
+    "hotAndDry": "Gorące i suche lato",
+    "mildWinter": "Łagodna, mokra zima",
+    "semiArid": "Półpustynny",
+    "tropicalWetAndDry": "Tropikalny wilgotny i suchy",
+    "humidSubtropical": "Wilgotny podzwrotnikowy",
+    "mountain": "Górski"
+  },
+  "getRecommendations": "Uzyskaj Rekomendacje",
+  "ourRecommendation": "Nasza Rekomendacja:",
+  "locationDetected": {
+    "title": "Wykryto Lokalizację",
+    "description": "Lokalizacja i wzorce pogodowe zostały uzupełnione."
+  },
+  "soilTypeGuessed": {
+    "title": "Zasugerowano Rodzaj Gleby",
+    "description": "Zasugerowaliśmy rodzaj gleby na podstawie Twojej lokalizacji:"
+  },
+  "error": {
+    "title": "Błąd"
+  },
+  "geolocationError": {
+    "title": "Błąd Geolokalizacji",
+    "description": "Nie można pobrać Twojej lokalizacji. Sprawdź uprawnienia witryny w przeglądarce i spróbuj ponownie.",
+    "permissionDenied": "Odmówiono dostępu do lokalizacji. Włącz go w ustawieniach przeglądarki.",
+    "timeout": "Nie udało się pobrać lokalizacji na czas. Spróbuj ponownie w miejscu z lepszym widokiem na niebo.",
+    "descriptionApi": "Nie można pobrać szczegółów lokalizacji z serwera. Proszę spróbować ponownie."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolokalizacja Nieobsługiwana",
+    "description": "Twoja przeglądarka не obsługuje geolokalizacji."
+  },
+  "pestIdentification": {
+    "title": "ID Szkodników i Chorób",
+    "description": "Prześlij zdjęcie chorej rośliny, aby uzyskać diagnozę."
+  },
+  "chooseFile": "Wybierz Plik",
+  "noFileChosen": "Nie wybrano pliku",
+  "cropImage": "Przytnij Obraz",
+  "diagnosePlant": "Diagnozuj Roślinę",
+  "diagnosis": "Diagnoza",
+  "organicRemedies": "Środki Organiczne",
+  "inorganicRemedies": "Środki Nieorganiczne",
+  "imageCropped": {
+    "title": "Obraz Przycięty",
+    "description": "Obraz został pomyślnie przycięty."
+  },
+  "croppingFailed": {
+    "title": "Przycinanie Nieudane",
+    "description": "Nie można przyciąć obrazu."
+  },
+  "noImage": {
+    "title": "Brak Obrazu",
+    "description": "Najpierw prześlij obraz."
+  },
+  "cropInProgress": {
+    "title": "Przycinanie w Trakcie",
+    "description": "Proszę przyciąć obraz przed diagnozą."
+  },
+  "weatherReport": {
+    "title": "Raport Pogodowy",
+    "temperature": "Temperatura",
+    "humidity": "Wilgotność",
+    "wind": "Wiatr",
+    "forecast": "Prognoza",
+    "noData": "Wprowadź lokalizację, aby zobaczyć raport pogodowy."
+  },
+  "marketPrices": {
+    "title": "Ceny Rynkowe",
+    "crop": "Uprawa",
+    "market": "Rynek",
+    "price": "Cena",
+    "noData": "Wprowadź lokalizację, aby zobaczyć ceny rynkowe."
+  },
+  "readAloud": "Czytaj na głos",
+  "audioFailed": {
+    "title": "Błąd Audio",
+    "description": "Nie można wygenerować audio dla tekstu."
+  },
+  "followUp": {
+    "placeholder": "Zadaj pytanie uzupełniające...",
+    "placeholderRecommendation": "Zapytaj o te rekomendacje..."
+  },
+  "you": "Ty",
+  "assistant": "Asystent",
+  "send": "Wyślij",
+  "startRecording": "Rozpocznij nagrywanie",
+  "stopRecording": "Zatrzymaj nagrywanie",
+  "speechNotSupported": {
+    "title": "Rozpoznawanie Mowy Nieobsługiwane",
+    "description": "Twoja przeglądarka nie obsługuje rozpoznawania mowy."
+  },
+  "speechError": {
+    "title": "Błąd Rozpoznawania Mowy",
+    "description": "Wystąpił błąd podczas rozpoznawania mowy. Spróbuj ponownie."
+  },
+  "whereToBuy": "Gdzie Kupić",
+  "buyNow": "Kup Teraz",
+  "completeRecommendation": {
+    "title": "Pełne Rekomendacje Rolnicze",
+    "description": "Prześlij raport z badania gleby, aby uzyskać spersonalizowane porady dotyczące upraw i praktyk rolniczych."
+  },
+  "fileTooLarge": {
+    "title": "Plik Zbyt Duży",
+    "description": "Prześlij plik mniejszy niż 4 MB."
+  },
+  "noFile": {
+    "title": "Nie Wybrano Pliku",
+    "description": "Wybierz raport z badania gleby do przesłania."
+  },
+  "noLocation": {
+    "title": "Nie Ustawiono Lokalizacji",
+    "description": "Ustaw swoją lokalizację na karcie powyżej, zanim uzyskasz rekomendację."
+  }
+}

@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Muuda keelt",
+  "language": {
+    "en": "English (Inglise)",
+    "es": "Español (Hispaania)",
+    "fr": "Français (Prantsuse)",
+    "de": "Deutsch (Saksa)",
+    "it": "Italiano (Itaalia)",
+    "pl": "Polski (Poola)",
+    "pt": "Português (Portugali)",
+    "uk": "Українська (Ukraina)",
+    "nl": "Nederlands (Hollandi)",
+    "da": "Dansk (Taani)",
+    "sv": "Svenska (Rootsi)",
+    "ro": "Română (Rumeenia)",
+    "bg": "Български (Bulgaaria)",
+    "ca": "Català (Katalaani)",
+    "fi": "Suomi (Soome)",
+    "ga": "Gaeilge (Iiri)",
+    "et": "Eesti (Estonian)",
+    "hu": "Magyar (Ungari)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Põllumajandusnõustaja Euroopa Põllumeestele",
+    "description": "Saate tehisintellektil põhinevaid taimekasvatussoovitusi, kahjurite ja haiguste tuvastamist, reaalajas turuhindu ja kohalikke ilmateateid, et aidata Euroopa põllumeestel teha teadlikke otsuseid.",
+    "keywords": "põllumajandusnõustaja, tehisintellekti põllumajandus, taimekasvatussoovitus, kahjurite tuvastamine, euroopa põllumees, põllumajandusrakendus, põllumajandusassistent",
+    "og": {
+      "title": "Farm Advisor AI | AI Põllumajandusnõustaja",
+      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade ja ilmateadete jaoks."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Põllumajandusnõustaja",
+      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade ja ilmateadete jaoks."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Taimekasvatussoovitused",
+    "description": "Saate tehisintellektil põhinevaid taimekasvatussoovitusi vastavalt oma kohalikele tingimustele."
+  },
+  "useMyLocation": "Kasuta minu asukohta",
+  "location": "Asukoht",
+  "location.placeholder": "nt. Saaremaa",
+  "soilType": {
+    "label": "Mullatüüp",
+    "placeholder": "Valige mullatüüp",
+    "alluvial": "Alluviaalne",
+    "black": "Mustmuld (Chernozem)",
+    "redAndYellow": "Punane ja kollane (Podsol)",
+    "laterite": "Lateriit",
+    "arid": "Ariidne (Kõrb)"
+  },
+  "weatherPatterns": {
+    "label": "Ilmamustrid",
+    "placeholder": "Valige ilmamustrid",
+    "tropicalMonsoon": "Troopiline mussoon",
+    "hotAndDry": "Kuum ja kuiv suvi",
+    "mildWinter": "Pehme, niiske talv",
+    "semiArid": "Poolkuiv",
+    "tropicalWetAndDry": "Troopiline niiske ja kuiv",
+    "humidSubtropical": "Niiske subtroopiline",
+    "mountain": "Mägine"
+  },
+  "getRecommendations": "Hangi soovitused",
+  "ourRecommendation": "Meie soovitus:",
+  "locationDetected": {
+    "title": "Asukoht tuvastatud",
+    "description": "Asukoht ja ilmamustrid on täidetud."
+  },
+  "soilTypeGuessed": {
+    "title": "Mullatüüp pakutud",
+    "description": "Pakkusime teie asukoha põhjal välja mullatüübi:"
+  },
+  "error": {
+    "title": "Viga"
+  },
+  "geolocationError": {
+    "title": "Geolokatsiooni viga",
+    "description": "Teie asukohta ei õnnestunud leida. Kontrollige oma brauseri saidi lubasid ja proovige uuesti.",
+    "permissionDenied": "Asukoha luba keelati. Lubage see oma brauseri seadetes.",
+    "timeout": "Asukohta ei õnnestunud õigeaegselt leida. Proovige uuesti selgema taevavaatega piirkonnas.",
+    "descriptionApi": "Asukoha üksikasju ei õnnestunud serverist hankida. Palun proovi uuesti."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolokatsiooni ei toetata",
+    "description": "Teie brauser ei toeta geolokatsiooni."
+  },
+  "pestIdentification": {
+    "title": "Kahjurite ja haiguste ID",
+    "description": "Diagnoosi saamiseks laadige üles foto kahjustatud taimest."
+  },
+  "chooseFile": "Vali fail",
+  "noFileChosen": "Faili pole valitud",
+  "cropImage": "Kärbi pilti",
+  "diagnosePlant": "Diagnoosi taim",
+  "diagnosis": "Diagnoos",
+  "organicRemedies": "Orgaanilised vahendid",
+  "inorganicRemedies": "Anorgaanilised vahendid",
+  "imageCropped": {
+    "title": "Pilt on kärbitud",
+    "description": "Pilt on edukalt kärbitud."
+  },
+  "croppingFailed": {
+    "title": "Kärpimine ebaõnnestus",
+    "description": "Pilti ei õnnestunud kärpida."
+  },
+  "noImage": {
+    "title": "Pilt puudub",
+    "description": "Palun laadige esmalt pilt üles."
+  },
+  "cropInProgress": {
+    "title": "Kärpimine on pooleli",
+    "description": "Palun kärpige pilt enne diagnoosimist."
+  },
+  "weatherReport": {
+    "title": "Ilmateade",
+    "temperature": "Temperatuur",
+    "humidity": "Niiskus",
+    "wind": "Tuul",
+    "forecast": "Prognoos",
+    "noData": "Sisestage asukoht, et näha ilmateadet."
+  },
+  "marketPrices": {
+    "title": "Turuhinnad",
+    "crop": "Põllukultuur",
+    "market": "Turg",
+    "price": "Hind",
+    "noData": "Sisestage asukoht, et näha turuhindu."
+  },
+  "readAloud": "Loe ette",
+  "audioFailed": {
+    "title": "Heli ebaõnnestus",
+    "description": "Teksti jaoks ei õnnestunud heli genereerida."
+  },
+  "followUp": {
+    "placeholder": "Küsige järelküsimus...",
+    "placeholderRecommendation": "Küsige nende soovituste kohta..."
+  },
+  "you": "Sina",
+  "assistant": "Assistent",
+  "send": "Saada",
+  "startRecording": "Alusta salvestamist",
+  "stopRecording": "Lõpeta salvestamine",
+  "speechNotSupported": {
+    "title": "Kõnetuvastust ei toetata",
+    "description": "Teie brauser ei toeta kõnetuvastust."
+  },
+  "speechError": {
+    "title": "Kõnetuvastuse viga",
+    "description": "Kõnetuvastuse ajal ilmnes viga. Palun proovige uuesti."
+  },
+  "whereToBuy": "Kust osta",
+  "buyNow": "Osta kohe",
+  "completeRecommendation": {
+    "title": "Täielikud põllumajandussoovitused",
+    "description": "Laadige üles oma mulla analüüsi aruanne, et saada isikupärastatud nõuandeid põllukultuuride ja põllumajandustavade kohta."
+  },
+  "fileTooLarge": {
+    "title": "Fail on liiga suur",
+    "description": "Palun laadige üles fail, mis on väiksem kui 4 MB."
+  },
+  "noFile": {
+    "title": "Faili pole valitud",
+    "description": "Palun valige üleslaadimiseks mulla analüüsi aruanne."
+  },
+  "noLocation": {
+    "title": "Asukohta pole määratud",
+    "description": "Enne soovituse saamist määrake oma asukoht ülaltoodud kaardil."
+  }
+}

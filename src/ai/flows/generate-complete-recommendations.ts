@@ -19,7 +19,7 @@ const GenerateCompleteRecommendationsInputSchema = z.object({
       "The user's soil test report, as a data URI that must include a MIME type and use Base64 encoding. It could be an image or a PDF. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
   location: z.string().describe('The location of the farm.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type GenerateCompleteRecommendationsInput = z.infer<typeof GenerateCompleteRecommendationsInputSchema>;
 

@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Byt språk",
+  "language": {
+    "en": "English (Engelska)",
+    "es": "Español (Spanska)",
+    "fr": "Français (Franska)",
+    "de": "Deutsch (Tyska)",
+    "it": "Italiano (Italienska)",
+    "pl": "Polski (Polska)",
+    "pt": "Português (Portugisiska)",
+    "uk": "Українська (Ukrainska)",
+    "nl": "Nederlands (Nederländska)",
+    "da": "Dansk (Danska)",
+    "sv": "Svenska (Swedish)",
+    "ro": "Română (Rumänska)",
+    "bg": "Български (Bulgariska)",
+    "ca": "Català (Katalanska)",
+    "fi": "Suomi (Finska)",
+    "ga": "Gaeilge (Iriska)",
+    "et": "Eesti (Estniska)",
+    "hu": "Magyar (Ungerska)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | AI Jordbruksrådgivare för Europeiska Bönder",
+    "description": "Få AI-drivna grödrekommendationer, skadedjurs- och sjukdomsidentifiering, realtidsmarknadspriser och lokala väderrapporter för att hjälpa europeiska bönder att fatta välgrundade beslut.",
+    "keywords": "jordbruksrådgivare, AI jordbruk, grödrekommendation, skadedjursidentifiering, europeisk bonde, jordbruksapp, jordbruksassistent",
+    "og": {
+      "title": "Farm Advisor AI | AI Jordbruksrådgivare",
+      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser och väderrapporter."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | AI Jordbruksrådgivare",
+      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser och väderrapporter."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Grödrekommendationer",
+    "description": "Få AI-drivna grödförslag baserade på dina lokala förhållanden."
+  },
+  "useMyLocation": "Använd min plats",
+  "location": "Plats",
+  "location.placeholder": "t.ex. Skåne",
+  "soilType": {
+    "label": "Jordart",
+    "placeholder": "Välj en jordart",
+    "alluvial": "Alluvial",
+    "black": "Svartjord (Chernozem)",
+    "redAndYellow": "Röd och Gul (Podsol)",
+    "laterite": "Laterit",
+    "arid": "Aridisol (Öken)"
+  },
+  "weatherPatterns": {
+    "label": "Vädermönster",
+    "placeholder": "Välj vädermönster",
+    "tropicalMonsoon": "Tropisk monsun",
+    "hotAndDry": "Varm och torr sommar",
+    "mildWinter": "Mild, våt vinter",
+    "semiArid": "Halvtorrt",
+    "tropicalWetAndDry": "Tropisk våt och torr",
+    "humidSubtropical": "Fuktigt subtropiskt",
+    "mountain": "Berg"
+  },
+  "getRecommendations": "Få Rekommendationer",
+  "ourRecommendation": "Vår Rekommendation:",
+  "locationDetected": {
+    "title": "Plats Upptäckt",
+    "description": "Plats och vädermönster har fyllts i."
+  },
+  "soilTypeGuessed": {
+    "title": "Jordart Föreslagen",
+    "description": "Vi har föreslagit en jordart baserat på din plats:"
+  },
+  "error": {
+    "title": "Fel"
+  },
+  "geolocationError": {
+    "title": "Geolokaliseringsfel",
+    "description": "Kunde inte hämta din plats. Kontrollera webbplatsbehörigheterna i din webbläsare och försök igen.",
+    "permissionDenied": "Platsbehörighet nekades. Aktivera den i dina webbläsarinställningar.",
+    "timeout": "Kunde inte hämta plats i tid. Försök igen i ett område med klarare sikt mot himlen.",
+    "descriptionApi": "Kunde inte hämta platsinformation från servern. Försök igen."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolokalisering Stöds Inte",
+    "description": "Din webbläsare stöder inte geolokalisering."
+  },
+  "pestIdentification": {
+    "title": "Skadedjurs- & Sjukdoms-ID",
+    "description": "Ladda upp ett foto på en drabbad växt för att få en diagnos."
+  },
+  "chooseFile": "Välj Fil",
+  "noFileChosen": "Ingen fil vald",
+  "cropImage": "Beskär Bild",
+  "diagnosePlant": "Diagnosticera Växt",
+  "diagnosis": "Diagnos",
+  "organicRemedies": "Ekologiska Medel",
+  "inorganicRemedies": "Oorganiska Medel",
+  "imageCropped": {
+    "title": "Bild Beskuren",
+    "description": "Bilden har beskurits framgångsrikt."
+  },
+  "croppingFailed": {
+    "title": "Beskärning Misslyckades",
+    "description": "Kunde inte beskära bilden."
+  },
+  "noImage": {
+    "title": "Ingen Bild",
+    "description": "Ladda upp en bild först."
+  },
+  "cropInProgress": {
+    "title": "Beskärning Pågår",
+    "description": "Beskär bilden innan du diagnostiserar."
+  },
+  "weatherReport": {
+    "title": "Väderrapport",
+    "temperature": "Temperatur",
+    "humidity": "Luftfuktighet",
+    "wind": "Vind",
+    "forecast": "Prognos",
+    "noData": "Ange en plats för att se väderrapporten."
+  },
+  "marketPrices": {
+    "title": "Marknadspriser",
+    "crop": "Gröda",
+    "market": "Marknad",
+    "price": "Pris",
+    "noData": "Ange en plats för att se marknadspriser."
+  },
+  "readAloud": "Läs högt",
+  "audioFailed": {
+    "title": "Ljudfel",
+    "description": "Kunde inte generera ljud för texten."
+  },
+  "followUp": {
+    "placeholder": "Ställ en uppföljningsfråga...",
+    "placeholderRecommendation": "Fråga om dessa rekommendationer..."
+  },
+  "you": "Du",
+  "assistant": "Assistent",
+  "send": "Skicka",
+  "startRecording": "Starta inspelning",
+  "stopRecording": "Stoppa inspelning",
+  "speechNotSupported": {
+    "title": "Taligenkänning Stöds Inte",
+    "description": "Din webbläsare stöder inte taligenkänning."
+  },
+  "speechError": {
+    "title": "Fel vid Taligenkänning",
+    "description": "Ett fel uppstod under taligenkänning. Försök igen."
+  },
+  "whereToBuy": "Var kan man köpa",
+  "buyNow": "Köp Nu",
+  "completeRecommendation": {
+    "title": "Fullständiga Jordbruksrekommendationer",
+    "description": "Ladda upp din markanalysrapport för personlig rådgivning om grödor och odlingsmetoder."
+  },
+  "fileTooLarge": {
+    "title": "Filen är för stor",
+    "description": "Ladda upp en fil som är mindre än 4 MB."
+  },
+  "noFile": {
+    "title": "Ingen Fil Vald",
+    "description": "Välj en markanalysrapport att ladda upp."
+  },
+  "noLocation": {
+    "title": "Plats Inte Inställd",
+    "description": "Ange din plats på kortet ovan innan du får en rekommendation."
+  }
+}

@@ -1,0 +1,171 @@
+
+{
+  "title": "Farm Advisor AI",
+  "changeLanguage": "Canvia l'idioma",
+  "language": {
+    "en": "English (Anglès)",
+    "es": "Español (Espanyol)",
+    "fr": "Français (Francès)",
+    "de": "Deutsch (Alemany)",
+    "it": "Italiano (Italià)",
+    "pl": "Polski (Polonès)",
+    "pt": "Português (Portuguès)",
+    "uk": "Українська (Ucraïnès)",
+    "nl": "Nederlands (Neerlandès)",
+    "da": "Dansk (Danès)",
+    "sv": "Svenska (Suec)",
+    "ro": "Română (Romanès)",
+    "bg": "Български (Búlgar)",
+    "ca": "Català (Catalan)",
+    "fi": "Suomi (Finlandès)",
+    "ga": "Gaeilge (Irlandès)",
+    "et": "Eesti (Estonià)",
+    "hu": "Magyar (Hongarès)"
+  },
+  "seo": {
+    "title": "Farm Advisor AI | Assessor Agrícola d'IA per a Agricultors Europeus",
+    "description": "Obteniu recomanacions de cultius impulsades per IA, identificació de plagues i malalties, preus de mercat en temps real i informes meteorològics localitzats per ajudar els agricultors europeus a prendre decisions informades.",
+    "keywords": "assessor agrícola, agricultura d'IA, recomanació de cultius, identificació de plagues, agricultor europeu, aplicació d'agricultura, assistent d'agricultura",
+    "og": {
+      "title": "Farm Advisor AI | Assessor Agrícola d'IA",
+      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat i informes meteorològics."
+    },
+    "twitter": {
+      "title": "Farm Advisor AI | Assessor Agrícola d'IA",
+      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat i informes meteorològics."
+    }
+  },
+  "cropRecommendation": {
+    "title": "Recomanacions de Cultius",
+    "description": "Obteniu suggeriments de cultius impulsats per IA basats en les vostres condicions locals."
+  },
+  "useMyLocation": "Utilitza la meva ubicació",
+  "location": "Ubicació",
+  "location.placeholder": "p. ex. Empordà",
+  "soilType": {
+    "label": "Tipus de Sòl",
+    "placeholder": "Seleccioneu un tipus de sòl",
+    "alluvial": "Al·luvial",
+    "black": "Txernozem (Negre)",
+    "redAndYellow": "Podzol (Vermell i Groc)",
+    "laterite": "Laterita",
+    "arid": "Aridisòl (Desert)"
+  },
+  "weatherPatterns": {
+    "label": "Patrons Meteorològics",
+    "placeholder": "Seleccioneu patrons meteorològics",
+    "tropicalMonsoon": "Monsó tropical",
+    "hotAndDry": "Estiu calorós i sec",
+    "mildWinter": "Hivern suau i humit",
+    "semiArid": "Semiàrid",
+    "tropicalWetAndDry": "Tropical humit i sec",
+    "humidSubtropical": "Subtropical humit",
+    "mountain": "Muntanya"
+  },
+  "getRecommendations": "Obtenir Recomanacions",
+  "ourRecommendation": "La Nostra Recomanació:",
+  "locationDetected": {
+    "title": "Ubicació Detectada",
+    "description": "La ubicació i els patrons meteorològics s'han omplert."
+  },
+  "soilTypeGuessed": {
+    "title": "Tipus de Sòl Suggerit",
+    "description": "Hem suggerit un tipus de sòl basat en la vostra ubicació:"
+  },
+  "error": {
+    "title": "Error"
+  },
+  "geolocationError": {
+    "title": "Error de Geolocalització",
+    "description": "No s'ha pogut obtenir la vostra ubicació. Comproveu els permisos del lloc al vostre navegador i torneu-ho a provar.",
+    "permissionDenied": "S'ha denegat el permís d'ubicació. Activeu-lo a la configuració del vostre navegador.",
+    "timeout": "No s'ha pogut obtenir la ubicació a temps. Torneu-ho a provar en una zona amb una vista més clara del cel.",
+    "descriptionApi": "No s'han pogut obtenir els detalls de la ubicació del servidor. Si us plau, torneu-ho a provar."
+  },
+  "geolocationNotSupported": {
+    "title": "Geolocalització no Admesa",
+    "description": "El vostre navegador no admet la geolocalització."
+  },
+  "pestIdentification": {
+    "title": "ID de Plagues i Malalties",
+    "description": "Pengeu una foto d'una planta afectada per obtenir un diagnòstic."
+  },
+  "chooseFile": "Tria un Fitxer",
+  "noFileChosen": "No s'ha triat cap fitxer",
+  "cropImage": "Retalla la Imatge",
+  "diagnosePlant": "Diagnostica la Planta",
+  "diagnosis": "Diagnòstic",
+  "organicRemedies": "Remeis Orgànics",
+  "inorganicRemedies": "Remeis Inorgànics",
+  "imageCropped": {
+    "title": "Imatge Retallada",
+    "description": "La imatge s'ha retallat correctament."
+  },
+  "croppingFailed": {
+    "title": "Error en Retallar",
+    "description": "No s'ha pogut retallar la imatge."
+  },
+  "noImage": {
+    "title": "Sense Imatge",
+    "description": "Si us plau, pengeu una imatge primer."
+  },
+  "cropInProgress": {
+    "title": "Retallant...",
+    "description": "Si us plau, retalleu la imatge abans de diagnosticar."
+  },
+  "weatherReport": {
+    "title": "Informe Meteorològic",
+    "temperature": "Temperatura",
+    "humidity": "Humitat",
+    "wind": "Vent",
+    "forecast": "Pronòstic",
+    "noData": "Introduïu una ubicació per veure l'informe meteorològic."
+  },
+  "marketPrices": {
+    "title": "Preus de Mercat",
+    "crop": "Cultiu",
+    "market": "Mercat",
+    "price": "Preu",
+    "noData": "Introduïu una ubicació per veure els preus de mercat."
+  },
+  "readAloud": "Llegeix en veu alta",
+  "audioFailed": {
+    "title": "Error d'Àudio",
+    "description": "No s'ha pogut generar l'àudio per al text."
+  },
+  "followUp": {
+    "placeholder": "Feu una pregunta de seguiment...",
+    "placeholderRecommendation": "Pregunteu sobre aquestes recomanacions..."
+  },
+  "you": "Vostè",
+  "assistant": "Assistent",
+  "send": "Envia",
+  "startRecording": "Comença a gravar",
+  "stopRecording": "Atura la gravació",
+  "speechNotSupported": {
+    "title": "Reconeixement de Veu no Admès",
+    "description": "El vostre navegador no admet el reconeixement de veu."
+  },
+  "speechError": {
+    "title": "Error de Reconeixement de Veu",
+    "description": "S'ha produït un error durant el reconeixement de veu. Torneu-ho a provar."
+  },
+  "whereToBuy": "On Comprar",
+  "buyNow": "Compra Ara",
+  "completeRecommendation": {
+    "title": "Recomanacions Agrícoles Completes",
+    "description": "Pengeu el vostre informe d'anàlisi de sòl per obtenir consells personalitzats sobre cultius i pràctiques agrícoles."
+  },
+  "fileTooLarge": {
+    "title": "Fitxer Massa Gran",
+    "description": "Si us plau, pengeu un fitxer de menys de 4 MB."
+  },
+  "noFile": {
+    "title": "No s'ha Seleccionat Cap Fitxer",
+    "description": "Si us plau, seleccioneu un informe d'anàlisi de sòl per penjar."
+  },
+  "noLocation": {
+    "title": "Ubicació no Establerta",
+    "description": "Si us plau, establiu la vostra ubicació a la targeta de dalt abans d'obtenir una recomanació."
+  }
+}

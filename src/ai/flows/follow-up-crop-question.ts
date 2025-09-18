@@ -14,7 +14,7 @@ import { z } from 'genkit';
 const FollowUpCropQuestionInputSchema = z.object({
   recommendation: z.string().describe('The original crop recommendation provided.'),
   question: z.string().describe('The user\'s follow-up question.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Spanish").'),
+  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
 });
 export type FollowUpCropQuestionInput = z.infer<typeof FollowUpCropQuestionInputSchema>;
 
