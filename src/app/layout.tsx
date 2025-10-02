@@ -1,10 +1,14 @@
 
 import type {Metadata} from 'next';
+import Script from 'next/script';
+
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster"
-import { I18nProvider, useI18n } from '@/context/i18n-provider';
+import { Toaster } from "@/components/ui/toaster";
+import { I18nProvider } from '@/context/i18n-provider';
 import { Footer } from '@/components/footer';
 import { translations } from '@/lib/i18n';
+import { firebaseConfig } from '@/lib/firebase';
+import { FirebaseAnalytics } from '@/components/firebase-analytics';
 
 // This is a server-side function to generate metadata
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
@@ -81,6 +85,19 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <I18nProvider>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${firebaseConfig.measurementId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="firebase-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${firebaseConfig.measurementId}');
+            `}
+          </Script>
+          <FirebaseAnalytics />
           <MainLayout>{children}</MainLayout>
           <Toaster />
           <Footer />
