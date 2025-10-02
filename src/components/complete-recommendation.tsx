@@ -39,10 +39,12 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     const [isPlaying, setIsPlaying] = useState(false);
     const [isRecording, setIsRecording] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
-    const recognitionRef = useRef<any>(null);
+    const recognitionRef = useRef<SpeechRecognition | null>(null);
 
      useEffect(() => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const SpeechRecognition =
+            (window as WindowWithSpeechRecognition).SpeechRecognition ??
+            (window as WindowWithSpeechRecognition).webkitSpeechRecognition;
         if (SpeechRecognition) {
             recognitionRef.current = new SpeechRecognition();
             recognitionRef.current.continuous = false;
