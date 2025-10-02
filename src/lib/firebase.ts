@@ -1,7 +1,4 @@
-'use server';
-
 import { initializeApp, getApp, getApps } from 'firebase/app';
-import { getAnalytics } from "firebase/analytics";
 
 const firebaseConfig = {
   "projectId": "farm-advisor-ai-51172076-2e1c1",
@@ -15,9 +12,5 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-if (typeof window !== 'undefined') {
-  getAnalytics(app);
-}
 
-
-export { app };
+export { app, firebaseConfig };
