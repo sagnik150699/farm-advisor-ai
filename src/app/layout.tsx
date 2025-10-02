@@ -9,6 +9,7 @@ import { Footer } from '@/components/footer';
 import { translations } from '@/lib/i18n';
 import { firebaseConfig } from '@/lib/firebase';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
+import { AnalyticsRouteTracker } from '@/components/analytics-route-tracker';
 
 // This is a server-side function to generate metadata
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
@@ -98,6 +99,7 @@ export default function RootLayout({
             `}
           </Script>
           <FirebaseAnalytics />
+          <AnalyticsRouteTracker />
           <MainLayout>{children}</MainLayout>
           <Toaster />
           <Footer />
