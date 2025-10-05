@@ -1,6 +1,7 @@
 
 import type {Metadata} from 'next';
 import Script from 'next/script';
+import { Suspense } from 'react';
 
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -98,8 +99,10 @@ export default function RootLayout({
               gtag('config', '${firebaseConfig.measurementId}');
             `}
           </Script>
-          <FirebaseAnalytics />
-          <AnalyticsRouteTracker />
+          <Suspense>
+            <FirebaseAnalytics />
+            <AnalyticsRouteTracker />
+          </Suspense>
           <MainLayout>{children}</MainLayout>
           <Toaster />
           <Footer />
