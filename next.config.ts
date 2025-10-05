@@ -3,9 +3,7 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    serverComponentsExternalPackages: ['genkit', '@genkit-ai/googleai'],
-  },
+  serverExternalPackages: ['genkit', '@genkit-ai/googleai'],
   typescript: {
     ignoreBuildErrors: true,
   },
