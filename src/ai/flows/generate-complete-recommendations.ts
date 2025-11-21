@@ -70,11 +70,11 @@ const completeRecommendationsFlow = ai.defineFlow(
   async (input) => {
     let response;
     try {
-        response = await prompt(input, { model: 'googleai/gemini-2.5-pro' });
+        response = await prompt(input, { model: 'googleai/gemini-2.5-pro-preview' });
     } catch(e) {
         console.error("Gemini 2.5 Pro failed for generateCompleteRecommendations, falling back to Flash", e);
         try {
-            response = await prompt(input, { model: 'googleai/gemini-2.5-flash' });
+            response = await prompt(input, { model: 'googleai/gemini-2.5-flash-preview' });
         } catch (e2) {
             console.error("Gemini 2.5 Flash also failed for generateCompleteRecommendations", e2);
             throw e2; // Re-throw the second error if fallback also fails
