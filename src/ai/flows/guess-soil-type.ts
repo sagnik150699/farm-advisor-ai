@@ -57,11 +57,11 @@ const guessSoilTypeFlow = ai.defineFlow(
   },
   async input => {
     try {
-        const {output} = await prompt(input, {model: primaryModel});
+        const {output} = await ai.generate({model: primaryModel, prompt: prompt.compile(input)});
         return output!;
     } catch(e) {
         console.warn("Primary model failed, trying fallback for guessSoilType", e);
-        const {output} = await prompt(input, {model: fallbackModel});
+        const {output} = await ai.generate({model: fallbackModel, prompt: prompt.compile(input)});
         return output!;
     }
   }

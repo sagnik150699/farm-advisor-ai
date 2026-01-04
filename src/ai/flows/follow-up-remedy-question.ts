@@ -60,11 +60,11 @@ const followUpRemedyQuestionFlow = ai.defineFlow(
   },
   async (input) => {
     try {
-        const response = await prompt(input, {model: primaryModel});
+        const response = await ai.generate({model: primaryModel, prompt: prompt.compile(input)});
         return response.output!;
     } catch(e) {
         console.warn("Primary model failed, trying fallback for followUpRemedyQuestion", e);
-        const response = await prompt(input, {model: fallbackModel});
+        const response = await ai.generate({model: fallbackModel, prompt: prompt.compile(input)});
         return response.output!;
     }
   }

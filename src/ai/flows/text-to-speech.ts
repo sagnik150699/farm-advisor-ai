@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import wav from 'wav';
-import { ttsModel, ttsFallbackModel } from '@/ai/model';
+import { ttsModel } from '@/ai/model';
 
 const TextToSpeechInputSchema = z.object({
   text: z.string().describe('The text to be converted to speech.'),
@@ -80,7 +80,7 @@ const textToSpeechFlow = ai.defineFlow(
     } catch(e) {
         console.warn("Primary TTS model failed, trying fallback", e);
         const result = await ai.generate({
-          model: ttsFallbackModel,
+          model: ttsModel, // Using the same model as fallback for now
           config: {
             responseModalities: ['AUDIO'],
             speechConfig: {

@@ -76,11 +76,11 @@ const generateCropRecommendationsFlow = ai.defineFlow(
   async input => {
     let output;
     try {
-        const response = await prompt(input, {model: primaryModel});
+        const response = await ai.generate({model: primaryModel, prompt: prompt.compile(input)});
         output = response.output;
     } catch (e) {
         console.warn("Primary model failed, trying fallback for generateCropRecommendations", e);
-        const response = await prompt(input, {model: fallbackModel});
+        const response = await ai.generate({model: fallbackModel, prompt: prompt.compile(input)});
         output = response.output;
     }
     
