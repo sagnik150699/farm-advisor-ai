@@ -1,5 +1,4 @@
 
-'use server';
 /**
  * @fileOverview Centralized AI model configuration.
  * This file exports functions that provide validated model references for the application.
