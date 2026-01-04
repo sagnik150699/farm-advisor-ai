@@ -74,14 +74,7 @@ const generateCropRecommendationsFlow = ai.defineFlow(
     },
   },
   async input => {
-    let response;
-    try {
-        response = await prompt(input, { model: 'googleai/gemini-1.5-pro-latest' });
-    } catch(e) {
-        console.error("Gemini 1.5 Pro failed for generateCropRecommendations, falling back to Flash", e);
-        response = await prompt(input, { model: 'googleai/gemini-1.5-flash-latest' });
-    }
-
+    const response = await prompt(input);
     const output = response.output;
     if (!output) {
       throw new Error('No output from prompt');
