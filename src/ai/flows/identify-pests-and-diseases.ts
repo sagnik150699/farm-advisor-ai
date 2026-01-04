@@ -11,6 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import type {GenerateOptions} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const IdentifyPestOrDiseaseInputSchema = z.object({
   photoDataUri: z
@@ -47,7 +48,7 @@ const prompt = ai.definePrompt({
   name: 'identifyPestOrDiseasePrompt',
   input: { schema: IdentifyPestOrDiseaseInputSchema },
   output: { schema: IdentifyPestOrDiseaseOutputSchema },
-  model: 'googleai/gemini-1.5-pro-latest',
+  model: googleAI('gemini-1.5-pro-latest'),
   prompt: `You are an expert in plant pathology. A farmer will provide a photo of a plant and you must diagnose the plant issue, pest or disease. Then, suggest both organic and inorganic (chemical) remedies.
 
 For each remedy type (organic and inorganic), provide a list of up to 4 commercially available products. For each product, you must provide:

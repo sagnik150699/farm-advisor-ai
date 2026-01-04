@@ -11,6 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import type {GenerateOptions} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const GenerateCropRecommendationsInputSchema = z.object({
   location: z.string().describe('The location of the farm.'),
@@ -44,7 +45,7 @@ const prompt = ai.definePrompt({
   name: 'generateCropRecommendationsPrompt',
   input: { schema: GenerateCropRecommendationsInputSchema },
   output: { schema: GenerateCropRecommendationsOutputSchema },
-  model: 'googleai/gemini-1.5-pro-latest',
+  model: googleAI('gemini-1.5-pro-latest'),
   prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If you receive irrelevant or non-agricultural input, provide a helpful message about your purpose.
 
 Based on the provided location, soil type, and weather patterns, recommend the 3 best crops to plant.

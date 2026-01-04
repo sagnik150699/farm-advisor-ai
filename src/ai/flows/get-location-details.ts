@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const GetLocationDetailsInputSchema = z.object({
   latitude: z.number().describe('The latitude of the location.'),
@@ -41,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'getLocationDetailsPrompt',
   input: {schema: GetLocationDetailsInputSchema},
   output: {schema: GetLocationDetailsOutputSchema},
-  model: 'googleai/gemini-1.5-pro-latest',
+  model: googleAI('gemini-1.5-pro-latest'),
   prompt: `You are a helpful assistant. Given the latitude and longitude, determine the city/district and the general weather pattern for that location.
 
 Latitude: {{{latitude}}}
