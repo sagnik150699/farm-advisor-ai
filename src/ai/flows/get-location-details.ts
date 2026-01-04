@@ -68,20 +68,12 @@ const getLocationDetailsFlow = ai.defineFlow(
   async (input) => {
     let output;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      const result = await prompt(input);
+      output = result;
     } catch (e) {
       console.warn("Primary model failed for getLocationDetailsFlow, trying fallback", e);
-      const result = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      const result = await prompt(input);
+      output = result;
     }
 
     if (!output) {
