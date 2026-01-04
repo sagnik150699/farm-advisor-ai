@@ -35,7 +35,6 @@ const prompt = ai.definePrompt({
   name: 'getWeatherReportPrompt',
   input: {schema: GetWeatherReportInputSchema},
   output: {schema: GetWeatherReportOutputSchema},
-  model: primaryModel,
   prompt: `You are a helpful assistant that provides a concise weather report. Given a location, provide the current temperature, humidity, wind speed/direction, and a brief forecast.
 
 IMPORTANT: You must provide your ENTIRE response in the following language, translating all values and text: {{{language}}}
@@ -66,7 +65,13 @@ const getWeatherReportFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input, {model: fallbackModel});
-    return response.output!;
+    try {
+        const response = await prompt(input, {model: primaryModel});
+        return response.output!;
+    } catch(e) {
+        console.warn("Primary model failed, trying fallback for getWeatherReport", e);
+        const response = await prompt(input, {model: fallbackModel});
+        return response.output!;
+    }
   }
 );

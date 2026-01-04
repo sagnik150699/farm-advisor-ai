@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import wav from 'wav';
-import { googleAI } from '@genkit-ai/google-genai';
+import { ttsModel, ttsFallbackModel } from '../model';
 
 const TextToSpeechInputSchema = z.object({
   text: z.string().describe('The text to be converted to speech.'),
@@ -61,18 +61,39 @@ const textToSpeechFlow = ai.defineFlow(
     },
   },
   async ({ text }) => {
-    const { media } = await ai.generate({
-      model: googleAI.model('gemini-2.5-flash-preview-tts-001'),
-      config: {
-        responseModalities: ['AUDIO'],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: 'Algenib' },
+    
+    let media;
+    try {
+        const result = await ai.generate({
+          model: ttsModel,
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: 'Algenib' },
+              },
+            },
           },
-        },
-      },
-      prompt: text,
-    });
+          prompt: text,
+        });
+        media = result.media;
+    } catch(e) {
+        console.warn("Primary TTS model failed, trying fallback", e);
+        const result = await ai.generate({
+          model: ttsFallbackModel,
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: 'Algenib' },
+              },
+            },
+          },
+          prompt: text,
+        });
+        media = result.media;
+    }
+
 
     if (!media) {
       throw new Error('No audio media was returned from the model.');

@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import type {GenerateOptions} from 'genkit';
 import { primaryModel, fallbackModel } from '../model';
 
 const IdentifyPestOrDiseaseInputSchema = z.object({
@@ -48,7 +47,6 @@ const prompt = ai.definePrompt({
   name: 'identifyPestOrDiseasePrompt',
   input: { schema: IdentifyPestOrDiseaseInputSchema },
   output: { schema: IdentifyPestOrDiseaseOutputSchema },
-  model: primaryModel,
   prompt: `You are an expert in plant pathology. A farmer will provide a photo of a plant and you must diagnose the plant issue, pest or disease. Then, suggest both organic and inorganic (chemical) remedies.
 
 For each remedy type (organic and inorganic), provide a list of up to 4 commercially available products. For each product, you must provide:
@@ -78,8 +76,13 @@ const identifyPestOrDiseaseFlow = ai.defineFlow(
     },
   },
   async input => {
-    const response = await prompt(input, {model: fallbackModel});
-    const output = response.output;
-    return output!;
+    try {
+        const response = await prompt(input, {model: primaryModel});
+        return response.output!;
+    } catch(e) {
+        console.warn("Primary model failed, trying fallback for identifyPestOrDisease", e);
+        const response = await prompt(input, {model: fallbackModel});
+        return response.output!;
+    }
   }
 );

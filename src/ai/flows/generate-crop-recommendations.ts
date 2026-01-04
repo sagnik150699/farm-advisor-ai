@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import type {GenerateOptions} from 'genkit';
 import { primaryModel, fallbackModel } from '../model';
 
 const GenerateCropRecommendationsInputSchema = z.object({
@@ -45,7 +44,6 @@ const prompt = ai.definePrompt({
   name: 'generateCropRecommendationsPrompt',
   input: { schema: GenerateCropRecommendationsInputSchema },
   output: { schema: GenerateCropRecommendationsOutputSchema },
-  model: primaryModel,
   prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If you receive irrelevant or non-agricultural input, provide a helpful message about your purpose.
 
 Based on the provided location, soil type, and weather patterns, recommend the 3 best crops to plant.
@@ -76,10 +74,18 @@ const generateCropRecommendationsFlow = ai.defineFlow(
     },
   },
   async input => {
-    const response = await prompt(input, {model: fallbackModel});
-    const output = response.output;
+    let output;
+    try {
+        const response = await prompt(input, {model: primaryModel});
+        output = response.output;
+    } catch (e) {
+        console.warn("Primary model failed, trying fallback for generateCropRecommendations", e);
+        const response = await prompt(input, {model: fallbackModel});
+        output = response.output;
+    }
+    
     if (!output) {
-      throw new Error('No output from prompt');
+      throw new Error('No output from prompt after trying primary and fallback models.');
     }
     
     const formattedRecommendations = `${output.introduction}\n\n${output.cropRecommendations.map(rec => `**${rec.crop}:** ${rec.reason}`).join('\n\n')}\n\n*${output.disclaimer}*`;

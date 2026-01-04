@@ -10,7 +10,6 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import type {GenerateOptions} from 'genkit';
 import { primaryModel, fallbackModel } from '../model';
 
 const GenerateCompleteRecommendationsInputSchema = z.object({
@@ -38,7 +37,6 @@ const prompt = ai.definePrompt({
   name: 'generateCompleteRecommendationsPrompt',
   input: { schema: GenerateCompleteRecommendationsInputSchema },
   output: { schema: GenerateCompleteRecommendationsOutputSchema },
-  model: primaryModel,
   prompt: `You are an expert agricultural scientist specializing in soil health and crop management for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations.
 
 Analyze the provided soil test report in detail. Based on the report's findings and the user's location, provide the following in a clear, well-structured response:
@@ -70,11 +68,13 @@ const completeRecommendationsFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input, {model: fallbackModel});
-    const output = response.output;
-    if (!output) {
-      throw new Error('No output from prompt');
+    try {
+        const response = await prompt(input, {model: primaryModel});
+        return response.output!;
+    } catch(e) {
+        console.warn("Primary model failed, trying fallback for completeRecommendationsFlow", e);
+        const response = await prompt(input, {model: fallbackModel});
+        return response.output!;
     }
-    return output;
   }
 );

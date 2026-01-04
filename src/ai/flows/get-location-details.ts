@@ -42,7 +42,6 @@ const prompt = ai.definePrompt({
   name: 'getLocationDetailsPrompt',
   input: {schema: GetLocationDetailsInputSchema},
   output: {schema: GetLocationDetailsOutputSchema},
-  model: primaryModel,
   prompt: `You are a helpful assistant. Given the latitude and longitude, determine the city/district and the general weather pattern for that location.
 
 Latitude: {{{latitude}}}
@@ -66,7 +65,13 @@ const getLocationDetailsFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input, {model: fallbackModel});
-    return response.output!;
+    try {
+        const response = await prompt(input, {model: primaryModel});
+        return response.output!;
+    } catch(e) {
+        console.warn("Primary model failed, trying fallback for getLocationDetails", e);
+        const response = await prompt(input, {model: fallbackModel});
+        return response.output!;
+    }
   }
 );
