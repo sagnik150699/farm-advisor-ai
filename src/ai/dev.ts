@@ -1,8 +1,7 @@
+
 'use server';
 import { config } from 'dotenv';
 config();
-
-import './model-registry'; // Import the registry to start the validation process.
 
 import '@/ai/flows/generate-crop-recommendations.ts';
 import '@/ai/flows/identify-pests-and-diseases.ts';
