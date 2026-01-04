@@ -35,7 +35,6 @@ export async function generateCompleteRecommendations(input: GenerateCompleteRec
 
 const prompt = ai.definePrompt({
   name: 'generateCompleteRecommendationsPrompt',
-  models: [primaryModel, fallbackModel],
   input: { schema: GenerateCompleteRecommendationsInputSchema },
   output: { schema: GenerateCompleteRecommendationsOutputSchema },
   prompt: `You are an expert agricultural scientist specializing in soil health and crop management for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations.
@@ -69,7 +68,24 @@ const completeRecommendationsFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const { output } = await prompt(input);
+    let output;
+    try {
+      const result = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    } catch (e) {
+      console.warn("Primary model failed for completeRecommendationsFlow, trying fallback", e);
+      const result = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    }
+
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }

@@ -45,7 +45,6 @@ export async function identifyPestOrDisease(input: IdentifyPestOrDiseaseInput): 
 
 const prompt = ai.definePrompt({
   name: 'identifyPestOrDiseasePrompt',
-  models: [primaryModel, fallbackModel],
   input: { schema: IdentifyPestOrDiseaseInputSchema },
   output: { schema: IdentifyPestOrDiseaseOutputSchema },
   prompt: `You are an expert in plant pathology. A farmer will provide a photo of a plant and you must diagnose the plant issue, pest or disease. Then, suggest both organic and inorganic (chemical) remedies.
@@ -77,7 +76,24 @@ const identifyPestOrDiseaseFlow = ai.defineFlow(
     },
   },
   async input => {
-    const { output } = await prompt(input);
+    let output;
+    try {
+      const result = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    } catch (e) {
+      console.warn("Primary model failed for identifyPestOrDiseaseFlow, trying fallback", e);
+      const result = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    }
+
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }

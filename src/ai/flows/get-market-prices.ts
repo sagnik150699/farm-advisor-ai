@@ -36,7 +36,6 @@ export async function getMarketPrices(input: GetMarketPricesInput): Promise<GetM
 
 const prompt = ai.definePrompt({
   name: 'getMarketPricesPrompt',
-  models: [primaryModel, fallbackModel],
   input: {schema: GetMarketPricesInputSchema},
   output: {schema: GetMarketPricesOutputSchema},
   prompt: `You are a helpful assistant that provides current market prices for crops. Given a location, you must determine the correct local currency (e.g., EUR, PLN, INR, USD) and provide a list of 5 common crops with their prices at a nearby major market.
@@ -85,7 +84,24 @@ const getMarketPricesFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const { output } = await prompt(input);
+    let output;
+    try {
+      const result = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    } catch (e) {
+      console.warn("Primary model failed for getMarketPricesFlow, trying fallback", e);
+      const result = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    }
+
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }

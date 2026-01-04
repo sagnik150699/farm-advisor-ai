@@ -30,7 +30,6 @@ export async function followUpCropQuestion(input: FollowUpCropQuestionInput): Pr
 
 const prompt = ai.definePrompt({
     name: 'followUpCropQuestionPrompt',
-    models: [primaryModel, fallbackModel],
     input: { schema: FollowUpCropQuestionInputSchema },
     output: { schema: FollowUpCropQuestionOutputSchema },
     prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If the user asks a question that is not about agriculture, crop science, or farming practices, politely decline to answer and state that you can only help with farming topics.
@@ -58,7 +57,24 @@ const followUpCropQuestionFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const { output } = await prompt(input);
+    let output;
+    try {
+      const result = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    } catch (e) {
+      console.warn("Primary model failed for followUpCropQuestionFlow, trying fallback", e);
+      const result = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    }
+    
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }

@@ -33,7 +33,6 @@ export async function getWeatherReport(input: GetWeatherReportInput): Promise<Ge
 
 const prompt = ai.definePrompt({
   name: 'getWeatherReportPrompt',
-  models: [primaryModel, fallbackModel],
   input: {schema: GetWeatherReportInputSchema},
   output: {schema: GetWeatherReportOutputSchema},
   prompt: `You are a helpful assistant that provides a concise weather report. Given a location, provide the current temperature, humidity, wind speed/direction, and a brief forecast.
@@ -66,7 +65,24 @@ const getWeatherReportFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const { output } = await prompt(input);
+    let output;
+    try {
+      const result = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    } catch (e) {
+      console.warn("Primary model failed for getWeatherReportFlow, trying fallback", e);
+      const result = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
+      output = result.output;
+    }
+
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
