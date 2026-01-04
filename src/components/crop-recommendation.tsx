@@ -274,7 +274,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
             });
           }
         } catch (apiError: any) {
-          console.error("API Error fetching location details:", apiError);
+          console.error(apiError);
           toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -285,7 +285,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
       },
       (error) => {
-        console.error(error);
+        console.error(`Geolocation error: Code ${error.code}, Message: ${error.message}`);
         let description = t('geolocationError.description');
         if (error.code === error.PERMISSION_DENIED) {
           description = t('geolocationError.permissionDenied');
@@ -295,7 +295,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         toast({
           variant: 'destructive',
           title: t('geolocationError.title'),
-          description: `${description} (${error.message})`,
+          description: `${description}`,
         });
         setLoadingLocation(false);
       },
@@ -525,3 +525,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
     </Card>
   );
 }
+
+    
+
+    
