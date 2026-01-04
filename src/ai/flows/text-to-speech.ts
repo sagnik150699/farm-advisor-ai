@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import wav from 'wav';
-import { ttsModel, ttsFallbackModel } from '../model';
+import { ttsModel, ttsFallbackModel } from '@/ai/model';
 
 const TextToSpeechInputSchema = z.object({
   text: z.string().describe('The text to be converted to speech.'),

@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { primaryModel, fallbackModel } from '../model';
+import { primaryModel, fallbackModel } from '@/ai/model';
 
 const GetMarketPricesInputSchema = z.object({
   location: z.string().describe('The location to get market prices for (e.g., a city, region, or country).'),

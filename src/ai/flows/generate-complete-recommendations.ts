@@ -10,7 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { primaryModel, fallbackModel } from '../model';
+import { primaryModel, fallbackModel } from '@/ai/model';
 
 const GenerateCompleteRecommendationsInputSchema = z.object({
   soilTestReportDataUri: z
