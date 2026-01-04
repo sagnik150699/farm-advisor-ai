@@ -1,3 +1,4 @@
+
 'use server';
 
 import { generateCropRecommendations, type GenerateCropRecommendationsInput } from '@/ai/flows/generate-crop-recommendations';
@@ -16,9 +17,9 @@ export async function handleCropRecommendation(input: GenerateCropRecommendation
   try {
     const result = await generateCropRecommendations(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to get crop recommendations. Please check your connection or try again later.' };
+  } catch (error: any) {
+    console.error("handleCropRecommendation error:", error);
+    return { success: false, error: error.message || 'Failed to get crop recommendations. Please check your connection or try again later.' };
   }
 }
 
@@ -26,9 +27,9 @@ export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput
   try {
     const result = await identifyPestOrDisease(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to identify pest or disease. The AI may be unavailable, or the image may be invalid.' };
+  } catch (error: any) {
+    console.error("handlePestIdentification error:", error);
+    return { success: false, error: error.message || 'Failed to identify pest or disease. The AI may be unavailable, or the image may be invalid.' };
   }
 }
 
@@ -36,9 +37,9 @@ export async function handleLocationDetails(input: GetLocationDetailsInput) {
     try {
         const result = await getLocationDetails(input);
         return { success: true, data: result };
-    } catch (error) {
-        console.error(error);
-        return { success: false, error: 'Failed to get location details. Please try again.' };
+    } catch (error: any) {
+        console.error("handleLocationDetails error:", error);
+        return { success: false, error: error.message || 'Failed to get location details. Please try again.' };
     }
 }
 
@@ -46,9 +47,9 @@ export async function handleGetWeatherReport(input: GetWeatherReportInput) {
     try {
         const result = await getWeatherReport(input);
         return { success: true, data: result };
-    } catch (error) {
-        console.error(error);
-        return { success: false, error: 'Failed to get weather report. Please check the location and try again.' };
+    } catch (error: any) {
+        console.error("handleGetWeatherReport error:", error);
+        return { success: false, error: error.message || 'Failed to get weather report. Please check the location and try again.' };
     }
 }
 
@@ -56,9 +57,9 @@ export async function handleTextToSpeech(input: TextToSpeechInput) {
   try {
     const result = await textToSpeech(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to generate audio. The text-to-speech service may be temporarily unavailable.' };
+  } catch (error: any) {
+    console.error("handleTextToSpeech error:", error);
+    return { success: false, error: error.message || 'Failed to generate audio. The text-to-speech service may be temporarily unavailable.' };
   }
 }
 
@@ -66,9 +67,9 @@ export async function handleGetMarketPrices(input: GetMarketPricesInput) {
   try {
     const result = await getMarketPrices(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to get market prices. Please check the location and try again.' };
+  } catch (error: any) {
+    console.error("handleGetMarketPrices error:", error);
+    return { success: false, error: error.message || 'Failed to get market prices. Please check the location and try again.' };
   }
 }
 
@@ -76,9 +77,9 @@ export async function handleGuessSoilType(input: GuessSoilTypeInput) {
   try {
     const result = await guessSoilType(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to guess soil type. Please select one manually.' };
+  } catch (error: any) {
+    console.error("handleGuessSoilType error:", error);
+    return { success: false, error: error.message || 'Failed to guess soil type. Please select one manually.' };
   }
 }
 
@@ -86,9 +87,9 @@ export async function handleFollowUpRemedyQuestion(input: FollowUpRemedyQuestion
   try {
     const result = await followUpRemedyQuestion(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
+  } catch (error: any) {
+    console.error("handleFollowUpRemedyQuestion error:", error);
+    return { success: false, error: error.message || 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
   }
 }
 
@@ -96,9 +97,9 @@ export async function handleFollowUpCropQuestion(input: FollowUpCropQuestionInpu
   try {
     const result = await followUpCropQuestion(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
+  } catch (error: any) {
+    console.error("handleFollowUpCropQuestion error:", error);
+    return { success: false, error: error.message || 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
   }
 }
 
@@ -106,8 +107,8 @@ export async function handleCompleteRecommendation(input: GenerateCompleteRecomm
   try {
     const result = await generateCompleteRecommendations(input);
     return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: 'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.' };
+  } catch (error: any) {
+    console.error("handleCompleteRecommendation error:", error);
+    return { success: false, error: error.message || 'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.' };
   }
 }
