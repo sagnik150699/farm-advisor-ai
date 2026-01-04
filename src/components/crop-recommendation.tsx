@@ -266,7 +266,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
             await handleSoilTypeGuess(location);
           } else {
             const errorMsg = locationResponse.error || 'Failed to get location details.';
-            console.error("Geolocation API error:", locationResponse.error);
+            console.error("Geolocation API error:", errorMsg);
             toast({
               variant: 'destructive',
               title: t('error.title'),
@@ -285,7 +285,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
       },
       (error) => {
-        console.error("Geolocation error:", error);
+        console.error(error);
         let description = t('geolocationError.description');
         if (error.code === error.PERMISSION_DENIED) {
           description = t('geolocationError.permissionDenied');
@@ -301,7 +301,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       },
       {
         enableHighAccuracy: true,
-        timeout: 30000,
+        timeout: 60000,
         maximumAge: 0,
       }
     );
