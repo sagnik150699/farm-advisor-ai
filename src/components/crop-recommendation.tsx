@@ -131,7 +131,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
                 });
                 setFollowUp(prev => ({ ...prev, loading: false }));
             }
-        } catch(error) {
+        } catch (error) {
             console.error("An unexpected error occurred during follow-up:", error);
             toast({
                 variant: 'destructive',
@@ -321,7 +321,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         setLoadingLocation(false);
       },
       {
-        enableHighAccuracy: true,
+        enableHighAccuracy: false,
         timeout: 120000,
         maximumAge: 0,
       }
@@ -567,5 +567,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
     </Card>
   );
 }
+
+    
 
     
