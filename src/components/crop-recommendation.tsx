@@ -567,3 +567,5 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
     </Card>
   );
 }
+
+    
