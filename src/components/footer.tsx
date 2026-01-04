@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -11,7 +10,7 @@ export function Footer() {
     <footer className="w-full border-t border-border/40 py-4 px-4 md:px-6 mt-auto bg-card">
       <div className="container mx-auto text-center text-sm text-muted-foreground">
         <p>
-          &copy; 2025{' '}
+          &copy; 2026{' '}
           <Link
             href="https://www.udemy.com/user/sagnik-bhattacharya-5/"
             target="_blank"
