@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -237,7 +236,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
   const audioRef = useRef<HTMLAudioElement>(null);
 
 
-  const handleGeoLocation = async () => {
+  const handleGeoLocation = () => {
     if (!navigator.geolocation) {
       toast({
         variant: 'destructive',
@@ -249,66 +248,58 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
 
     setLoadingLocation(true);
 
-    const processPosition = async (position: GeolocationPosition) => {
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
         const { latitude, longitude } = position.coords;
         try {
-            const locationResponse = await handleLocationDetails({ latitude, longitude });
+          const locationResponse = await handleLocationDetails({ latitude, longitude });
 
-            if (locationResponse.success && locationResponse.data) {
-                const { location, weatherPatterns } = locationResponse.data;
-                form.setValue('location', location);
-                form.setValue('weatherPatterns', weatherPatterns);
-                toast({
-                    title: t('locationDetected.title'),
-                    description: t('locationDetected.description'),
-                });
-                await handleSoilTypeGuess(location);
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: t('error.title'),
-                    description: locationResponse.error,
-                });
-            }
-        } catch (apiError) {
-            console.error("API Error fetching location details:", apiError);
+          if (locationResponse.success && locationResponse.data) {
+            const { location, weatherPatterns } = locationResponse.data;
+            form.setValue('location', location, { shouldValidate: true });
+            form.setValue('weatherPatterns', weatherPatterns, { shouldValidate: true });
             toast({
-                variant: 'destructive',
-                title: t('error.title'),
-                description: t('geolocationError.descriptionApi'),
+              title: t('locationDetected.title'),
+              description: t('locationDetected.description'),
             });
+            await handleSoilTypeGuess(location);
+          } else {
+            toast({
+              variant: 'destructive',
+              title: t('error.title'),
+              description: locationResponse.error,
+            });
+          }
+        } catch (apiError) {
+          console.error("API Error fetching location details:", apiError);
+          toast({
+            variant: 'destructive',
+            title: t('error.title'),
+            description: t('geolocationError.descriptionApi'),
+          });
         } finally {
-            setLoadingLocation(false);
+          setLoadingLocation(false);
         }
-    };
-    
-    const handleGeoError = (error: GeolocationPositionError) => {
+      },
+      (error) => {
         let description = t('geolocationError.description');
         if (error.code === error.PERMISSION_DENIED) {
-            description = t('geolocationError.permissionDenied');
+          description = t('geolocationError.permissionDenied');
         } else if (error.code === error.TIMEOUT) {
-            description = t('geolocationError.timeout');
+          description = t('geolocationError.timeout');
         }
         toast({
-            variant: 'destructive',
-            title: t('geolocationError.title'),
-            description: `${description} (${error.message})`,
+          variant: 'destructive',
+          title: t('geolocationError.title'),
+          description: `${description} (${error.message})`,
         });
         setLoadingLocation(false);
-    };
-
-    // First, try with low accuracy for speed
-    navigator.geolocation.getCurrentPosition(
-        processPosition,
-        (lowAccError) => {
-            // If low accuracy fails, try with high accuracy
-            navigator.geolocation.getCurrentPosition(
-                processPosition,
-                handleGeoError,
-                { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
-            );
-        },
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 20000,
+        maximumAge: 0,
+      }
     );
   };
 
@@ -318,7 +309,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       const response = await handleGuessSoilType({ location });
       if (response.success && response.data) {
         const soilType = response.data.soilType;
-        form.setValue('soilType', soilType);
+        form.setValue('soilType', soilType, { shouldValidate: true });
          toast({
           title: t('soilTypeGuessed.title'),
           description: `${t('soilTypeGuessed.description')} ${t(`soilType.${soilType.toLowerCase().replace(/ and /g, 'And')}`)}`
@@ -482,7 +473,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('weatherPatterns.placeholder')} />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="Tropical Monsoon">{t('weatherPatterns.tropicalMonsoon')}</SelectItem>
@@ -530,9 +521,3 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
     </Card>
   );
 }
-
-    
-
-    
-
-    
