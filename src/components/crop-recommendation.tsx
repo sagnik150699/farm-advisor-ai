@@ -301,7 +301,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       },
       {
         enableHighAccuracy: true,
-        timeout: 20000,
+        timeout: 30000,
         maximumAge: 0,
       }
     );
