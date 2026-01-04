@@ -285,7 +285,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
       },
       (error) => {
-        console.error("Geolocation error:", error);
+        console.error(`Geolocation error: Code ${error.code}, Message: ${error.message}`);
         let description = t('geolocationError.description');
         if (error.code === error.PERMISSION_DENIED) {
           description = t('geolocationError.permissionDenied');
