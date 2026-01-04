@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
+import { primaryModel, fallbackModel } from '../model';
 
 const GetWeatherReportInputSchema = z.object({
   location: z.string().describe('The location to get the weather report for.'),
@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
   name: 'getWeatherReportPrompt',
   input: {schema: GetWeatherReportInputSchema},
   output: {schema: GetWeatherReportOutputSchema},
-  model: googleAI('gemini-1.5-pro-latest'),
+  model: primaryModel,
   prompt: `You are a helpful assistant that provides a concise weather report. Given a location, provide the current temperature, humidity, wind speed/direction, and a brief forecast.
 
 IMPORTANT: You must provide your ENTIRE response in the following language, translating all values and text: {{{language}}}
@@ -66,7 +66,7 @@ const getWeatherReportFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input);
+    const response = await prompt(input, {model: fallbackModel});
     return response.output!;
   }
 );

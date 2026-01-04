@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { primaryModel, fallbackModel } from '../model';
 
 const GuessSoilTypeInputSchema = z.object({
   location: z.string().describe('The location to guess the soil type for.'),
@@ -32,6 +33,7 @@ const prompt = ai.definePrompt({
   name: 'guessSoilTypePrompt',
   input: {schema: GuessSoilTypeInputSchema},
   output: {schema: GuessSoilTypeOutputSchema},
+  model: primaryModel,
   prompt: `You are an expert in Indian soil types. Given a location in India, guess the predominant soil type. If you are uncertain, make the best guess you can based on the available information.
 
 The soil type must be one of the following: ${SOIL_TYPES.join(', ')}.
@@ -55,7 +57,7 @@ const guessSoilTypeFlow = ai.defineFlow(
     },
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, {model: fallbackModel});
     return output!;
   }
 );

@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import type {GenerateOptions} from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
+import { primaryModel, fallbackModel } from '../model';
 
 const GenerateCropRecommendationsInputSchema = z.object({
   location: z.string().describe('The location of the farm.'),
@@ -45,7 +45,7 @@ const prompt = ai.definePrompt({
   name: 'generateCropRecommendationsPrompt',
   input: { schema: GenerateCropRecommendationsInputSchema },
   output: { schema: GenerateCropRecommendationsOutputSchema },
-  model: googleAI('gemini-1.5-pro-latest'),
+  model: primaryModel,
   prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If you receive irrelevant or non-agricultural input, provide a helpful message about your purpose.
 
 Based on the provided location, soil type, and weather patterns, recommend the 3 best crops to plant.
@@ -76,7 +76,7 @@ const generateCropRecommendationsFlow = ai.defineFlow(
     },
   },
   async input => {
-    const response = await prompt(input);
+    const response = await prompt(input, {model: fallbackModel});
     const output = response.output;
     if (!output) {
       throw new Error('No output from prompt');

@@ -10,7 +10,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
+import { primaryModel, fallbackModel } from '../model';
 
 const FollowUpCropQuestionInputSchema = z.object({
   recommendation: z.string().describe('The original crop recommendation provided.'),
@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
     name: 'followUpCropQuestionPrompt',
     input: { schema: FollowUpCropQuestionInputSchema },
     output: { schema: FollowUpCropQuestionOutputSchema },
-    model: googleAI('gemini-1.5-pro-latest'),
+    model: primaryModel,
     prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If the user asks a question that is not about agriculture, crop science, or farming practices, politely decline to answer and state that you can only help with farming topics.
 
 A user has received a crop recommendation and now has a follow-up question. Provide a clear and concise answer to their question based on the context provided.
@@ -58,7 +58,7 @@ const followUpCropQuestionFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input);
+    const response = await prompt(input, {model: fallbackModel});
     const output = response.output;
     return output!;
   }

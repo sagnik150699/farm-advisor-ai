@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import type {GenerateOptions} from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
+import { primaryModel, fallbackModel } from '../model';
 
 const GenerateCompleteRecommendationsInputSchema = z.object({
   soilTestReportDataUri: z
@@ -38,7 +38,7 @@ const prompt = ai.definePrompt({
   name: 'generateCompleteRecommendationsPrompt',
   input: { schema: GenerateCompleteRecommendationsInputSchema },
   output: { schema: GenerateCompleteRecommendationsOutputSchema },
-  model: googleAI('gemini-1.5-pro-latest'),
+  model: primaryModel,
   prompt: `You are an expert agricultural scientist specializing in soil health and crop management for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations.
 
 Analyze the provided soil test report in detail. Based on the report's findings and the user's location, provide the following in a clear, well-structured response:
@@ -70,7 +70,7 @@ const completeRecommendationsFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const response = await prompt(input);
+    const response = await prompt(input, {model: fallbackModel});
     const output = response.output;
     if (!output) {
       throw new Error('No output from prompt');
