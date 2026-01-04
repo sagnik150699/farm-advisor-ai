@@ -282,50 +282,33 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
     };
     
-    const handleGeoError = (error: GeolocationPositionError, highAccuracy: boolean) => {
-        if (highAccuracy) {
-             // If high accuracy fails, try again with low accuracy
-            navigator.geolocation.getCurrentPosition(
-                processPosition,
-                (lowAccError) => {
-                    // If low accuracy also fails, then show the final error
-                    let description = t('geolocationError.description');
-                    if (lowAccError.code === lowAccError.PERMISSION_DENIED) {
-                        description = t('geolocationError.permissionDenied');
-                    } else if (lowAccError.code === lowAccError.TIMEOUT) {
-                        description = t('geolocationError.timeout');
-                    }
-                     toast({
-                        variant: 'destructive',
-                        title: t('geolocationError.title'),
-                        description: description,
-                    });
-                    setLoadingLocation(false);
-                },
-                { enableHighAccuracy: false, timeout: 20000, maximumAge: 0 }
-            );
-        } else {
-            // Low accuracy failed from the start, show error
-             let description = t('geolocationError.description');
-            if (error.code === error.PERMISSION_DENIED) {
-                description = t('geolocationError.permissionDenied');
-            } else if (error.code === error.TIMEOUT) {
-                description = t('geolocationError.timeout');
-            }
-             toast({
-                variant: 'destructive',
-                title: t('geolocationError.title'),
-                description: description,
-            });
-            setLoadingLocation(false);
+    const handleGeoError = (error: GeolocationPositionError) => {
+        let description = t('geolocationError.description');
+        if (error.code === error.PERMISSION_DENIED) {
+            description = t('geolocationError.permissionDenied');
+        } else if (error.code === error.TIMEOUT) {
+            description = t('geolocationError.timeout');
         }
+        toast({
+            variant: 'destructive',
+            title: t('geolocationError.title'),
+            description: `${description} (${error.message})`,
+        });
+        setLoadingLocation(false);
     };
 
-    // First, try with high accuracy
+    // First, try with low accuracy for speed
     navigator.geolocation.getCurrentPosition(
         processPosition,
-        (error) => handleGeoError(error, true),
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        (lowAccError) => {
+            // If low accuracy fails, try with high accuracy
+            navigator.geolocation.getCurrentPosition(
+                processPosition,
+                handleGeoError,
+                { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+            );
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
     );
   };
 
