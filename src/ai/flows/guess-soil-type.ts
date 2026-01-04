@@ -31,6 +31,7 @@ export async function guessSoilType(input: GuessSoilTypeInput): Promise<GuessSoi
 
 const prompt = ai.definePrompt({
   name: 'guessSoilTypePrompt',
+  models: [primaryModel, fallbackModel],
   input: {schema: GuessSoilTypeInputSchema},
   output: {schema: GuessSoilTypeOutputSchema},
   prompt: `You are an expert in Indian soil types. Given a location in India, guess the predominant soil type. If you are uncertain, make the best guess you can based on the available information.
@@ -56,13 +57,10 @@ const guessSoilTypeFlow = ai.defineFlow(
     },
   },
   async input => {
-    try {
-        const {output} = await ai.generate({model: primaryModel, prompt: prompt.compile(input)});
-        return output!;
-    } catch(e) {
-        console.warn("Primary model failed, trying fallback for guessSoilType", e);
-        const {output} = await ai.generate({model: fallbackModel, prompt: prompt.compile(input)});
-        return output!;
+    const {output} = await prompt(input);
+    if (!output) {
+      throw new Error('No output from prompt after trying primary and fallback models.');
     }
+    return output;
   }
 );
