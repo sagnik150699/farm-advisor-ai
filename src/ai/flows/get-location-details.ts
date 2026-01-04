@@ -69,9 +69,9 @@ const getLocationDetailsFlow = ai.defineFlow(
       // First, try with the faster model
       response = await prompt(input, { model: 'googleai/gemini-2.5-flash-preview' });
     } catch (e) {
-      console.warn("Gemini 2.5 Flash failed for getLocationDetails, falling back to 1.5 Pro", e);
-      // If flash fails, fallback to the more powerful model
-      response = await prompt(input, { model: 'googleai/gemini-1.5-pro-preview-0514' });
+      console.warn("Gemini 2.5 Flash failed for getLocationDetails, falling back to 1.5 Flash", e);
+      // If flash fails, fallback to the 1.5 flash model
+      response = await prompt(input, { model: 'googleai/gemini-1.5-flash-preview-0514' });
     }
     
     return response.output!;
