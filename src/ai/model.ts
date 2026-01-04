@@ -1,5 +1,4 @@
 
-'use server';
 import { googleAI } from '@genkit-ai/google-genai';
 
 // Define the primary and fallback models.
