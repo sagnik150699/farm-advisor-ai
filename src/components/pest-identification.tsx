@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -90,8 +89,8 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
 
      useEffect(() => {
         const SpeechRecognition =
-            (window as WindowWithSpeechRecognition).SpeechRecognition ??
-            (window as WindowWithSpeechRecognition).webkitSpeechRecognition;
+            (window as any).SpeechRecognition ??
+            (window as any).webkitSpeechRecognition;
         if (SpeechRecognition) {
             recognitionRef.current = new SpeechRecognition();
             recognitionRef.current.continuous = false;
@@ -107,7 +106,7 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
             };
 
             recognitionRef.current.onerror = (event: any) => {
-                console.error("Speech recognition error", event.error);
+                console.error("Speech recognition error", event.error, event.message);
                 toast({ variant: "destructive", title: t('speechError.title'), description: t('speechError.description') });
                 setIsRecording(false);
             };
@@ -351,6 +350,8 @@ export function PestIdentification() {
     setResult(null);
     
     let imageDataToSubmit = imgSrc;
+
+    // Guard against unset or zero-dimension crop
     if (completedCrop && imgRef.current && completedCrop.width > 0 && completedCrop.height > 0) {
       try {
         const croppedDataUrl = await getCroppedImg(
@@ -370,6 +371,19 @@ export function PestIdentification() {
       }
     }
 
+    // Final validation of the image data URI before sending
+    if (!imageDataToSubmit || !imageDataToSubmit.startsWith('data:image/')) {
+        console.error('Invalid image data URI:', imageDataToSubmit);
+        toast({
+            variant: 'destructive',
+            title: t('error.title'),
+            description: t('noImage.description'),
+        });
+        setLoading(false);
+        return;
+    }
+
+
     try {
         const response = await handlePestIdentification({ photoDataUri: imageDataToSubmit, language });
 
@@ -383,7 +397,7 @@ export function PestIdentification() {
             description: response.error,
         });
         }
-    } catch (error) {
+    } catch (error: any) {
         console.error("An unexpected error occurred during pest identification:", error);
         toast({
             variant: 'destructive',

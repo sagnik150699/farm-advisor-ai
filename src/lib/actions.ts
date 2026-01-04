@@ -1,4 +1,3 @@
-
 'use server';
 
 import { generateCropRecommendations, type GenerateCropRecommendationsInput } from '@/ai/flows/generate-crop-recommendations';
@@ -24,6 +23,11 @@ export async function handleCropRecommendation(input: GenerateCropRecommendation
 }
 
 export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput) {
+  if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
+    const error = 'Invalid or missing image data for pest identification.';
+    console.error(error);
+    return { success: false, error };
+  }
   try {
     const result = await identifyPestOrDisease(input);
     return { success: true, data: result };
