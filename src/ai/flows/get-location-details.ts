@@ -40,6 +40,7 @@ export async function getLocationDetails(input: GetLocationDetailsInput): Promis
 
 const prompt = ai.definePrompt({
   name: 'getLocationDetailsPrompt',
+  models: [primaryModel, fallbackModel],
   input: {schema: GetLocationDetailsInputSchema},
   output: {schema: GetLocationDetailsOutputSchema},
   prompt: `You are a helpful assistant. Given the latitude and longitude, determine the city/district and the general weather pattern for that location.
