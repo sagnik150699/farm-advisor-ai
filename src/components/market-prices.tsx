@@ -36,18 +36,29 @@ export function MarketPrices({ location }: MarketPricesProps) {
     if (!currentLocation) return;
     setLoading(true);
     setMarketData(null);
-    const response = await handleGetMarketPrices({ location: currentLocation, language });
 
-    if (response.success && response.data) {
-      setMarketData(response.data.prices);
-    } else {
+    try {
+      const response = await handleGetMarketPrices({ location: currentLocation, language });
+      if (response.success && response.data) {
+        setMarketData(response.data.prices);
+      } else {
+        console.error("Failed to get market prices:", response.error);
+        toast({
+          variant: 'destructive',
+          title: t('error.title'),
+          description: response.error,
+        });
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred while fetching market prices:", error);
       toast({
         variant: 'destructive',
         title: t('error.title'),
-        description: response.error,
+        description: t('error.description'),
       });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [t, toast, language]);
 
   useEffect(() => {

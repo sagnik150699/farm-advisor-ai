@@ -93,24 +93,35 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
 
         setFollowUp(prev => ({ ...prev, loading: true }));
 
-        const response = await handleFollowUpCropQuestion({
-            recommendation,
-            question: followUp.question,
-            language,
-        });
+        try {
+            const response = await handleFollowUpCropQuestion({
+                recommendation,
+                question: followUp.question,
+                language,
+            });
 
-        if (response.success && response.data) {
-            setFollowUp(prev => ({
-                ...prev,
-                loading: false,
-                question: '',
-                messages: [...prev.messages, { user: prev.question, assistant: response.data.answer }],
-            }));
-        } else {
+            if (response.success && response.data) {
+                setFollowUp(prev => ({
+                    ...prev,
+                    loading: false,
+                    question: '',
+                    messages: [...prev.messages, { user: prev.question, assistant: response.data.answer }],
+                }));
+            } else {
+                 console.error("Follow-up question failed:", response.error);
+                toast({
+                    variant: 'destructive',
+                    title: t('error.title'),
+                    description: response.error,
+                });
+                setFollowUp(prev => ({ ...prev, loading: false }));
+            }
+        } catch (error) {
+            console.error("An unexpected error occurred during follow-up:", error);
             toast({
                 variant: 'destructive',
                 title: t('error.title'),
-                description: response.error,
+                description: t('error.description'),
             });
             setFollowUp(prev => ({ ...prev, loading: false }));
         }
@@ -126,16 +137,27 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
         }
 
         setLoadingAudio(true);
-        const response = await handleTextToSpeech({ text });
-        if (response.success && response.data && audioRef.current) {
-            audioRef.current.src = response.data.audioDataUri;
-            audioRef.current.play().catch(err => {
-                console.error("Audio play failed", err);
-                toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
+        try {
+            const response = await handleTextToSpeech({ text });
+            if (response.success && response.data && audioRef.current) {
+                audioRef.current.src = response.data.audioDataUri;
+                audioRef.current.play().catch(err => {
+                    console.error("Audio play failed", err);
+                    toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
+                    setLoadingAudio(false);
+                });
+            } else {
+                console.error("Text-to-speech failed:", response.error);
+                toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
                 setLoadingAudio(false);
+            }
+        } catch(error) {
+            console.error("An unexpected error occurred during text-to-speech:", error);
+            toast({
+                variant: 'destructive',
+                title: t('audioFailed.title'),
+                description: t('audioFailed.description'),
             });
-        } else {
-            toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
             setLoadingAudio(false);
         }
     };
@@ -268,6 +290,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
         if (response.success && response.data) {
             setResult(response.data);
         } else {
+            console.error("Complete recommendation failed:", response.error);
             toast({
                 variant: 'destructive',
                 title: t('error.title'),
@@ -292,25 +315,36 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
     }
     
     setLoadingAudio(true);
-    const response = await handleTextToSpeech({ text });
-    if (response.success && response.data && audioRef.current) {
-        audioRef.current.src = response.data.audioDataUri;
-        audioRef.current.play().catch(e => {
-          console.error("Audio play failed", e)
-           toast({
+    try {
+      const response = await handleTextToSpeech({ text });
+      if (response.success && response.data && audioRef.current) {
+          audioRef.current.src = response.data.audioDataUri;
+          audioRef.current.play().catch(e => {
+            console.error("Audio play failed", e)
+            toast({
+              variant: 'destructive',
+              title: t('audioFailed.title'),
+              description: t('audioFailed.description'),
+          });
+          setLoadingAudio(false);
+          });
+      } else {
+          console.error("Text-to-speech failed:", response.error);
+          toast({
+              variant: 'destructive',
+              title: t('audioFailed.title'),
+              description: response.error || t('audioFailed.description'),
+          });
+          setLoadingAudio(false);
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred during text-to-speech:", error);
+      toast({
             variant: 'destructive',
             title: t('audioFailed.title'),
             description: t('audioFailed.description'),
-        });
-        setLoadingAudio(false);
-        });
-    } else {
-        toast({
-            variant: 'destructive',
-            title: t('audioFailed.title'),
-            description: response.error || t('audioFailed.description'),
-        });
-        setLoadingAudio(false);
+      });
+      setLoadingAudio(false);
     }
   };
   

@@ -31,19 +31,31 @@ export function WeatherReport({ location }: WeatherReportProps) {
     };
     setLoading(true);
     setReport(null);
-    const response = await handleGetWeatherReport({ location: currentLocation, language });
 
-    if (response.success && response.data) {
-      setReport(response.data);
-    } else {
+    try {
+      const response = await handleGetWeatherReport({ location: currentLocation, language });
+      if (response.success && response.data) {
+        setReport(response.data);
+      } else {
+        console.error("Failed to get weather report:", response.error);
+        setReport(null);
+        toast({
+          variant: 'destructive',
+          title: t('error.title'),
+          description: response.error,
+        });
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred while fetching weather:", error);
       setReport(null);
       toast({
         variant: 'destructive',
         title: t('error.title'),
-        description: response.error,
+        description: t('error.description'),
       });
+    } finally {
+        setLoading(false);
     }
-    setLoading(false);
   }, [t, toast, language]);
 
   useEffect(() => {

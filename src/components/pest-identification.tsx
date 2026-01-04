@@ -139,27 +139,37 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
         if (!followUp.question.trim()) return;
 
         setFollowUp(prev => ({ ...prev, loading: true }));
-
-        const response = await handleFollowUpRemedyQuestion({
-            diagnosis,
-            remedy,
-            question: followUp.question,
-            language,
-        });
-
-        if (response.success && response.data) {
-            setFollowUp(prev => ({
-                ...prev,
-                loading: false,
-                question: '',
-                messages: [...prev.messages, { user: prev.question, assistant: response.data.answer }],
-            }));
-        } else {
-            toast({
-                variant: 'destructive',
-                title: t('error.title'),
-                description: response.error,
+        try {
+            const response = await handleFollowUpRemedyQuestion({
+                diagnosis,
+                remedy,
+                question: followUp.question,
+                language,
             });
+
+            if (response.success && response.data) {
+                setFollowUp(prev => ({
+                    ...prev,
+                    loading: false,
+                    question: '',
+                    messages: [...prev.messages, { user: prev.question, assistant: response.data.answer }],
+                }));
+            } else {
+                console.error("Follow-up remedy question failed:", response.error);
+                toast({
+                    variant: 'destructive',
+                    title: t('error.title'),
+                    description: response.error,
+                });
+                setFollowUp(prev => ({ ...prev, loading: false }));
+            }
+        } catch (error) {
+            console.error("An unexpected error occurred during remedy follow-up:", error);
+             toast({
+                    variant: 'destructive',
+                    title: t('error.title'),
+                    description: t('error.description'),
+                });
             setFollowUp(prev => ({ ...prev, loading: false }));
         }
     };
@@ -176,17 +186,25 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
 
         setLoadingAudio(true);
         setActiveAudio(audioId);
-        const response = await handleTextToSpeech({ text });
-        if (response.success && response.data && audioRef.current) {
-            audioRef.current.src = response.data.audioDataUri;
-            audioRef.current.play().catch(err => {
-                console.error("Audio play failed", err);
-                toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
+        try {
+            const response = await handleTextToSpeech({ text });
+            if (response.success && response.data && audioRef.current) {
+                audioRef.current.src = response.data.audioDataUri;
+                audioRef.current.play().catch(err => {
+                    console.error("Audio play failed", err);
+                    toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
+                    setLoadingAudio(false);
+                    setActiveAudio(null);
+                });
+            } else {
+                console.error("Text-to-speech failed:", response.error);
+                toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
                 setLoadingAudio(false);
                 setActiveAudio(null);
-            });
-        } else {
-            toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
+            }
+        } catch (error) {
+            console.error("An unexpected error occurred during text-to-speech:", error);
+            toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
             setLoadingAudio(false);
             setActiveAudio(null);
         }
@@ -352,19 +370,29 @@ export function PestIdentification() {
       }
     }
 
+    try {
+        const response = await handlePestIdentification({ photoDataUri: imageDataToSubmit, language });
 
-    const response = await handlePestIdentification({ photoDataUri: imageDataToSubmit, language });
-
-    if (response.success && response.data) {
-      setResult(response.data);
-    } else {
-      toast({
-        variant: 'destructive',
-        title: t('error.title'),
-        description: response.error,
-      });
+        if (response.success && response.data) {
+        setResult(response.data);
+        } else {
+        console.error("Pest identification failed:", response.error);
+        toast({
+            variant: 'destructive',
+            title: t('error.title'),
+            description: response.error,
+        });
+        }
+    } catch (error) {
+        console.error("An unexpected error occurred during pest identification:", error);
+        toast({
+            variant: 'destructive',
+            title: t('error.title'),
+            description: t('error.description'),
+        });
+    } finally {
+        setLoading(false);
     }
-    setLoading(false);
   };
   
   const handleReadAloud = async (text: string) => {
@@ -377,23 +405,34 @@ export function PestIdentification() {
     }
     
     setLoadingAudio(true);
-    const response = await handleTextToSpeech({ text });
-    if (response.success && response.data && audioRef.current) {
-        audioRef.current.src = response.data.audioDataUri;
-        audioRef.current.play().catch(e => {
-          console.error("Audio play failed", e)
-           toast({
-            variant: 'destructive',
-            title: t('audioFailed.title'),
-            description: t('audioFailed.description'),
-        });
-        setLoadingAudio(false);
-        });
-    } else {
+    try {
+        const response = await handleTextToSpeech({ text });
+        if (response.success && response.data && audioRef.current) {
+            audioRef.current.src = response.data.audioDataUri;
+            audioRef.current.play().catch(e => {
+            console.error("Audio play failed", e)
+            toast({
+                variant: 'destructive',
+                title: t('audioFailed.title'),
+                description: t('audioFailed.description'),
+            });
+            setLoadingAudio(false);
+            });
+        } else {
+            console.error("Text-to-speech failed:", response.error);
+            toast({
+                variant: 'destructive',
+                title: t('audioFailed.title'),
+                description: response.error || t('audioFailed.description'),
+            });
+            setLoadingAudio(false);
+        }
+    } catch (error) {
+        console.error("An unexpected error occurred during text-to-speech:", error);
         toast({
-            variant: 'destructive',
-            title: t('audioFailed.title'),
-            description: response.error || t('audioFailed.description'),
+                variant: 'destructive',
+                title: t('audioFailed.title'),
+                description: t('audioFailed.description'),
         });
         setLoadingAudio(false);
     }
