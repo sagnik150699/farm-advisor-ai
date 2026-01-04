@@ -10,3 +10,7 @@ env:
     secret: projects/1058648451408/secrets/GEMINI_API_KEY
     availability:
       - RUNTIME
+  - variable: GOOGLE_GENAI_API_KEY
+    secret: projects/1058648451408/secrets/GEMINI_API_KEY
+    availability:
+      - RUNTIME
