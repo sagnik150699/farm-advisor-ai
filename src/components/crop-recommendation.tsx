@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 import { Loader2, Locate, Trees, Volume2, StopCircle, Send, Mic, MicOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -265,19 +265,20 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
             });
             await handleSoilTypeGuess(location);
           } else {
-            console.error("Failed to get location details:", locationResponse.error);
+            const errorMsg = locationResponse.error || 'Failed to get location details.';
+            console.error("Geolocation API error:", errorMsg);
             toast({
               variant: 'destructive',
               title: t('error.title'),
-              description: locationResponse.error,
+              description: errorMsg,
             });
           }
-        } catch (apiError) {
+        } catch (apiError: any) {
           console.error("API Error fetching location details:", apiError);
           toast({
             variant: 'destructive',
             title: t('error.title'),
-            description: t('geolocationError.descriptionApi'),
+            description: apiError.message || t('geolocationError.descriptionApi'),
           });
         } finally {
           setLoadingLocation(false);
