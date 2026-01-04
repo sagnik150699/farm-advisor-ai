@@ -78,10 +78,10 @@ const identifyPestOrDiseaseFlow = ai.defineFlow(
   async input => {
     let response;
     try {
-        response = await prompt(input, { model: 'googleai/gemini-1.5-pro-preview-0514' });
+        response = await prompt(input, { model: 'googleai/gemini-1.5-pro-latest' });
     } catch(e) {
         console.error("Gemini 1.5 Pro failed for identifyPestOrDisease, falling back to Flash", e);
-        response = await prompt(input, { model: 'googleai/gemini-2.5-flash-preview' });
+        response = await prompt(input, { model: 'googleai/gemini-1.5-flash-latest' });
     }
 
     const output = response.output;
