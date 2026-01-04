@@ -66,17 +66,8 @@ const getLocationDetailsFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    let output;
-    try {
-      const result = await prompt(input);
-      output = result;
-    } catch (e) {
-      console.warn("Primary model failed for getLocationDetailsFlow, trying fallback", e);
-      // The prompt object automatically tries the next model in the `models` array on failure.
-      const result = await prompt(input);
-      output = result;
-    }
-
+    const output = await prompt(input);
+    
     if (!output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
