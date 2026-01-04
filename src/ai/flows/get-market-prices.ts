@@ -37,6 +37,7 @@ const prompt = ai.definePrompt({
   name: 'getMarketPricesPrompt',
   input: {schema: GetMarketPricesInputSchema},
   output: {schema: GetMarketPricesOutputSchema},
+  model: 'googleai/gemini-1.5-pro-latest',
   prompt: `You are a helpful assistant that provides current market prices for crops. Given a location, you must determine the correct local currency (e.g., EUR, PLN, INR, USD) and provide a list of 5 common crops with their prices at a nearby major market.
 
 The 'price' field in the output MUST be a string that includes the correct local currency symbol and the unit (e.g., /kg, /quintal, /tonne, /bushel), and this entire string must be translated to the requested language.

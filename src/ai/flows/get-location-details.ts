@@ -41,6 +41,7 @@ const prompt = ai.definePrompt({
   name: 'getLocationDetailsPrompt',
   input: {schema: GetLocationDetailsInputSchema},
   output: {schema: GetLocationDetailsOutputSchema},
+  model: 'googleai/gemini-1.5-pro-latest',
   prompt: `You are a helpful assistant. Given the latitude and longitude, determine the city/district and the general weather pattern for that location.
 
 Latitude: {{{latitude}}}

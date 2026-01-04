@@ -34,6 +34,7 @@ const prompt = ai.definePrompt({
   name: 'getWeatherReportPrompt',
   input: {schema: GetWeatherReportInputSchema},
   output: {schema: GetWeatherReportOutputSchema},
+  model: 'googleai/gemini-1.5-pro-latest',
   prompt: `You are a helpful assistant that provides a concise weather report. Given a location, provide the current temperature, humidity, wind speed/direction, and a brief forecast.
 
 IMPORTANT: You must provide your ENTIRE response in the following language, translating all values and text: {{{language}}}
