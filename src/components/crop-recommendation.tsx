@@ -59,8 +59,8 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
 
      useEffect(() => {
         const SpeechRecognition =
-            (window as WindowWithSpeechRecognition).SpeechRecognition ??
-            (window as WindowWithSpeechRecognition).webkitSpeechRecognition;
+            (window as any).SpeechRecognition ??
+            (window as any).webkitSpeechRecognition;
         if (SpeechRecognition) {
             recognitionRef.current = new SpeechRecognition();
             recognitionRef.current.continuous = false;
@@ -265,6 +265,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
             });
             await handleSoilTypeGuess(location);
           } else {
+            console.error("Failed to get location details:", locationResponse.error);
             toast({
               variant: 'destructive',
               title: t('error.title'),
@@ -283,6 +284,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
       },
       (error) => {
+        console.error("Geolocation error:", error);
         let description = t('geolocationError.description');
         if (error.code === error.PERMISSION_DENIED) {
           description = t('geolocationError.permissionDenied');
