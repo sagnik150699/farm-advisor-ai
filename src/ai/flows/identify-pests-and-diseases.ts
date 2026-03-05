@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI agent that identifies pests and diseases in plants from images.
@@ -69,34 +68,19 @@ const identifyPestOrDiseaseFlow = ai.defineFlow(
     name: 'identifyPestOrDiseaseFlow',
     inputSchema: IdentifyPestOrDiseaseInputSchema,
     outputSchema: IdentifyPestOrDiseaseOutputSchema,
-    rateLimit: {
-      key: 'user',
-      queries: 10,
-      per: 'minute',
-    },
   },
   async input => {
-    let output;
+    let response;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: primaryModel });
     } catch (e) {
       console.warn("Primary model failed for identifyPestOrDiseaseFlow, trying fallback", e);
-      const result = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: fallbackModel });
     }
 
-    if (!output) {
+    if (!response || !response.output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return output;
+    return response.output;
   }
 );

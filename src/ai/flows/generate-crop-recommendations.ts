@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Crop recommendation AI agent.
@@ -64,38 +63,21 @@ const generateCropRecommendationsFlow = ai.defineFlow(
     name: 'generateCropRecommendationsFlow',
     inputSchema: GenerateCropRecommendationsInputSchema,
     outputSchema: GenerateCropRecommendationsFlowOutputSchema,
-    cache: {
-        duration: 3600, // 1 hour
-    },
-    rateLimit: {
-      key: 'user',
-      queries: 10,
-      per: 'minute',
-    },
   },
   async input => {
-    let output;
+    let response;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: primaryModel });
     } catch (e) {
         console.warn("Primary model failed for generateCropRecommendationsFlow, trying fallback", e);
-        const result = await ai.generate({
-          model: fallbackModel,
-          prompt: prompt,
-          input: input,
-        });
-        output = result.output;
+        response = await prompt(input, { model: fallbackModel });
     }
     
-    if (!output) {
+    if (!response || !response.output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
     
+    const output = response.output;
     const formattedRecommendations = `${output.introduction}\n\n${output.cropRecommendations.map(rec => `**${rec.crop}:** ${rec.reason}`).join('\n\n')}\n\n*${output.disclaimer}*`;
     
     return {

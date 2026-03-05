@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI agent that gets market prices for crops in a given location.
@@ -44,29 +43,7 @@ The 'price' field in the output MUST be a string that includes the correct local
 
 IMPORTANT: You must provide your ENTIRE response, including crop names, market names, and fully formatted prices, in the following language: {{{language}}}
 
-Location: {{{location}}}
-
-Example response for "Mysore, India" in English (language: "English"):
-{
-  "prices": [
-    { "crop": "Ragi (Finger Millet)", "market": "Mysore APMC Yard", "price": "₹3,500/quintal" },
-    { "crop": "Paddy (Rice)", "market": "Mysore APMC Yard", "price": "₹2,800/quintal" },
-    { "crop": "Maize", "market": "Mysore APMC Yard", "price": "₹2,100/quintal" },
-    { "crop": "Tomato", "market": "Mysore APMC Yard", "price": "₹1,500/quintal" },
-    { "crop": "Onion", "market": "Mysore APMC Yard", "price": "₹2,000/quintal" }
-  ]
-}
-
-Example response for a location in France, in French (language: "French"):
-{
-  "prices": [
-    { "crop": "Tomates", "market": "Marché de Rungis (Paris)", "price": "€2.8/kg" },
-    { "crop": "Oignons", "market": "Marché de Rungis (Paris)", "price": "€1.2/kg" },
-    { "crop": "Pommes de terre", "market": "Marché de Rungis (Paris)", "price": "€1.5/kg" },
-    { "crop": "Carottes", "market": "Marché de Rungis (Paris)", "price": "€1.9/kg" },
-    { "crop": "Blé", "market": "Euronext (France)", "price": "€230/tonne" }
-  ]
-}`,
+Location: {{{location}}}`,
 });
 
 const getMarketPricesFlow = ai.defineFlow(
@@ -74,37 +51,19 @@ const getMarketPricesFlow = ai.defineFlow(
     name: 'getMarketPricesFlow',
     inputSchema: GetMarketPricesInputSchema,
     outputSchema: GetMarketPricesOutputSchema,
-    cache: {
-      duration: 3600, // 1 hour
-    },
-    rateLimit: {
-      key: 'user',
-      queries: 10,
-      per: 'minute',
-    },
   },
   async (input) => {
-    let output;
+    let response;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: primaryModel });
     } catch (e) {
       console.warn("Primary model failed for getMarketPricesFlow, trying fallback", e);
-      const result = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: fallbackModel });
     }
 
-    if (!output) {
+    if (!response || !response.output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return output;
+    return response.output;
   }
 );

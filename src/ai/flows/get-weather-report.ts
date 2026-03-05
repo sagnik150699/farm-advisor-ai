@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI agent that gets a weather report for a location.
@@ -39,15 +38,7 @@ const prompt = ai.definePrompt({
 
 IMPORTANT: You must provide your ENTIRE response in the following language, translating all values and text: {{{language}}}
 
-Location: {{{location}}}
-
-Example response for Paris in French (language: "French"):
-{
-  "temperature": "18°C",
-  "humidity": "65%",
-  "wind": "10 km/h O",
-  "forecast": "Partiellement nuageux avec une chance de faibles averses en soirée."
-}`,
+Location: {{{location}}}`,
 });
 
 const getWeatherReportFlow = ai.defineFlow(
@@ -55,37 +46,19 @@ const getWeatherReportFlow = ai.defineFlow(
     name: 'getWeatherReportFlow',
     inputSchema: GetWeatherReportInputSchema,
     outputSchema: GetWeatherReportOutputSchema,
-    cache: {
-      duration: 3600, // 1 hour
-    },
-    rateLimit: {
-      key: 'user',
-      queries: 10,
-      per: 'minute',
-    },
   },
   async (input) => {
-    let output;
+    let response;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: primaryModel });
     } catch (e) {
       console.warn("Primary model failed for getWeatherReportFlow, trying fallback", e);
-      const result = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: fallbackModel });
     }
 
-    if (!output) {
+    if (!response || !response.output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return output;
+    return response.output;
   }
 );

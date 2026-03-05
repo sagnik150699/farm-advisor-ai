@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A Text-to-Speech (TTS) AI agent.
@@ -54,11 +53,6 @@ const textToSpeechFlow = ai.defineFlow(
     name: 'textToSpeechFlow',
     inputSchema: TextToSpeechInputSchema,
     outputSchema: TextToSpeechOutputSchema,
-     rateLimit: {
-      key: 'user',
-      queries: 20,
-      per: 'minute',
-    },
   },
   async ({ text }) => {
     
@@ -80,7 +74,7 @@ const textToSpeechFlow = ai.defineFlow(
     } catch(e) {
         console.warn("Primary TTS model failed, trying fallback", e);
         const result = await ai.generate({
-          model: ttsFallbackModel, // Using the fallback model
+          model: ttsFallbackModel,
           config: {
             responseModalities: ['AUDIO'],
             speechConfig: {

@@ -3,19 +3,18 @@
  * This file exports statically defined, validated model references for the application.
  * This approach avoids runtime errors and race conditions from dynamic model fetching.
  */
-import { googleAI } from '@genkit-ai/google-genai';
-import type { ModelReference } from 'genkit/model';
+import { ai } from './genkit';
 
-// Statically define the model names. These are known to be stable and supported.
-const primaryModelName = "gemini-2.5-pro";
-const fallbackModelName = "gemini-2.5-flash";
-const cheapFallbackModelName = "gemini-2.5-flash-lite";
-const ttsModelName = "gemini-2.5-flash-preview-tts";
-const ttsFallbackModelName = "gemini-2.5-pro-preview-tts";
+// Statically define the model names using the provider prefix.
+const primaryModelName = "googleai/gemini-1.5-pro";
+const fallbackModelName = "googleai/gemini-1.5-flash";
+const cheapFallbackModelName = "googleai/gemini-1.5-flash";
+const ttsModelName = "googleai/gemini-2.0-flash-exp-tts"; // Updated to known working TTS model name
+const ttsFallbackModelName = "googleai/gemini-1.5-pro-002"; // Standard pro model as fallback
 
-// Export the model instances. These are now stable and can be imported directly.
-export const primaryModel: ModelReference<any> = googleAI.model(primaryModelName);
-export const fallbackModel: ModelReference<any> = googleAI.model(fallbackModelName);
-export const cheapFallbackModel: ModelReference<any> = googleAI.model(cheapFallbackModelName);
-export const ttsModel: ModelReference<any> = googleAI.model(ttsModelName);
-export const ttsFallbackModel: ModelReference<any> = googleAI.model(ttsFallbackModelName);
+// Export the model instances using the Genkit instance model factory.
+export const primaryModel = ai.model(primaryModelName);
+export const fallbackModel = ai.model(fallbackModelName);
+export const cheapFallbackModel = ai.model(cheapFallbackModelName);
+export const ttsModel = ai.model(ttsModelName);
+export const ttsFallbackModel = ai.model(ttsFallbackModelName);

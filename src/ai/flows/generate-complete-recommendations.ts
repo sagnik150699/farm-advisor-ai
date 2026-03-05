@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A comprehensive agricultural recommendation AI agent.
@@ -61,34 +60,19 @@ const completeRecommendationsFlow = ai.defineFlow(
     name: 'completeRecommendationsFlow',
     inputSchema: GenerateCompleteRecommendationsInputSchema,
     outputSchema: GenerateCompleteRecommendationsOutputSchema,
-    rateLimit: {
-      key: 'user',
-      queries: 5,
-      per: 'minute', // This is a more intensive task, so lower rate limit
-    },
   },
   async (input) => {
-    let output;
+    let response;
     try {
-      const result = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: primaryModel });
     } catch (e) {
       console.warn("Primary model failed for completeRecommendationsFlow, trying fallback", e);
-      const result = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
-      output = result.output;
+      response = await prompt(input, { model: fallbackModel });
     }
 
-    if (!output) {
+    if (!response || !response.output) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return output;
+    return response.output;
   }
 );
