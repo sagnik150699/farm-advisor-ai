@@ -60,26 +60,20 @@ const getLocationDetailsFlow = ai.defineFlow(
         throw new Error('Latitude and longitude are required for location details.');
     }
 
-    let response;
+    let result;
     try {
-      // Using explicit ai.generate to ensure model and input are correctly bound
-      response = await ai.generate({
-        model: primaryModel,
-        prompt: prompt,
-        input: input,
-      });
+      // Calling the prompt object directly as a function is the most robust pattern in Genkit v1.x
+      const response = await prompt(input, { model: primaryModel });
+      result = response.output;
     } catch (e) {
       console.warn("Primary model failed for getLocationDetailsFlow, trying fallback", e);
-      response = await ai.generate({
-        model: fallbackModel,
-        prompt: prompt,
-        input: input,
-      });
+      const response = await prompt(input, { model: fallbackModel });
+      result = response.output;
     }
 
-    if (!response || !response.output) {
+    if (!result) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return response.output;
+    return result;
   }
 );

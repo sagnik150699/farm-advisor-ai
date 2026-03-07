@@ -23,8 +23,9 @@ export async function handleCropRecommendation(input: GenerateCropRecommendation
 }
 
 export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput) {
+  console.log("Server action handlePestIdentification called. Photo size:", input.photoDataUri?.length);
   if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
-    const error = 'Invalid or missing image data for pest identification. Please provide a valid image.';
+    const error = 'Invalid or missing image data. Please provide a valid plant image.';
     console.error(error);
     return { success: false, error };
   }
@@ -33,11 +34,12 @@ export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handlePestIdentification error:", error);
-    return { success: false, error: error.message || 'Failed to identify pest or disease. The AI may be unavailable, or the image may be invalid.' };
+    return { success: false, error: error.message || 'The plant diagnosis service is temporarily unavailable.' };
   }
 }
 
 export async function handleLocationDetails(input: GetLocationDetailsInput) {
+    console.log("Server action handleLocationDetails called with:", input);
     if (input.latitude === undefined || input.longitude === undefined) {
         return { success: false, error: 'Latitude and longitude are missing.' };
     }
@@ -46,7 +48,7 @@ export async function handleLocationDetails(input: GetLocationDetailsInput) {
         return { success: true, data: result };
     } catch (error: any) {
         console.error("handleLocationDetails error:", error);
-        return { success: false, error: error.message || 'Failed to get location details. Please try again.' };
+        return { success: false, error: error.message || 'Failed to determine location details.' };
     }
 }
 
@@ -56,7 +58,7 @@ export async function handleGetWeatherReport(input: GetWeatherReportInput) {
         return { success: true, data: result };
     } catch (error: any) {
         console.error("handleGetWeatherReport error:", error);
-        return { success: false, error: error.message || 'Failed to get weather report. Please check the location and try again.' };
+        return { success: false, error: error.message || 'Weather information is currently unavailable.' };
     }
 }
 
@@ -66,7 +68,7 @@ export async function handleTextToSpeech(input: TextToSpeechInput) {
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleTextToSpeech error:", error);
-    return { success: false, error: error.message || 'Failed to generate audio. The text-to-speech service may be temporarily unavailable.' };
+    return { success: false, error: error.message || 'Audio generation failed.' };
   }
 }
 
@@ -76,7 +78,7 @@ export async function handleGetMarketPrices(input: GetMarketPricesInput) {
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleGetMarketPrices error:", error);
-    return { success: false, error: error.message || 'Failed to get market prices. Please check the location and try again.' };
+    return { success: false, error: error.message || 'Market data is currently unavailable.' };
   }
 }
 
@@ -86,7 +88,7 @@ export async function handleGuessSoilType(input: GuessSoilTypeInput) {
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleGuessSoilType error:", error);
-    return { success: false, error: error.message || 'Failed to guess soil type. Please select one manually.' };
+    return { success: false, error: error.message || 'Soil analysis guess failed.' };
   }
 }
 
@@ -96,7 +98,7 @@ export async function handleFollowUpRemedyQuestion(input: FollowUpRemedyQuestion
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleFollowUpRemedyQuestion error:", error);
-    return { success: false, error: error.message || 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
+    return { success: false, error: error.message || 'Failed to answer follow-up question.' };
   }
 }
 
@@ -106,7 +108,7 @@ export async function handleFollowUpCropQuestion(input: FollowUpCropQuestionInpu
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleFollowUpCropQuestion error:", error);
-    return { success: false, error: error.message || 'Failed to get a follow-up answer. The AI may be temporarily unavailable.' };
+    return { success: false, error: error.message || 'Failed to answer follow-up question.' };
   }
 }
 
@@ -116,6 +118,6 @@ export async function handleCompleteRecommendation(input: GenerateCompleteRecomm
     return { success: true, data: result };
   } catch (error: any) {
     console.error("handleCompleteRecommendation error:", error);
-    return { success: false, error: error.message || 'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.' };
+    return { success: false, error: error.message || 'Full recommendation service failed.' };
   }
 }

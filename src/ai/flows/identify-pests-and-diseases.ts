@@ -70,17 +70,23 @@ const identifyPestOrDiseaseFlow = ai.defineFlow(
     outputSchema: IdentifyPestOrDiseaseOutputSchema,
   },
   async input => {
-    let response;
-    try {
-      response = await prompt(input, { model: primaryModel });
-    } catch (e) {
-      console.warn("Primary model failed for identifyPestOrDiseaseFlow, trying fallback", e);
-      response = await prompt(input, { model: fallbackModel });
+    if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
+        throw new Error('A valid plant image is required for identification.');
     }
 
-    if (!response || !response.output) {
+    let result;
+    try {
+      const response = await prompt(input, { model: primaryModel });
+      result = response.output;
+    } catch (e) {
+      console.warn("Primary model failed for identifyPestOrDiseaseFlow, trying fallback", e);
+      const response = await prompt(input, { model: fallbackModel });
+      result = response.output;
+    }
+
+    if (!result) {
       throw new Error('No output from prompt after trying primary and fallback models.');
     }
-    return response.output;
+    return result;
   }
 );
