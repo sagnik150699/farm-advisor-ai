@@ -24,7 +24,7 @@ export async function handleCropRecommendation(input: GenerateCropRecommendation
 
 export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput) {
   if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
-    const error = 'Invalid or missing image data for pest identification.';
+    const error = 'Invalid or missing image data for pest identification. Please provide a valid image.';
     console.error(error);
     return { success: false, error };
   }
@@ -38,6 +38,9 @@ export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput
 }
 
 export async function handleLocationDetails(input: GetLocationDetailsInput) {
+    if (input.latitude === undefined || input.longitude === undefined) {
+        return { success: false, error: 'Latitude and longitude are missing.' };
+    }
     try {
         const result = await getLocationDetails(input);
         return { success: true, data: result };

@@ -56,12 +56,25 @@ const getLocationDetailsFlow = ai.defineFlow(
     outputSchema: GetLocationDetailsOutputSchema,
   },
   async (input) => {
+    if (input.latitude === undefined || input.longitude === undefined) {
+        throw new Error('Latitude and longitude are required for location details.');
+    }
+
     let response;
     try {
-      response = await prompt(input, { model: primaryModel });
+      // Using explicit ai.generate to ensure model and input are correctly bound
+      response = await ai.generate({
+        model: primaryModel,
+        prompt: prompt,
+        input: input,
+      });
     } catch (e) {
       console.warn("Primary model failed for getLocationDetailsFlow, trying fallback", e);
-      response = await prompt(input, { model: fallbackModel });
+      response = await ai.generate({
+        model: fallbackModel,
+        prompt: prompt,
+        input: input,
+      });
     }
 
     if (!response || !response.output) {
