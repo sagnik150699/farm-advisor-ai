@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/context/i18n-provider";
 import { languages } from "@/lib/i18n";
-import type { CropRecFormType } from '@/app/page';
+import type { CropRecFormType } from '@/app/HomeClient';
 
 interface HeaderProps {
   form: UseFormReturn<CropRecFormType>;

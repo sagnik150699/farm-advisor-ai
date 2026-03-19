@@ -18,7 +18,7 @@ import { handleCompleteRecommendation, handleTextToSpeech, handleFollowUpCropQue
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
 import { useI18n } from '@/context/i18n-provider';
-import type { CropRecFormType } from '@/app/page';
+import type { CropRecFormType } from '@/app/HomeClient';
 
 interface ChatMessages {
   user: string;

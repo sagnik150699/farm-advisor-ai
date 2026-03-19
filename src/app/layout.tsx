@@ -33,15 +33,24 @@ export async function generateMetadata({ params }: { params: { lang: string } })
       return result || key;
   };
 
+  const languageCodes = ['en', 'es', 'fr', 'de', 'it', 'pl', 'pt', 'uk', 'nl', 'da', 'sv', 'ro', 'bg', 'ca', 'fi', 'ga', 'et', 'hu'];
+  const siteUrl = 'https://farmadvisorai.codingliquids.com';
+
   return {
-    metadataBase: new URL('https://farmadvisorai.codingliquids.com'),
+    metadataBase: new URL(siteUrl),
     title: t('seo.title'),
     description: t('seo.description'),
     keywords: t('seo.keywords').split(', '),
+    alternates: {
+      canonical: siteUrl,
+      languages: Object.fromEntries(
+        languageCodes.map((code) => [code, siteUrl])
+      ),
+    },
     openGraph: {
       title: t('seo.og.title'),
       description: t('seo.og.description'),
-      url: 'https://farmadvisorai.codingliquids.com',
+      url: siteUrl,
       siteName: t('title'),
       images: [
         {
@@ -50,7 +59,8 @@ export async function generateMetadata({ params }: { params: { lang: string } })
           height: 630,
         },
       ],
-      locale: 'en_US', // This can be made dynamic if lang is in URL
+      locale: 'en_US',
+      alternateLocale: languageCodes.filter(c => c !== 'en').map(c => `${c}_${c.toUpperCase()}`),
       type: 'website',
     },
     twitter: {
