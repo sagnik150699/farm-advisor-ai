@@ -12,13 +12,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     languages[value] = `${BASE_URL}/?lang=${value}`;
   });
 
+  const lastModified = new Date();
+  const alternates = { languages };
+
+  // Root URL entry + one entry per language URL so each is separately discoverable
   return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      alternates: {
-        languages,
-      },
-    },
+    { url: BASE_URL, lastModified, alternates },
+    ...supportedLanguages.map(({ value }) => ({
+      url: `${BASE_URL}/?lang=${value}`,
+      lastModified,
+      alternates,
+    })),
   ];
 }
