@@ -35,9 +35,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep <html lang> in sync with selected language
+  // Keep <html lang> and URL ?lang in sync with selected language
   useEffect(() => {
     document.documentElement.lang = language;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('lang') !== language) {
+      url.searchParams.set('lang', language);
+      window.history.replaceState({}, '', url.toString());
+    }
   }, [language]);
 
   const t = useCallback(
