@@ -5,7 +5,9 @@ const BASE_URL = 'https://farmadvisorai.codingliquids.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Build alternates from the actual supported languages in i18n.ts
-  const languages: Record<string, string> = {};
+  const languages: Record<string, string> = {
+    'x-default': BASE_URL,
+  };
   supportedLanguages.forEach(({ value }) => {
     languages[value] = `${BASE_URL}/?lang=${value}`;
   });
