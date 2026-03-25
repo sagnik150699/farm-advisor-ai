@@ -1,34 +1,132 @@
-# Farm Advisor AI - AI Agricultural Advisor
+# Farm Advisor AI
 
-Farm Advisor AI is an AI-powered agricultural advisor application designed to assist Indian farmers with their daily farming needs. Built with Next.js, Genkit, and Gemini, this application provides real-time, multilingual support for crop recommendations, pest and disease identification, and market information.
+Farm Advisor AI is a multilingual, AI-powered farming assistant built with Next.js, Genkit, and Gemini. It helps users explore crop recommendations, diagnose plant issues from photos, upload soil reports for richer guidance, and review location-based weather and market summaries from one interface.
 
 ## Live Demo
 
-[https://studio--kisan-salahkaar.us-central1.hosted.app](https://studio--kisan-salahkaar.us-central1.hosted.app)
+https://farmadvisorai.codingliquids.com
 
-## Key Features
+## Features
 
-*   **AI-Powered Crop Recommendations**: Get suggestions for the best crops to plant based on your location, soil type, and local weather patterns.
-*   **Pest & Disease Identification**: Upload a photo of an affected plant to get an instant diagnosis from an AI expert, complete with suggested organic and inorganic remedies.
-*   **Conversational AI**: Ask follow-up questions about crop recommendations and remedies in a natural, conversational way, with support for voice dictation.
-*   **Real-time Data**: Access current weather reports and local market prices for common crops.
-*   **Multilingual Support**: The user interface and AI responses are available in multiple Indian languages to ensure broad accessibility.
-*   **Location-Aware**: Automatically detects the user's location to pre-fill forms and provide relevant, localized information.
+- AI crop recommendations based on location, soil type, and weather pattern inputs
+- Plant pest and disease diagnosis from uploaded images
+- Organic and inorganic remedy suggestions with related product links
+- Complete agricultural recommendations from uploaded soil test reports
+- Follow-up chat for recommendations and remedies
+- Voice input plus text-to-speech playback for responses
+- Location-aware autofill for place and weather pattern detection
+- Multilingual UI with 18 supported locales
+
+## Supported Languages
+
+English, Spanish, French, German, Italian, Polish, Portuguese, Ukrainian, Dutch, Danish, Swedish, Romanian, Bulgarian, Catalan, Finnish, Irish, Estonian, and Hungarian.
 
 ## Tech Stack
 
-*   **Framework**: Next.js (with App Router)
-*   **Generative AI**: Google's Gemini models (gemini-1.5-pro, gemini-2.5-flash, and TTS) via Genkit
-*   **UI**: React, TypeScript, ShadCN UI, Tailwind CSS
-*   **Deployment**: Firebase App Hosting
-    
-## Intellectual Property
+- Next.js 15 with the App Router
+- React 18 and TypeScript
+- Tailwind CSS and shadcn/ui
+- Genkit with Google AI models
+- Gemini 2.5 Flash and Gemini 2.0 Flash fallbacks for text/image workflows
+- Gemini text-to-speech models for audio playback
+- Firebase App Hosting and Firebase Analytics
 
-All intellectual property rights for this project, including the code, design, and concept, belong exclusively to **[Sagnik Bhattacharya](https://www.udemy.com/user/sagnik-bhattacharya-5/)**. Unauthorized use, reproduction, or distribution of this project is strictly prohibited.
+## Getting Started
 
-## Built By
+### Prerequisites
 
-*   **Sagnik Bhattacharya**
-    *   **LinkedIn**: [linkedin.com/in/sagnik-bhattacharya-916b9463/](https://linkedin.com/in/sagnik-bhattacharya-916b9463/)
-    *   **Udemy**: [udemy.com/user/sagnik-bhattacharya-5/](https://www.udemy.com/user/sagnik-bhattacharya-5/)
-    *   **YouTube**: [youtube.com/@sagnikteaches](https://www.youtube.com/@sagnikteaches)
+- Node.js
+- npm
+- A Google Gemini API key
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create a local environment file named `.env.local` or `.env`:
+
+```bash
+GOOGLE_GENAI_API_KEY=your_api_key_here
+GEMINI_API_KEY=your_api_key_here
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open `http://localhost:3000` in your browser.
+
+### Optional: Run Genkit Dev Tools
+
+```bash
+npm run genkit:dev
+```
+
+Use this when you want to inspect or debug the Genkit flows separately while developing.
+
+## Available Scripts
+
+- `npm run dev` starts the Next.js development server
+- `npm run build` builds the production app
+- `npm run start` runs the production build locally
+- `npm run lint` runs the Next.js linter
+- `npm run typecheck` runs TypeScript without emitting files
+- `npm run genkit:dev` starts Genkit flow development mode
+- `npm run genkit:watch` starts Genkit in watch mode
+
+## Project Structure
+
+```text
+src/
+  app/          Next.js app router entrypoints and page shell
+  ai/           Genkit setup, model configuration, and AI flows
+  components/   Feature components and UI building blocks
+  context/      Shared React context providers
+  hooks/        Client-side hooks
+  lib/          Utilities, Firebase setup, i18n, and server actions
+  locales/      Translation dictionaries
+public/         Static assets
+docs/           Project notes and blueprint material
+```
+
+## How It Works
+
+- The UI is rendered with Next.js App Router and React components in `src/app` and `src/components`.
+- Feature requests are routed through server actions in `src/lib/actions.ts`.
+- Each AI capability is implemented as a Genkit flow inside `src/ai/flows`.
+- Model selection is centralized in `src/ai/model.ts`.
+- Language strings are stored in `src/locales` and wired through the i18n layer in `src/lib/i18n.ts`.
+
+## Deployment
+
+This project is configured for Firebase App Hosting via `apphosting.yaml`.
+
+For hosted environments, the runtime expects these variables:
+
+- `GOOGLE_GENAI_API_KEY`
+- `GEMINI_API_KEY`
+
+The current hosting config maps both variables from the same Firebase secret named `GEMINI_API_KEY`.
+
+## Important Notes
+
+- Weather, market, and location outputs are AI-generated responses, not guaranteed live feeds from dedicated weather or commodity APIs.
+- Recommendations in this app should be treated as decision support, not as a substitute for local agronomy or plant pathology experts.
+- Some regional heuristics, such as soil and weather categorization, may need tuning for the exact geography you want to support.
+- This repository does not currently include an explicit open-source license file.
+
+## Author
+
+Created by [Sagnik Bhattacharya](https://www.udemy.com/user/sagnik-bhattacharya-5/).
+
+- Website: https://sagnikbhattacharya.com
+- Coding Liquids: https://codingliquids.com
+- LinkedIn: https://linkedin.com/in/sagnik-bhattacharya-916b9463/
+- Udemy: https://www.udemy.com/user/sagnik-bhattacharya-5/
+- YouTube: https://www.youtube.com/@sagnikteaches
