@@ -1,4 +1,12 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+
+const BASE_URL = 'https://farmadvisorai.codingliquids.com';
+const DISALLOWED_PATHS = [
+  '/api/',
+  '/_next/',
+  '/private/',
+  '/admin/',
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,18 +14,20 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: 'Bingbot',
         allow: '/',
+        disallow: DISALLOWED_PATHS,
       },
     ],
-    sitemap: 'https://farmadvisorai.codingliquids.com/sitemap.xml',
-    host: 'https://farmadvisorai.codingliquids.com',
+    sitemap: `${BASE_URL}/sitemap.xml`,
+    host: BASE_URL,
   };
 }
