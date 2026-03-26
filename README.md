@@ -17,6 +17,17 @@ https://farmadvisorai.codingliquids.com
 - Location-aware autofill for place and weather pattern detection
 - Multilingual UI with 18 supported locales
 
+## SEO
+
+- Dynamic per-language metadata (title, description, keywords, Open Graph, Twitter Cards)
+- Correct OG locale codes for all 18 languages (e.g. `uk_UA`, `da_DK`, `sv_SE`)
+- `hreflang` alternates and canonical URLs in both metadata and sitemap
+- JSON-LD structured data: Organization, WebSite, WebApplication, and FAQPage schemas
+- Robots meta directives with `max-image-preview`, `max-snippet`, and `max-video-preview`
+- Web app manifest, viewport, theme-color, and Apple Web App meta tags
+- Security headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`
+- `robots.txt` with per-crawler rules and sitemap reference
+
 ## Supported Languages
 
 English, Spanish, French, German, Italian, Polish, Portuguese, Ukrainian, Dutch, Danish, Swedish, Romanian, Bulgarian, Catalan, Finnish, Irish, Estonian, and Hungarian.

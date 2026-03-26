@@ -12,14 +12,14 @@ export function Footer() {
         <p>
           &copy; 2026{' '}
           <Link
-            href="https://www.udemy.com/user/sagnik-bhattacharya-5/"
+            href="https://sagnikbhattacharya.com"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-primary hover:underline underline-offset-4"
           >
             Sagnik Bhattacharya
           </Link>
-          . {t('title')}™ All rights reserved.
+          . {t('title')} All rights reserved.
         </p>
       </div>
     </footer>

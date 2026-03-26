@@ -1,6 +1,7 @@
 
 import Script from 'next/script';
 import { Suspense } from 'react';
+import type { Metadata, Viewport } from 'next';
 
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -10,6 +11,37 @@ import { firebaseConfig } from '@/lib/firebase';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
 import { AnalyticsRouteTracker } from '@/components/analytics-route-tracker';
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#16a34a' },
+    { media: '(prefers-color-scheme: dark)', color: '#15803d' },
+  ],
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://farmadvisorai.codingliquids.com'),
+  applicationName: 'Farm Advisor AI',
+  authors: [{ name: 'Farm Advisor AI' }],
+  creator: 'Farm Advisor AI',
+  publisher: 'Farm Advisor AI',
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Farm Advisor AI',
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
+  category: 'agriculture',
+};
 
 const MainLayout = ({
   children,
@@ -32,6 +64,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta charSet="UTF-8" />
+        <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
         <I18nProvider>
