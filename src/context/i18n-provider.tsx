@@ -47,13 +47,25 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: string): string => {
+      const langTranslations = translations[language] as Record<string, any>;
+      const defaultTranslations = translations[defaultLanguage] as Record<string, any>;
+
+      // Check for a literal flat key first (e.g. "location.placeholder" stored as-is)
+      if (key in langTranslations) {
+        return langTranslations[key] || key;
+      }
+
+      // Nested traversal for keys like "soilType.placeholder"
       const keys = key.split('.');
-      let result: any = translations[language];
+      let result: any = langTranslations;
       for (const k of keys) {
         result = result?.[k];
         if (result === undefined) {
-          // Fallback to default language if key not found
-          let fallbackResult: any = translations[defaultLanguage];
+          // Fallback to default language
+          if (key in defaultTranslations) {
+            return defaultTranslations[key] || key;
+          }
+          let fallbackResult: any = defaultTranslations;
           for (const fk of keys) {
             fallbackResult = fallbackResult?.[fk];
           }
