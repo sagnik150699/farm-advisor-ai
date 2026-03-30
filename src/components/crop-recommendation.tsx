@@ -30,6 +30,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { handleCropRecommendation, handleLocationDetails, handleTextToSpeech, handleGuessSoilType, handleFollowUpCropQuestion } from '@/lib/actions';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import type { GenerateCropRecommendationsOutput } from '@/ai/flows/generate-crop-recommendations';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
@@ -62,12 +63,12 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             (window as any).SpeechRecognition ??
             (window as any).webkitSpeechRecognition;
         if (SpeechRecognition) {
-            recognitionRef.current = new SpeechRecognition();
-            recognitionRef.current.continuous = false;
-            recognitionRef.current.interimResults = true;
-            recognitionRef.current.lang = language;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = language;
 
-            recognitionRef.current.onresult = (event: any) => {
+            recognition.onresult = (event: any) => {
                 const transcript = Array.from(event.results)
                     .map((result: any) => result[0])
                     .map((result) => result.transcript)
@@ -75,15 +76,17 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
                 setFollowUp(prev => ({ ...prev, question: transcript }));
             };
 
-            recognitionRef.current.onerror = (event: any) => {
+            recognition.onerror = (event: any) => {
                 console.error("Speech recognition error", event.error);
                 toast({ variant: "destructive", title: t('speechError.title'), description: t('speechError.description') });
                 setIsRecording(false);
             };
 
-            recognitionRef.current.onend = () => {
+            recognition.onend = () => {
                 setIsRecording(false);
             };
+
+            recognitionRef.current = recognition;
         }
     }, [language, t, toast]);
     
@@ -107,6 +110,10 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
         e.preventDefault();
         if (!followUp.question.trim()) return;
 
+        void trackAnalyticsEvent('crop_follow_up_sent', {
+            message_count: followUp.messages.length,
+            question_chars: followUp.question.trim().length,
+        });
         setFollowUp(prev => ({ ...prev, loading: true }));
         try {
             const response = await handleFollowUpCropQuestion({
@@ -116,6 +123,9 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             });
 
             if (response.success && response.data) {
+                void trackAnalyticsEvent('crop_follow_up_success', {
+                    message_count: followUp.messages.length + 1,
+                });
                 setFollowUp(prev => ({
                     ...prev,
                     loading: false,
@@ -124,6 +134,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
                 }));
             } else {
                 console.error("Follow-up question failed:", response.error);
+                void trackAnalyticsEvent('crop_follow_up_failed');
                 toast({
                     variant: 'destructive',
                     title: t('error.title'),
@@ -133,6 +144,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             }
         } catch (error) {
             console.error("An unexpected error occurred during follow-up:", error);
+            void trackAnalyticsEvent('crop_follow_up_failed');
             toast({
                 variant: 'destructive',
                 title: t('error.title'),
@@ -259,7 +271,12 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
 
 
   const handleGeoLocation = () => {
+    void trackAnalyticsEvent('geolocation_requested');
+
     if (!navigator.geolocation) {
+      void trackAnalyticsEvent('geolocation_failed', {
+        reason: 'not_supported',
+      });
       toast({
         variant: 'destructive',
         title: t('geolocationNotSupported.title'),
@@ -280,6 +297,9 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
             const { location, weatherPatterns } = locationResponse.data;
             form.setValue('location', location, { shouldValidate: true });
             form.setValue('weatherPatterns', weatherPatterns, { shouldValidate: true });
+            void trackAnalyticsEvent('geolocation_success', {
+              location_chars: location.length,
+            });
             toast({
               title: t('locationDetected.title'),
               description: t('locationDetected.description'),
@@ -288,6 +308,9 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
           } else {
             const errorMsg = locationResponse.error || 'Failed to get location details.';
             console.error("Geolocation API error:", errorMsg);
+            void trackAnalyticsEvent('geolocation_failed', {
+              reason: 'location_lookup_failed',
+            });
             toast({
               variant: 'destructive',
               title: t('error.title'),
@@ -296,6 +319,9 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
           }
         } catch (apiError: any) {
           console.error("Geolocation API error:", apiError);
+          void trackAnalyticsEvent('geolocation_failed', {
+            reason: 'location_lookup_exception',
+          });
           toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -308,11 +334,15 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       (error) => {
         console.error(`Geolocation error: Code ${error.code}, Message: ${error.message}`);
         let description = t('geolocationError.description');
+        let reason = 'unknown';
         if (error.code === error.PERMISSION_DENIED) {
           description = t('geolocationError.permissionDenied');
+          reason = 'permission_denied';
         } else if (error.code === error.TIMEOUT) {
           description = t('geolocationError.timeout');
+          reason = 'timeout';
         }
+        void trackAnalyticsEvent('geolocation_failed', { reason });
         toast({
           variant: 'destructive',
           title: t('geolocationError.title'),
@@ -335,6 +365,9 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       if (response.success && response.data) {
         const soilType = response.data.soilType;
         form.setValue('soilType', soilType, { shouldValidate: true });
+        void trackAnalyticsEvent('soil_type_guess_success', {
+          soil_type: soilType,
+        });
          toast({
           title: t('soilTypeGuessed.title'),
           description: `${t('soilTypeGuessed.description')} ${t(`soilType.${soilType.toLowerCase().replace(/ and /g, 'And')}`)}`
@@ -352,14 +385,21 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
   async function onSubmit(values: CropRecFormType) {
     setLoading(true);
     setResult(null);
+    void trackAnalyticsEvent('crop_recommendation_requested', {
+      location_chars: values.location.trim().length,
+      soil_type: values.soilType,
+      weather_pattern: values.weatherPatterns,
+    });
 
     try {
         const response = await handleCropRecommendation({...values, language});
 
         if (response.success && response.data) {
+        void trackAnalyticsEvent('crop_recommendation_success');
         setResult(response.data);
         } else {
         console.error("Crop recommendation failed:", response.error);
+        void trackAnalyticsEvent('crop_recommendation_failed');
         toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -368,6 +408,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         }
     } catch (error) {
         console.error("An unexpected error occurred during crop recommendation:", error);
+        void trackAnalyticsEvent('crop_recommendation_failed');
         toast({
             variant: 'destructive',
             title: t('error.title'),

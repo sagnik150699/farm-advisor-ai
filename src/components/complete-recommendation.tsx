@@ -15,6 +15,10 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { handleCompleteRecommendation, handleTextToSpeech, handleFollowUpCropQuestion } from '@/lib/actions';
+import {
+  getFileAnalyticsDetails,
+  trackAnalyticsEvent,
+} from '@/lib/analytics';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
 import { useI18n } from '@/context/i18n-provider';
@@ -91,6 +95,10 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
         e.preventDefault();
         if (!followUp.question.trim()) return;
 
+        void trackAnalyticsEvent('complete_follow_up_sent', {
+            message_count: followUp.messages.length,
+            question_chars: followUp.question.trim().length,
+        });
         setFollowUp(prev => ({ ...prev, loading: true }));
 
         try {
@@ -101,6 +109,9 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             });
 
             if (response.success && response.data) {
+                void trackAnalyticsEvent('complete_follow_up_success', {
+                    message_count: followUp.messages.length + 1,
+                });
                 setFollowUp(prev => ({
                     ...prev,
                     loading: false,
@@ -109,6 +120,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
                 }));
             } else {
                  console.error("Follow-up question failed:", response.error);
+                void trackAnalyticsEvent('complete_follow_up_failed');
                 toast({
                     variant: 'destructive',
                     title: t('error.title'),
@@ -118,6 +130,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
             }
         } catch (error) {
             console.error("An unexpected error occurred during follow-up:", error);
+            void trackAnalyticsEvent('complete_follow_up_failed');
             toast({
                 variant: 'destructive',
                 title: t('error.title'),
@@ -247,6 +260,10 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
         if (selectedFile.size > 4 * 1024 * 1024) { // 4MB limit
+            void trackAnalyticsEvent('soil_report_select_failed', {
+                reason: 'file_too_large',
+                size_kb: Math.round(selectedFile.size / 1024),
+            });
             toast({
                 variant: 'destructive',
                 title: t('fileTooLarge.title'),
@@ -257,6 +274,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
         setFile(selectedFile);
         setFileName(selectedFile.name);
         setResult(null);
+        void trackAnalyticsEvent('soil_report_selected', getFileAnalyticsDetails(selectedFile));
     }
   };
 
@@ -271,26 +289,38 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
 
   async function onSubmit() {
     if (!file) {
+        void trackAnalyticsEvent('complete_recommendation_blocked', {
+            reason: 'missing_file',
+        });
         toast({ variant: 'destructive', title: t('noFile.title'), description: t('noFile.description') });
         return;
     }
     const location = form.getValues('location');
     if (!location) {
+        void trackAnalyticsEvent('complete_recommendation_blocked', {
+            reason: 'missing_location',
+        });
         toast({ variant: 'destructive', title: t('noLocation.title'), description: t('noLocation.description') });
         return;
     }
 
     setLoading(true);
     setResult(null);
+    void trackAnalyticsEvent('complete_recommendation_requested', {
+        location_chars: location.trim().length,
+        ...getFileAnalyticsDetails(file),
+    });
 
     try {
         const soilTestReportDataUri = await fileToDataUri(file);
         const response = await handleCompleteRecommendation({ soilTestReportDataUri, location, language });
 
         if (response.success && response.data) {
+            void trackAnalyticsEvent('complete_recommendation_success');
             setResult(response.data);
         } else {
             console.error("Complete recommendation failed:", response.error);
+            void trackAnalyticsEvent('complete_recommendation_failed');
             toast({
                 variant: 'destructive',
                 title: t('error.title'),
@@ -299,6 +329,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
         }
     } catch (error) {
         console.error("Error processing file or API call:", error);
+        void trackAnalyticsEvent('complete_recommendation_failed');
         toast({ variant: 'destructive', title: t('error.title'), description: 'An unexpected error occurred.' });
     } finally {
         setLoading(false);

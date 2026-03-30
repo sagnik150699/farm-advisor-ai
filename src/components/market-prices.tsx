@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/table";
 import { TrendingUp, Loader2 } from "lucide-react";
 import { useI18n } from "@/context/i18n-provider";
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import { handleGetMarketPrices } from '@/lib/actions';
 import type { GetMarketPricesOutput } from '@/ai/flows/get-market-prices';
 import { useToast } from '@/hooks/use-toast';
@@ -36,13 +37,23 @@ export function MarketPrices({ location }: MarketPricesProps) {
     if (!currentLocation) return;
     setLoading(true);
     setMarketData(null);
+    void trackAnalyticsEvent('market_prices_requested', {
+      source: 'location_change',
+    });
 
     try {
       const response = await handleGetMarketPrices({ location: currentLocation, language });
       if (response.success && response.data) {
         setMarketData(response.data.prices);
+        void trackAnalyticsEvent('market_prices_loaded', {
+          result_count: response.data.prices.length,
+          source: 'location_change',
+        });
       } else {
         console.error("Failed to get market prices:", response.error);
+        void trackAnalyticsEvent('market_prices_failed', {
+          source: 'location_change',
+        });
         toast({
           variant: 'destructive',
           title: t('error.title'),
@@ -51,6 +62,9 @@ export function MarketPrices({ location }: MarketPricesProps) {
       }
     } catch (error) {
       console.error("An unexpected error occurred while fetching market prices:", error);
+      void trackAnalyticsEvent('market_prices_failed', {
+        source: 'location_change',
+      });
       toast({
         variant: 'destructive',
         title: t('error.title'),

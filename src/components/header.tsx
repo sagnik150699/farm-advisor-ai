@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/context/i18n-provider";
 import { languages } from "@/lib/i18n";
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import type { CropRecFormType } from '@/app/HomeClient';
 
 interface HeaderProps {
@@ -19,6 +20,15 @@ interface HeaderProps {
 
 export function Header({ form }: HeaderProps) {
   const { t, setLanguage, language } = useI18n();
+  const handleLanguageChange = (nextLanguage: typeof language) => {
+    setLanguage(nextLanguage);
+
+    if (nextLanguage !== language) {
+      void trackAnalyticsEvent('language_changed', {
+        language: nextLanguage,
+      });
+    }
+  };
 
   return (
     <header className="flex items-center justify-between p-4 border-b bg-card shadow-sm">
@@ -40,7 +50,7 @@ export function Header({ form }: HeaderProps) {
             {languages.map((lang) => (
               <DropdownMenuItem
                 key={lang.value}
-                onSelect={() => setLanguage(lang.value)}
+                onSelect={() => handleLanguageChange(lang.value)}
                 className={lang.value === language ? "bg-accent" : ""}
               >
                 {t(lang.labelKey)}

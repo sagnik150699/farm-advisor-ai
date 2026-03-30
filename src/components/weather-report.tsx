@@ -11,6 +11,7 @@ import {
 import { Thermometer, Droplets, Wind, CloudSun, Loader2 } from "lucide-react";
 import { useI18n } from "@/context/i18n-provider";
 import { useToast } from '@/hooks/use-toast';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import { handleGetWeatherReport } from '@/lib/actions';
 import type { GetWeatherReportOutput } from '@/ai/flows/get-weather-report';
 
@@ -31,14 +32,23 @@ export function WeatherReport({ location }: WeatherReportProps) {
     };
     setLoading(true);
     setReport(null);
+    void trackAnalyticsEvent('weather_report_requested', {
+      source: 'location_change',
+    });
 
     try {
       const response = await handleGetWeatherReport({ location: currentLocation, language });
       if (response.success && response.data) {
         setReport(response.data);
+        void trackAnalyticsEvent('weather_report_loaded', {
+          source: 'location_change',
+        });
       } else {
         console.error("Failed to get weather report:", response.error);
         setReport(null);
+        void trackAnalyticsEvent('weather_report_failed', {
+          source: 'location_change',
+        });
         toast({
           variant: 'destructive',
           title: t('error.title'),
@@ -48,6 +58,9 @@ export function WeatherReport({ location }: WeatherReportProps) {
     } catch (error) {
       console.error("An unexpected error occurred while fetching weather:", error);
       setReport(null);
+      void trackAnalyticsEvent('weather_report_failed', {
+        source: 'location_change',
+      });
       toast({
         variant: 'destructive',
         title: t('error.title'),

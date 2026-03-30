@@ -14,6 +14,10 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { handlePestIdentification, handleTextToSpeech, handleFollowUpRemedyQuestion } from '@/lib/actions';
+import {
+  getFileAnalyticsDetails,
+  trackAnalyticsEvent,
+} from '@/lib/analytics';
 import type { IdentifyPestOrDiseaseOutput } from '@/ai/flows/identify-pests-and-diseases';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
@@ -76,7 +80,15 @@ interface FollowUpState {
   messages: ChatMessages[];
 }
 
-const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, remedy: string, remedyTitle: string }) => {
+const RemedyChat = ({
+    diagnosis,
+    remedy,
+    remedyKind,
+}: {
+    diagnosis: string;
+    remedy: string;
+    remedyKind: 'organic' | 'inorganic';
+}) => {
     const { t, language } = useI18n();
     const { toast } = useToast();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
@@ -92,12 +104,12 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
             (window as any).SpeechRecognition ??
             (window as any).webkitSpeechRecognition;
         if (SpeechRecognition) {
-            recognitionRef.current = new SpeechRecognition();
-            recognitionRef.current.continuous = false;
-            recognitionRef.current.interimResults = true;
-            recognitionRef.current.lang = language;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = language;
 
-            recognitionRef.current.onresult = (event: any) => {
+            recognition.onresult = (event: any) => {
                 const transcript = Array.from(event.results)
                     .map((result: any) => result[0])
                     .map((result) => result.transcript)
@@ -105,15 +117,17 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
                 setFollowUp(prev => ({ ...prev, question: transcript }));
             };
 
-            recognitionRef.current.onerror = (event: any) => {
+            recognition.onerror = (event: any) => {
                 console.error("Speech recognition error", event.error, event.message);
                 toast({ variant: "destructive", title: t('speechError.title'), description: t('speechError.description') });
                 setIsRecording(false);
             };
 
-            recognitionRef.current.onend = () => {
+            recognition.onend = () => {
                 setIsRecording(false);
             };
+
+            recognitionRef.current = recognition;
         }
     }, [language, t, toast]);
     
@@ -137,6 +151,11 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
         e.preventDefault();
         if (!followUp.question.trim()) return;
 
+        void trackAnalyticsEvent('remedy_follow_up_sent', {
+            message_count: followUp.messages.length,
+            question_chars: followUp.question.trim().length,
+            remedy_kind: remedyKind,
+        });
         setFollowUp(prev => ({ ...prev, loading: true }));
         try {
             const response = await handleFollowUpRemedyQuestion({
@@ -147,6 +166,10 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
             });
 
             if (response.success && response.data) {
+                void trackAnalyticsEvent('remedy_follow_up_success', {
+                    message_count: followUp.messages.length + 1,
+                    remedy_kind: remedyKind,
+                });
                 setFollowUp(prev => ({
                     ...prev,
                     loading: false,
@@ -155,6 +178,9 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
                 }));
             } else {
                 console.error("Follow-up remedy question failed:", response.error);
+                void trackAnalyticsEvent('remedy_follow_up_failed', {
+                    remedy_kind: remedyKind,
+                });
                 toast({
                     variant: 'destructive',
                     title: t('error.title'),
@@ -164,6 +190,9 @@ const RemedyChat = ({ diagnosis, remedy, remedyTitle }: { diagnosis: string, rem
             }
         } catch (error) {
             console.error("An unexpected error occurred during remedy follow-up:", error);
+             void trackAnalyticsEvent('remedy_follow_up_failed', {
+                remedy_kind: remedyKind,
+            });
              toast({
                     variant: 'destructive',
                     title: t('error.title'),
@@ -296,7 +325,7 @@ export function PestIdentification() {
   const { toast } = useToast();
   const [crop, setCrop] = useState<CropType>();
   const [completedCrop, setCompletedCrop] = useState<CropType>();
-  const imgRef = useRef<HTMLImageElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [loadingAudio, setLoadingAudio] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -308,6 +337,7 @@ export function PestIdentification() {
       setCrop(undefined) // Makes crop preview update between images.
       setResult(null);
       setFileName(file.name);
+      void trackAnalyticsEvent('plant_image_selected', getFileAnalyticsDetails(file));
       const reader = new FileReader();
       reader.addEventListener('load', () =>
         setImgSrc(reader.result?.toString() || ''),
@@ -338,6 +368,9 @@ export function PestIdentification() {
 
   const handleSubmit = async () => {
     if (!imgSrc) {
+      void trackAnalyticsEvent('pest_diagnosis_blocked', {
+        reason: 'missing_image',
+      });
       toast({
         variant: 'destructive',
         title: t('noImage.title'),
@@ -348,6 +381,9 @@ export function PestIdentification() {
     
     setLoading(true);
     setResult(null);
+    void trackAnalyticsEvent('pest_diagnosis_requested', {
+      has_crop: Boolean(completedCrop?.width && completedCrop?.height),
+    });
     
     let imageDataToSubmit = imgSrc;
 
@@ -361,6 +397,9 @@ export function PestIdentification() {
         imageDataToSubmit = croppedDataUrl;
       } catch (error) {
         console.error('Cropping failed', error);
+        void trackAnalyticsEvent('pest_diagnosis_failed', {
+          reason: 'cropping_failed',
+        });
         toast({
             variant: 'destructive',
             title: t('croppingFailed.title'),
@@ -374,6 +413,9 @@ export function PestIdentification() {
     // Final validation of the image data URI before sending
     if (!imageDataToSubmit || !imageDataToSubmit.startsWith('data:image/')) {
         console.error('Invalid image data URI:', imageDataToSubmit);
+        void trackAnalyticsEvent('pest_diagnosis_failed', {
+          reason: 'invalid_image_data',
+        });
         toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -388,9 +430,16 @@ export function PestIdentification() {
         const response = await handlePestIdentification({ photoDataUri: imageDataToSubmit, language });
 
         if (response.success && response.data) {
+        void trackAnalyticsEvent('pest_diagnosis_success', {
+          inorganic_products: response.data.suggestedInorganicProducts?.length || 0,
+          organic_products: response.data.suggestedOrganicProducts?.length || 0,
+        });
         setResult(response.data);
         } else {
         console.error("Pest identification failed:", response.error);
+        void trackAnalyticsEvent('pest_diagnosis_failed', {
+          reason: 'diagnosis_failed',
+        });
         toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -399,6 +448,9 @@ export function PestIdentification() {
         }
     } catch (error: any) {
         console.error("An unexpected error occurred during pest identification:", error);
+        void trackAnalyticsEvent('pest_diagnosis_failed', {
+          reason: 'diagnosis_exception',
+        });
         toast({
             variant: 'destructive',
             title: t('error.title'),
@@ -568,14 +620,14 @@ export function PestIdentification() {
             </div>
             <div className="w-full">
               <h3 className="font-bold text-lg flex items-center gap-2"><Leaf className="w-5 h-5"/>{t('organicRemedies')}:</h3>
-              <RemedyChat diagnosis={result.diagnosis} remedy={result.organicRemedies} remedyTitle={t('organicRemedies')} />
+              <RemedyChat diagnosis={result.diagnosis} remedy={result.organicRemedies} remedyKind="organic" />
               {result.suggestedOrganicProducts && result.suggestedOrganicProducts.length > 0 && (
                 <ProductSuggestions products={result.suggestedOrganicProducts} />
               )}
             </div>
             <div className="w-full">
               <h3 className="font-bold text-lg flex items-center gap-2"><FlaskConical className="w-5 h-5"/>{t('inorganicRemedies')}:</h3>
-              <RemedyChat diagnosis={result.diagnosis} remedy={result.inorganicRemedies} remedyTitle={t('inorganicRemedies')} />
+              <RemedyChat diagnosis={result.diagnosis} remedy={result.inorganicRemedies} remedyKind="inorganic" />
                {result.suggestedInorganicProducts && result.suggestedInorganicProducts.length > 0 && (
                 <ProductSuggestions products={result.suggestedInorganicProducts} />
               )}

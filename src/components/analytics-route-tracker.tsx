@@ -3,13 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
-import { firebaseConfig } from '@/lib/firebase';
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
+import { trackPageView } from '@/lib/analytics';
 
 export function AnalyticsRouteTracker() {
   const pathname = usePathname();
@@ -17,15 +11,8 @@ export function AnalyticsRouteTracker() {
   const search = searchParams.toString();
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
-      return;
-    }
-
     const pagePath = `${pathname}${search ? `?${search}` : ''}`;
-
-    window.gtag('config', firebaseConfig.measurementId, {
-      page_path: pagePath,
-    });
+    void trackPageView(pagePath);
   }, [pathname, search]);
 
   return null;

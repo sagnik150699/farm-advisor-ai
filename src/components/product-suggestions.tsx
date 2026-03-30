@@ -12,6 +12,7 @@ import {
 import { Button } from './ui/button';
 import { ShoppingCart } from 'lucide-react';
 import { useI18n } from '@/context/i18n-provider';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import { SafeImage } from './safe-image';
 
 interface Product {
@@ -67,7 +68,16 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
                       className="mt-2 w-full flex-shrink-0"
                       variant="outline"
                     >
-                      <a href={product.buyLink} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={product.buyLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => {
+                          void trackAnalyticsEvent('product_link_clicked', {
+                            product_index: index + 1,
+                          });
+                        }}
+                      >
                         <ShoppingCart className="w-4 h-4 mr-1" />
                         {t('buyNow')}
                       </a>
