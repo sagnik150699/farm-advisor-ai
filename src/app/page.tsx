@@ -264,28 +264,36 @@ function JsonLd({ lang }: { lang: string }) {
  * Renders JSON-LD structured data and semantic HTML for crawlers,
  * then loads the interactive client component on top.
  */
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const { lang: langParam } = await searchParams;
+  const lang =
+    langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
+      ? langParam
+      : 'en';
+
   return (
     <>
       {/* JSON-LD structured data for search engines */}
-      <JsonLd lang="en" />
+      <JsonLd lang={lang} />
 
       {/* Semantic SEO content — visible to crawlers, accessible via screen readers */}
       <section className="sr-only" aria-label="About Farm Advisor AI">
-        {languages.map((lang) => (
-          <article key={lang.value} lang={lang.value}>
-            <h1>{t(lang.value, 'seo.title') || t(lang.value, 'title')}</h1>
-            <p>{t(lang.value, 'seo.description')}</p>
-            <h2>{t(lang.value, 'cropRecommendation.title')}</h2>
-            <p>{t(lang.value, 'cropRecommendation.description')}</p>
-            <h2>{t(lang.value, 'pestIdentification.title')}</h2>
-            <p>{t(lang.value, 'pestIdentification.description')}</p>
-            <h2>{t(lang.value, 'weatherReport.title')}</h2>
-            <h2>{t(lang.value, 'marketPrices.title')}</h2>
-            <h2>{t(lang.value, 'completeRecommendation.title')}</h2>
-            <p>{t(lang.value, 'completeRecommendation.description')}</p>
-          </article>
-        ))}
+        <article lang={lang}>
+          <h1>{t(lang, 'seo.title') || t(lang, 'title')}</h1>
+          <p>{t(lang, 'seo.description')}</p>
+          <h2>{t(lang, 'cropRecommendation.title')}</h2>
+          <p>{t(lang, 'cropRecommendation.description')}</p>
+          <h2>{t(lang, 'pestIdentification.title')}</h2>
+          <p>{t(lang, 'pestIdentification.description')}</p>
+          <h2>{t(lang, 'weatherReport.title')}</h2>
+          <h2>{t(lang, 'marketPrices.title')}</h2>
+          <h2>{t(lang, 'completeRecommendation.title')}</h2>
+          <p>{t(lang, 'completeRecommendation.description')}</p>
+        </article>
       </section>
 
       {/* Interactive app */}

@@ -13,14 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const alternates = { languages };
 
-  return [
-    {
-      url: BASE_URL,
-      alternates,
-    },
-    ...supportedLanguages.map(({ value }) => ({
-      url: value === 'en' ? BASE_URL : `${BASE_URL}/?lang=${value}`,
-      alternates,
-    })),
-  ];
+  return supportedLanguages.map(({ value }) => ({
+    url: value === 'en' ? BASE_URL : `${BASE_URL}/?lang=${value}`,
+    alternates,
+  }));
 }

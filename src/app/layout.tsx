@@ -1,4 +1,5 @@
 
+import { headers } from 'next/headers';
 import Script from 'next/script';
 import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
@@ -55,13 +56,16 @@ const MainLayout = ({
   )
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await headers();
+  const lang = headersList.get('x-lang') || 'en';
+
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta charSet="UTF-8" />
         <link rel="manifest" href="/manifest.json" />
