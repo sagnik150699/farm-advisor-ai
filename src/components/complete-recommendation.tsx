@@ -431,8 +431,8 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
       <CardContent>
         <div className="space-y-4">
             <div className="rounded-[1.5rem] border border-primary/10 bg-white/60 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 flex-col gap-2 sm:min-w-[200px] sm:flex-1 sm:flex-row sm:items-center">
                   <Input
                     id="report-upload"
                     ref={fileInputRef}
@@ -446,16 +446,16 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
                     variant="outline"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={loading}
-                    className="flex-shrink-0"
+                    className="w-full flex-shrink-0 sm:w-auto"
                     >
                     <FileUp className="mr-2 h-4 w-4" />
                     {t('completeRecommendation.uploadButton')}
                     </Button>
-                    <span className="text-sm text-muted-foreground truncate">
+                    <span className="min-w-0 text-sm text-muted-foreground truncate">
                     {fileName || t('noFileChosen')}
                     </span>
                 </div>
-                <Button onClick={onSubmit} disabled={loading || !file}>
+                <Button onClick={onSubmit} disabled={loading || !file} className="w-full sm:w-auto">
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {t('getRecommendations')}
                 </Button>

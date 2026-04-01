@@ -514,8 +514,8 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="flex items-end gap-2 mb-4">
-                <Button type="button" variant="outline" onClick={handleGeoLocation} disabled={loadingLocation}>
+            <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-end">
+                <Button type="button" variant="outline" onClick={handleGeoLocation} disabled={loadingLocation} className="w-full sm:w-auto">
                   {loadingLocation ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
@@ -524,7 +524,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                   {t('useMyLocation')}
                 </Button>
             </div>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid gap-3 md:grid-cols-3 md:gap-4">
               <FormField
                 control={form.control}
                 name="location"
@@ -593,7 +593,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                 )}
               />
             </div>
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} className="w-full sm:w-auto">
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {t('getRecommendations')}
             </Button>

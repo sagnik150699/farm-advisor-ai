@@ -43,7 +43,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 px-3 py-3 sm:px-4">
+    <header className="sticky top-0 z-50 px-3 py-2 sm:px-4 sm:py-3">
       <div
         className={cn(
           "section-shell rounded-[1.75rem] border px-4 py-3 transition-all duration-300 md:px-5",
@@ -81,7 +81,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-xs font-medium text-primary md:block">
+            <div className="hidden rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-xs font-medium text-primary sm:block">
               18 Languages
             </div>
             <DropdownMenu>
@@ -105,6 +105,19 @@ export function Header() {
             </DropdownMenu>
           </div>
         </div>
+
+        <nav className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:hidden [&::-webkit-scrollbar]:hidden">
+          {navItems.map(({ href, label, icon: Icon }) => (
+            <a
+              key={href}
+              href={href}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/10 bg-primary/[0.07] px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
+            >
+              <Icon className="h-4 w-4" />
+              <span>{label}</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );

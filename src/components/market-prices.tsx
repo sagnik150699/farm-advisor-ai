@@ -113,29 +113,31 @@ export function MarketPrices({ location }: MarketPricesProps) {
               animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
             >
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>{t('marketPrices.crop')}</TableHead>
-                    <TableHead>{t('marketPrices.market')}</TableHead>
-                    <TableHead className="text-right">{t('marketPrices.price')}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {marketData.map((item, index) => (
-                    <MotionTableRow
-                      key={`${item.crop}-${item.market}-${index}`}
-                      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                      transition={{ delay: reduceMotion ? 0 : index * 0.04 }}
-                    >
-                      <TableCell className="font-medium">{item.crop}</TableCell>
-                      <TableCell>{item.market}</TableCell>
-                      <TableCell className="text-right">{item.price}</TableCell>
-                    </MotionTableRow>
-                  ))}
-                </TableBody>
-              </Table>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t('marketPrices.crop')}</TableHead>
+                      <TableHead>{t('marketPrices.market')}</TableHead>
+                      <TableHead className="text-right">{t('marketPrices.price')}</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {marketData.map((item, index) => (
+                      <MotionTableRow
+                        key={`${item.crop}-${item.market}-${index}`}
+                        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                        animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                        transition={{ delay: reduceMotion ? 0 : index * 0.04 }}
+                      >
+                        <TableCell className="font-medium">{item.crop}</TableCell>
+                        <TableCell>{item.market}</TableCell>
+                        <TableCell className="text-right">{item.price}</TableCell>
+                      </MotionTableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </motion.div>
           ) : (
             <motion.p

@@ -14,6 +14,8 @@ import { CompleteRecommendation } from '@/components/complete-recommendation';
 import { Button } from '@/components/ui/button';
 import { MotionHover, MotionItem, MotionReveal, MotionStagger } from '@/components/motion/motion-primitives';
 import { trackAnalyticsEvent } from '@/lib/analytics';
+import { useI18n } from '@/context/i18n-provider';
+import { homeHeadlines } from '@/locales/home-headlines';
 
 const formSchema = z.object({
   location: z.string().min(2, { message: 'Location is required.' }),
@@ -25,6 +27,8 @@ export type CropRecFormType = z.infer<typeof formSchema>;
 
 export default function HomeClient() {
   const [loading, setLoading] = useState(false);
+  const { language } = useI18n();
+  const copy = homeHeadlines[language] ?? homeHeadlines.en;
 
   const form = useForm<CropRecFormType>({
     resolver: zodResolver(formSchema),
@@ -36,31 +40,37 @@ export default function HomeClient() {
   });
 
   const location = form.watch('location');
-  const locationStatus = location.trim() || 'Set your location once to unlock localized weather and market intelligence.';
+  const locationStatus = location.trim() || 'Set your location to unlock local weather and market intelligence.';
 
   const heroHighlights = [
     {
       icon: Sprout,
-      title: 'Crop strategy',
+      title: copy.highlightCropStrategy,
       description: 'Blend location, soil, and weather inputs into a sharper planting plan.',
     },
     {
       icon: ScanSearch,
-      title: 'Plant diagnosis',
+      title: copy.highlightPlantDiagnosis,
       description: 'Turn field photos into pest and disease guidance with remedy follow-up.',
     },
     {
       icon: CloudSun,
-      title: 'Field signals',
+      title: copy.highlightFieldSignals,
       description: 'Watch weather and market context update around your location.',
     },
   ];
 
   const quickStats = [
-    { value: '18', label: 'languages ready' },
-    { value: '3', label: 'AI workflows unified' },
-    { value: '24/7', label: 'decision support' },
+    { value: '18', label: 'languages ready', motionClass: 'animate-float-slow' },
+    { value: '3', label: 'AI workflows unified', motionClass: 'animate-float-delayed' },
+    { value: '24/7', label: 'decision support', motionClass: 'animate-float-slower' },
   ];
+
+  const liveSignalCards = heroHighlights.map(({ title }, index) => ({
+    title,
+    width: `${72 + index * 10}%`,
+    delay: `${index * 0.4}s`,
+  }));
 
   const handleHeroClick = (target: 'recommendations' | 'diagnostics') => {
     void trackAnalyticsEvent('hero_cta_clicked', { target });
@@ -77,45 +87,45 @@ export default function HomeClient() {
 
       <Header />
 
-      <main className="flex-1 pb-20">
-        <section className="section-shell pt-6 pb-16 md:pb-24 md:pt-10">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-center">
-            <MotionReveal className="space-y-6">
+      <main className="flex-1 pb-14 md:pb-20">
+        <section className="section-shell pt-2 pb-10 md:pb-16 md:pt-6">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(320px,0.98fr)] lg:items-center xl:gap-10">
+            <MotionReveal className="space-y-5 md:space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
                 <Sparkles className="h-4 w-4" />
-                Agritech motion system
+                {copy.badge}
               </div>
 
-              <div className="space-y-5">
-                <h1 className="max-w-3xl text-balance text-5xl font-semibold leading-[0.94] tracking-[-0.05em] text-foreground sm:text-6xl lg:text-7xl">
-                  One animated AI command center for smarter farming decisions.
+              <div className="space-y-4 md:space-y-5">
+                <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[0.94] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl xl:text-7xl">
+                  {copy.title}
                 </h1>
-                <p className="max-w-2xl text-lg leading-8 text-foreground/75 sm:text-xl">
-                  Plan crops, inspect plant issues, and react to local field signals from a single agronomy workspace built to feel alive.
+                <p className="max-w-2xl text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8 lg:text-xl">
+                  {copy.description}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="animate-pulse-glow">
+                <Button asChild size="lg" className="animate-pulse-glow w-full sm:w-auto">
                   <a href="#recommendations" onClick={() => handleHeroClick('recommendations')}>
-                    Explore recommendations
+                    {copy.ctaRecommendations}
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="bg-white/75">
+                <Button asChild size="lg" variant="outline" className="w-full bg-white/75 sm:w-auto">
                   <a href="#diagnostics" onClick={() => handleHeroClick('diagnostics')}>
-                    Diagnose a plant
+                    {copy.ctaDiagnosePlant}
                     <ScanSearch className="h-4 w-4" />
                   </a>
                 </Button>
               </div>
 
-              <MotionStagger className="grid gap-3 sm:grid-cols-3" delayChildren={0.15}>
+              <MotionStagger className="grid grid-cols-3 gap-2 sm:gap-3" delayChildren={0.15}>
                 {quickStats.map((stat) => (
                   <MotionItem key={stat.label}>
-                    <div className="glass-panel rounded-[1.5rem] px-5 py-4">
-                      <p className="text-3xl font-semibold font-headline text-primary">{stat.value}</p>
-                      <p className="mt-1 text-sm text-foreground/65">{stat.label}</p>
+                    <div className={`glass-panel metric-card rounded-[1.35rem] px-3 py-3 text-center sm:px-5 sm:py-4 ${stat.motionClass}`}>
+                      <p className="text-2xl font-semibold font-headline text-primary sm:text-3xl">{stat.value}</p>
+                      <p className="mt-1 text-[11px] leading-4 text-foreground/65 sm:text-sm sm:leading-5">{stat.label}</p>
                     </div>
                   </MotionItem>
                 ))}
@@ -124,33 +134,60 @@ export default function HomeClient() {
 
             <MotionStagger className="relative" delayChildren={0.18}>
               <MotionItem>
-                <div className="glass-panel relative overflow-hidden rounded-[2rem] p-6 md:p-7">
+                <div className="glass-panel hero-console relative overflow-hidden rounded-[1.75rem] p-5 md:rounded-[2rem] md:p-7">
+                  <div className="hero-grid absolute inset-0 opacity-70" />
+                  <div className="hero-sheen absolute inset-y-0 left-[-35%] w-[45%]" />
                   <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-accent/25 via-white/20 to-primary/15" />
-                  <div className="relative space-y-6">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="relative space-y-4 md:space-y-6">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary/70">
-                          Live cockpit
+                          {copy.panelKicker}
                         </p>
                         <h2 className="mt-2 text-2xl font-semibold text-foreground">
-                          Farm intelligence, choreographed
+                          {copy.panelTitle}
                         </h2>
                       </div>
-                      <div className="rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-xs font-medium text-primary">
+                      <div className="inline-flex items-center gap-2 self-start rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-xs font-medium text-primary">
+                        <span className="status-dot" />
                         {loading ? 'Working...' : 'Ready'}
                       </div>
                     </div>
 
-                    <div className="rounded-[1.5rem] border border-white/70 bg-white/80 p-4 shadow-[0_18px_40px_-30px_rgba(72,68,30,0.38)]">
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/60">
-                        Active location context
-                      </p>
-                      <p className="mt-3 text-lg font-medium text-foreground/85">
-                        {locationStatus}
-                      </p>
+                    <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
+                      <div className="rounded-[1.5rem] border border-white/70 bg-white/80 p-4 shadow-[0_18px_40px_-30px_rgba(72,68,30,0.38)]">
+                        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/60">
+                          Active location context
+                        </p>
+                        <p className="mt-3 text-base font-medium leading-7 text-foreground/85 md:text-lg">
+                          {locationStatus}
+                        </p>
+                      </div>
+
+                      <div className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.07] p-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/65">
+                          Live signals
+                        </p>
+                        <div className="mt-3 space-y-3">
+                          {liveSignalCards.map((signal, index) => (
+                            <div key={signal.title} className="space-y-1.5">
+                              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/55">
+                                <span className="truncate">{signal.title}</span>
+                                <span>0{index + 1}</span>
+                              </div>
+                              <div className="signal-track">
+                                <span
+                                  className="signal-bar"
+                                  style={{ width: signal.width, animationDelay: signal.delay }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="grid gap-4">
+                    <div className="grid gap-3">
                       {heroHighlights.map(({ icon: Icon, title, description }, index) => (
                         <MotionItem key={title}>
                           <MotionHover>
@@ -177,7 +214,7 @@ export default function HomeClient() {
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap gap-3 text-sm text-foreground/70">
+                    <div className="flex flex-wrap gap-2 text-sm text-foreground/70">
                       <div className="rounded-full border border-primary/15 bg-primary/10 px-3 py-2">
                         <Languages className="mr-2 inline h-4 w-4 text-primary" />
                         Multilingual support
@@ -194,18 +231,18 @@ export default function HomeClient() {
           </div>
         </section>
 
-        <section id="recommendations" className="section-shell py-8 md:py-10">
+        <section id="recommendations" className="section-shell py-6 md:py-8">
           <MotionReveal className="section-intro">
-            <span className="section-kicker">Recommendations</span>
+            <span className="section-kicker">{copy.recommendationsKicker}</span>
             <h2 className="max-w-3xl text-4xl font-semibold text-foreground sm:text-5xl">
-              Shape the season with location-aware crop and soil guidance.
+              {copy.recommendationsTitle}
             </h2>
             <p className="max-w-2xl text-base leading-7 text-foreground/70 sm:text-lg">
-              Start with the local field picture, then deepen it with soil reports for a more complete recommendation set.
+              {copy.recommendationsDescription}
             </p>
           </MotionReveal>
 
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)]">
+          <div className="grid gap-5 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] xl:gap-6">
             <MotionReveal>
               <CropRecommendation
                 form={form}
@@ -214,14 +251,14 @@ export default function HomeClient() {
               />
             </MotionReveal>
 
-            <MotionStagger className="space-y-6" delayChildren={0.05}>
+            <MotionStagger className="space-y-5" delayChildren={0.05}>
               <MotionItem>
                 <CompleteRecommendation form={form} />
               </MotionItem>
               <MotionItem>
                 <div className="glass-panel rounded-[1.75rem] p-6 md:p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary/70">
-                    Why this flow works
+                    {copy.whyTitle}
                   </p>
                   <div className="mt-4 space-y-4 text-sm leading-7 text-foreground/70">
                     <p>
@@ -240,14 +277,14 @@ export default function HomeClient() {
           </div>
         </section>
 
-        <section id="diagnostics" className="section-shell py-8 md:py-12">
+        <section id="diagnostics" className="section-shell py-6 md:py-10">
           <MotionReveal className="section-intro">
-            <span className="section-kicker">Diagnostics</span>
+            <span className="section-kicker">{copy.diagnosticsKicker}</span>
             <h2 className="max-w-3xl text-4xl font-semibold text-foreground sm:text-5xl">
-              Turn a plant image into an interactive diagnosis and remedy workspace.
+              {copy.diagnosticsTitle}
             </h2>
             <p className="max-w-2xl text-base leading-7 text-foreground/70 sm:text-lg">
-              Upload, crop, diagnose, then keep asking follow-up questions while organic and inorganic options stay within reach.
+              {copy.diagnosticsDescription}
             </p>
           </MotionReveal>
 
@@ -256,14 +293,14 @@ export default function HomeClient() {
           </MotionReveal>
         </section>
 
-        <section id="insights" className="section-shell py-8 md:py-12">
+        <section id="insights" className="section-shell py-6 md:py-10">
           <MotionReveal className="section-intro">
-            <span className="section-kicker">Insights</span>
+            <span className="section-kicker">{copy.insightsKicker}</span>
             <h2 className="max-w-3xl text-4xl font-semibold text-foreground sm:text-5xl">
-              Read the environment around your farm before you commit.
+              {copy.insightsTitle}
             </h2>
             <p className="max-w-2xl text-base leading-7 text-foreground/70 sm:text-lg">
-              As soon as a location is set, the dashboard pulls weather and market context into the same experience.
+              {copy.insightsDescription}
             </p>
           </MotionReveal>
 
