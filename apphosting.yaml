@@ -3,9 +3,8 @@
 
 runConfig:
   minInstances: 0
-  maxInstances: 2
+  maxInstances: 1
   cpu: 1
-  memoryMiB: 256
   concurrency: 80
 env:
   - variable: GOOGLE_GENAI_API_KEY

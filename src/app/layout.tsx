@@ -2,6 +2,7 @@
 import { headers } from 'next/headers';
 import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
+import { DM_Sans, Space_Grotesk } from 'next/font/google';
 
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -9,6 +10,18 @@ import { I18nProvider } from '@/context/i18n-provider';
 import { Footer } from '@/components/footer';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
 import { AnalyticsRouteTracker } from '@/components/analytics-route-tracker';
+
+const bodyFont = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const headlineFont = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-headline',
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -68,7 +81,7 @@ export default async function RootLayout({
         <meta charSet="UTF-8" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className="font-body antialiased flex flex-col min-h-screen">
+      <body className={`${bodyFont.variable} ${headlineFont.variable} font-body antialiased flex min-h-screen flex-col`}>
         <I18nProvider>
           <Suspense>
             <FirebaseAnalytics />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { Bug, Leaf, Loader2, Upload, Volume2, StopCircle, FlaskConical, Send, Mic, MicOff, FileUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -91,6 +92,7 @@ const RemedyChat = ({
 }) => {
     const { t, language } = useI18n();
     const { toast } = useToast();
+    const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
     const [loadingAudio, setLoadingAudio] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -256,7 +258,7 @@ const RemedyChat = ({
     }, []);
 
     return (
-        <div className="w-full mt-2 space-y-4 rounded-md border p-4">
+        <div className="mt-2 w-full space-y-4 rounded-[1.5rem] border border-primary/10 bg-white/70 p-4 shadow-inner shadow-primary/5">
             <div className="flex items-start gap-2">
                 <p className="text-sm text-foreground/80 flex-grow">{remedy}</p>
                  <Button
@@ -271,30 +273,43 @@ const RemedyChat = ({
                 </Button>
             </div>
 
-          {followUp.messages.length > 0 && (
-            <div className="space-y-4">
-              {followUp.messages.map((msg, index) => (
-                <div key={index} className="space-y-2">
-                  <p className="font-semibold text-sm">{t('you')}: <span className="font-normal">{msg.user}</span></p>
-                  <div className="flex items-start gap-2">
-                    <p className="font-semibold text-sm flex-grow">{t('assistant')}: <span className="font-normal">{msg.assistant}</span></p>
-                     <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6 shrink-0"
-                        onClick={() => handleReadAloud(msg.assistant, `msg-${index}`)}
-                        disabled={loadingAudio && activeAudio !== `msg-${index}`}
-                        aria-label={t('readAloud')}
-                    >
-                        {(loadingAudio && activeAudio === `msg-${index}`) ? <Loader2 className="animate-spin" /> : (isPlaying && activeAudio === `msg-${index}`) ? <StopCircle /> : <Volume2 />}
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {followUp.messages.length > 0 && (
+              <motion.div
+                className="space-y-4"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                {followUp.messages.map((msg, index) => (
+                  <motion.div
+                    key={`${msg.user}-${index}`}
+                    className="space-y-2 rounded-[1.25rem] border border-white/70 bg-white/75 p-4"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(8px)' }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{ delay: reduceMotion ? 0 : index * 0.05 }}
+                  >
+                    <p className="font-semibold text-sm">{t('you')}: <span className="font-normal">{msg.user}</span></p>
+                    <div className="flex items-start gap-2">
+                      <p className="font-semibold text-sm flex-grow">{t('assistant')}: <span className="font-normal">{msg.assistant}</span></p>
+                       <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6 shrink-0"
+                          onClick={() => handleReadAloud(msg.assistant, `msg-${index}`)}
+                          disabled={loadingAudio && activeAudio !== `msg-${index}`}
+                          aria-label={t('readAloud')}
+                      >
+                          {(loadingAudio && activeAudio === `msg-${index}`) ? <Loader2 className="animate-spin" /> : (isPlaying && activeAudio === `msg-${index}`) ? <StopCircle /> : <Volume2 />}
+                      </Button>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          <form onSubmit={handleFollowUpSubmit} className="flex items-center gap-2">
+          <form onSubmit={handleFollowUpSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <Input
               type="text"
               value={followUp.question}
@@ -318,6 +333,7 @@ const RemedyChat = ({
 
 export function PestIdentification() {
   const { t, language } = useI18n();
+  const reduceMotion = useReducedMotion();
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<IdentifyPestOrDiseaseOutput | null>(null);
   const [imgSrc, setImgSrc] = useState('');
@@ -528,7 +544,7 @@ export function PestIdentification() {
 
 
   return (
-    <Card className="flex flex-col h-full">
+    <Card className="flex flex-col h-full overflow-hidden">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bug className="w-6 h-6 text-primary" />
@@ -539,36 +555,53 @@ export function PestIdentification() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col gap-4">
-        <div className="relative border-2 border-dashed border-border rounded-lg p-4 text-center min-h-64 flex flex-col items-center justify-center">
-         {imgSrc ? (
-            <ReactCrop
-              crop={crop}
-              onChange={(_, percentCrop) => setCrop(percentCrop)}
-              onComplete={(c) => setCompletedCrop(c)}
-              aspect={1}
-              className="max-h-[50vh] w-auto"
-            >
-              <Image
-                ref={imgRef}
-                src={imgSrc}
-                alt={t('pestIdentification.cropAlt')}
-                onLoad={onImageLoad}
-                width={800}
-                height={600}
-                style={{ objectFit: 'contain', maxHeight: '50vh' }}
-              />
-            </ReactCrop>
-          ) : (
-            <div className="flex flex-col items-center justify-center h-full">
-              <Upload className="mx-auto h-10 w-10 text-muted-foreground" />
-              <p className="mt-2 text-sm text-muted-foreground">
-                {t('pestIdentification.uploadPlaceholder')}
-              </p>
-            </div>
-          )}
+        <div className="relative min-h-64 rounded-[1.75rem] border-2 border-dashed border-primary/20 bg-white/55 p-4 text-center">
+          <AnimatePresence mode="wait" initial={false}>
+            {imgSrc ? (
+              <motion.div
+                key="pest-preview"
+                className="flex h-full min-h-64 items-center justify-center"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <ReactCrop
+                  crop={crop}
+                  onChange={(_, percentCrop) => setCrop(percentCrop)}
+                  onComplete={(c) => setCompletedCrop(c)}
+                  aspect={1}
+                  className="max-h-[50vh] w-auto"
+                >
+                  <Image
+                    ref={imgRef}
+                    src={imgSrc}
+                    alt={t('pestIdentification.cropAlt')}
+                    onLoad={onImageLoad}
+                    width={800}
+                    height={600}
+                    style={{ objectFit: 'contain', maxHeight: '50vh' }}
+                  />
+                </ReactCrop>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="pest-empty"
+                className="flex h-full min-h-64 flex-col items-center justify-center"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                <Upload className="mx-auto h-10 w-10 text-muted-foreground" />
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {t('pestIdentification.uploadPlaceholder')}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-[1.5rem] border border-primary/10 bg-white/60 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 flex-1 min-w-[200px]">
             <Input
               id="file-upload"
@@ -596,45 +629,55 @@ export function PestIdentification() {
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {t('diagnosePlant')}
           </Button>
+          </div>
         </div>
       </CardContent>
-      {result && (
-        <>
-          <Separator className="my-0" />
-          <CardFooter className="flex-col items-start gap-4 pt-6">
-             <div className="w-full">
-                <div className="flex items-center justify-between w-full">
-                    <h3 className="font-bold text-lg flex items-center gap-2"><Bug className="w-5 h-5"/>{t('diagnosis')}:</h3>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => handleReadAloud(result.diagnosis)}
-                        disabled={loadingAudio}
-                        aria-label={t('readAloud')}
-                    >
-                        {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
-                    </Button>
-                </div>
-                <p className="text-sm text-foreground/80 mt-1">{result.diagnosis}</p>
-                 <p className="text-xs text-muted-foreground mt-2 italic">{result.disclaimer}</p>
-            </div>
-            <div className="w-full">
-              <h3 className="font-bold text-lg flex items-center gap-2"><Leaf className="w-5 h-5"/>{t('organicRemedies')}:</h3>
-              <RemedyChat diagnosis={result.diagnosis} remedy={result.organicRemedies} remedyKind="organic" />
-              {result.suggestedOrganicProducts && result.suggestedOrganicProducts.length > 0 && (
-                <ProductSuggestions products={result.suggestedOrganicProducts} />
-              )}
-            </div>
-            <div className="w-full">
-              <h3 className="font-bold text-lg flex items-center gap-2"><FlaskConical className="w-5 h-5"/>{t('inorganicRemedies')}:</h3>
-              <RemedyChat diagnosis={result.diagnosis} remedy={result.inorganicRemedies} remedyKind="inorganic" />
-               {result.suggestedInorganicProducts && result.suggestedInorganicProducts.length > 0 && (
-                <ProductSuggestions products={result.suggestedInorganicProducts} />
-              )}
-            </div>
-          </CardFooter>
-        </>
-      )}
+      <AnimatePresence initial={false}>
+        {result && (
+          <motion.div
+            key="pest-result"
+            className="overflow-hidden"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.5, ease: 'easeOut' }}
+          >
+            <Separator className="my-0" />
+            <CardFooter className="flex-col items-start gap-4 pt-6">
+               <div className="w-full rounded-[1.5rem] border border-primary/10 bg-white/60 p-5">
+                  <div className="flex items-center justify-between w-full">
+                      <h3 className="font-bold text-lg flex items-center gap-2"><Bug className="w-5 h-5"/>{t('diagnosis')}:</h3>
+                      <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleReadAloud(result.diagnosis)}
+                          disabled={loadingAudio}
+                          aria-label={t('readAloud')}
+                      >
+                          {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
+                      </Button>
+                  </div>
+                  <p className="text-sm text-foreground/80 mt-1">{result.diagnosis}</p>
+                   <p className="text-xs text-muted-foreground mt-2 italic">{result.disclaimer}</p>
+              </div>
+              <div className="w-full">
+                <h3 className="font-bold text-lg flex items-center gap-2"><Leaf className="w-5 h-5"/>{t('organicRemedies')}:</h3>
+                <RemedyChat diagnosis={result.diagnosis} remedy={result.organicRemedies} remedyKind="organic" />
+                {result.suggestedOrganicProducts && result.suggestedOrganicProducts.length > 0 && (
+                  <ProductSuggestions products={result.suggestedOrganicProducts} />
+                )}
+              </div>
+              <div className="w-full">
+                <h3 className="font-bold text-lg flex items-center gap-2"><FlaskConical className="w-5 h-5"/>{t('inorganicRemedies')}:</h3>
+                <RemedyChat diagnosis={result.diagnosis} remedy={result.inorganicRemedies} remedyKind="inorganic" />
+                 {result.suggestedInorganicProducts && result.suggestedInorganicProducts.length > 0 && (
+                  <ProductSuggestions products={result.suggestedInorganicProducts} />
+                )}
+              </div>
+            </CardFooter>
+          </motion.div>
+        )}
+      </AnimatePresence>
        <audio ref={audioRef} className="hidden" />
     </Card>
   );

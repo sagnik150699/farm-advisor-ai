@@ -14,6 +14,7 @@ import { ShoppingCart } from 'lucide-react';
 import { useI18n } from '@/context/i18n-provider';
 import { trackAnalyticsEvent } from '@/lib/analytics';
 import { SafeImage } from './safe-image';
+import { MotionHover } from './motion/motion-primitives';
 
 interface Product {
   name: string;
@@ -43,21 +44,21 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
         <CarouselContent className="-ml-2">
           {products.map((product, index) => (
             <CarouselItem key={index} className="pl-2 basis-1/2 md:basis-1/3">
-              <div className="p-1 h-full">
+              <MotionHover className="h-full p-1">
                 <Card className="overflow-hidden h-full">
-                  <CardContent className="flex flex-col items-center justify-between p-2 h-full">
-                    <div className="flex-shrink-0">
+                  <CardContent className="flex flex-col items-center justify-between p-3 h-full">
+                    <div className="flex-shrink-0 rounded-2xl border border-primary/10 bg-white/80 p-2">
                       <SafeImage
                         src={product.imageUrl || placeholderImageUrl}
                         alt={product.name}
                         width={100}
                         height={100}
                         data-ai-hint={product.dataAiHint}
-                        className="rounded-md object-cover w-24 h-24"
+                        className="rounded-xl object-cover w-24 h-24"
                         placeholderSrc={placeholderImageUrl}
                       />
                     </div>
-                    <div className="flex-grow flex flex-col items-center justify-center mt-2 text-center">
+                    <div className="flex-grow flex flex-col items-center justify-center mt-3 text-center">
                       <p className="text-xs font-medium leading-tight line-clamp-3">
                         {product.name}
                       </p>
@@ -65,7 +66,7 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
                     <Button
                       asChild
                       size="default"
-                      className="mt-2 w-full flex-shrink-0"
+                      className="mt-3 w-full flex-shrink-0"
                       variant="outline"
                     >
                       <a
@@ -84,7 +85,7 @@ export function ProductSuggestions({ products }: ProductSuggestionsProps) {
                     </Button>
                   </CardContent>
                 </Card>
-              </div>
+              </MotionHover>
             </CarouselItem>
           ))}
         </CarouselContent>

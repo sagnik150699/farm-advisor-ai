@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { UseFormReturn } from 'react-hook-form';
 import { Loader2, Locate, Trees, Volume2, StopCircle, Send, Mic, MicOff, FileUp, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,7 @@ interface FollowUpState {
 const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     const { t, language } = useI18n();
     const { toast } = useToast();
+    const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
     const [loadingAudio, setLoadingAudio] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -193,33 +195,46 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     }, []);
 
     return (
-        <div className="w-full mt-4 space-y-4 rounded-md border p-4">
+        <div className="mt-4 w-full space-y-4 rounded-[1.5rem] border border-primary/10 bg-white/70 p-4 shadow-inner shadow-primary/5">
           <p className="text-sm text-foreground/80 whitespace-pre-wrap">{recommendation}</p>
 
-          {followUp.messages.length > 0 && (
-            <div className="space-y-4">
-              {followUp.messages.map((msg, index) => (
-                <div key={index} className="space-y-2">
-                  <p className="font-semibold text-sm">{t('you')}: <span className="font-normal">{msg.user}</span></p>
-                  <div className="flex items-start gap-2">
-                    <p className="font-semibold text-sm">{t('assistant')}: <span className="font-normal">{msg.assistant}</span></p>
-                     <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6 shrink-0"
-                        onClick={() => handleReadAloud(msg.assistant)}
-                        disabled={loadingAudio}
-                        aria-label={t('readAloud')}
-                    >
-                        {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {followUp.messages.length > 0 && (
+              <motion.div
+                className="space-y-4"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+              >
+                {followUp.messages.map((msg, index) => (
+                  <motion.div
+                    key={`${msg.user}-${index}`}
+                    className="space-y-2 rounded-[1.25rem] border border-white/70 bg-white/75 p-4"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(8px)' }}
+                    animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{ delay: reduceMotion ? 0 : index * 0.05 }}
+                  >
+                    <p className="font-semibold text-sm">{t('you')}: <span className="font-normal">{msg.user}</span></p>
+                    <div className="flex items-start gap-2">
+                      <p className="font-semibold text-sm">{t('assistant')}: <span className="font-normal">{msg.assistant}</span></p>
+                       <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6 shrink-0"
+                          onClick={() => handleReadAloud(msg.assistant)}
+                          disabled={loadingAudio}
+                          aria-label={t('readAloud')}
+                      >
+                          {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
+                      </Button>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          <form onSubmit={handleFollowUpSubmit} className="flex items-center gap-2">
+          <form onSubmit={handleFollowUpSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <Input
               type="text"
               value={followUp.question}
@@ -246,6 +261,7 @@ interface CompleteRecommendationProps {
 
 export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
   const { t, language } = useI18n();
+  const reduceMotion = useReducedMotion();
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState('');
@@ -402,7 +418,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
   }, []);
 
   return (
-    <Card>
+    <Card className="overflow-hidden">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ClipboardCheck className="w-6 h-6 text-primary" />
@@ -414,9 +430,10 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-[1.5rem] border border-primary/10 bg-white/60 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-                    <Input
+                  <Input
                     id="report-upload"
                     ref={fileInputRef}
                     type="file"
@@ -442,29 +459,39 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {t('getRecommendations')}
                 </Button>
+              </div>
             </div>
         </div>
       </CardContent>
-      {result && result.recommendation && (
-        <>
-        <Separator className="my-4" />
-        <CardFooter className="flex-col items-start gap-2">
-            <div className="flex items-center justify-between w-full">
-              <h3 className="font-bold text-lg">{t('ourRecommendation')}</h3>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handleReadAloud(result.recommendation + '\n\n' + result.disclaimer)}
-                disabled={loadingAudio}
-                aria-label={t('readAloud')}
-              >
-                {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
-              </Button>
-            </div>
-            <FollowUpChat recommendation={result.recommendation + '\n\n' + result.disclaimer} />
-        </CardFooter>
-        </>
-      )}
+      <AnimatePresence initial={false}>
+        {result && result.recommendation && (
+          <motion.div
+            key="complete-recommendation-result"
+            className="overflow-hidden"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: 'easeOut' }}
+          >
+            <Separator className="my-4" />
+            <CardFooter className="flex-col items-start gap-2">
+                <div className="flex items-center justify-between w-full">
+                  <h3 className="font-bold text-lg">{t('ourRecommendation')}</h3>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleReadAloud(result.recommendation + '\n\n' + result.disclaimer)}
+                    disabled={loadingAudio}
+                    aria-label={t('readAloud')}
+                  >
+                    {loadingAudio ? <Loader2 className="animate-spin" /> : isPlaying ? <StopCircle /> : <Volume2 />}
+                  </Button>
+                </div>
+                <FollowUpChat recommendation={result.recommendation + '\n\n' + result.disclaimer} />
+            </CardFooter>
+          </motion.div>
+        )}
+      </AnimatePresence>
        <audio ref={audioRef} className="hidden" />
     </Card>
   );

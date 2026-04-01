@@ -7,9 +7,9 @@ export function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="w-full border-t border-border/40 py-4 px-4 md:px-6 mt-auto bg-card">
-      <div className="container mx-auto flex flex-col items-center gap-2 text-sm text-muted-foreground sm:flex-row sm:justify-between">
-        <p>
+    <footer className="section-shell mt-auto pb-6 pt-2">
+      <div className="glass-panel flex flex-col items-center gap-3 rounded-[1.75rem] px-6 py-5 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+        <p className="text-center sm:text-left">
           &copy; 2026{' '}
           <Link
             href="https://sagnikbhattacharya.com"
@@ -21,7 +21,7 @@ export function Footer() {
           </Link>
           . {t('title')} All rights reserved.
         </p>
-        <p>
+        <p className="text-center sm:text-right">
           Want to deploy this for your company?{' '}
           <Link
             href="https://sagnikbhattacharya.com/contact"
