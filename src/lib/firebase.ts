@@ -6,7 +6,7 @@ const firebaseConfig = {
   "storageBucket": "farm-advisor-ai-51172076-2e1c1.firebasestorage.app",
   "apiKey": "REMOVED_OLD_WEB_API_KEY",
   "authDomain": "farm-advisor-ai-51172076-2e1c1.firebaseapp.com",
-  "measurementId": "G-559D3G332G",
+  "measurementId": "G-90DGRJ5586",
   "messagingSenderId": "1058648451408"
 };
 

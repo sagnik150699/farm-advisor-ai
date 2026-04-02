@@ -9,7 +9,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { I18nProvider } from '@/context/i18n-provider';
 import { Footer } from '@/components/footer';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
-import { AnalyticsRouteTracker } from '@/components/analytics-route-tracker';
 
 const bodyFont = DM_Sans({
   subsets: ['latin'],
@@ -85,7 +84,6 @@ export default async function RootLayout({
         <I18nProvider>
           <Suspense>
             <FirebaseAnalytics />
-            <AnalyticsRouteTracker />
           </Suspense>
           <MainLayout>{children}</MainLayout>
           <Toaster />

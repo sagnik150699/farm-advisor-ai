@@ -71,7 +71,6 @@ async function createAnalyticsInstance() {
 
     return initializeAnalytics(app, {
       config: {
-        send_page_view: false,
         debug_mode: process.env.NODE_ENV !== 'production',
       },
     });
@@ -107,30 +106,6 @@ export async function trackAnalyticsEvent(
     console.error(`Failed to log analytics event "${eventName}"`, error);
     return false;
   }
-}
-
-export async function trackPageView(pagePath: string) {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-
-  const analytics = await getFirebaseAnalytics();
-
-  if (!analytics) {
-    return false;
-  }
-
-  logEvent(
-    analytics,
-    'page_view',
-    buildAnalyticsParams({
-      page_location: new URL(pagePath, window.location.origin).toString(),
-      page_path: pagePath,
-      page_title: document.title,
-    })
-  );
-
-  return true;
 }
 
 export async function setAnalyticsUserProperties(
