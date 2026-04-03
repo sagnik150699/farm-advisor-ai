@@ -1,12 +1,12 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
+import { homeHeadlines } from '@/locales/home-headlines';
 import { translations, languages } from '@/lib/i18n';
 
 const SITE_URL = 'https://farmadvisorai.codingliquids.com';
-const LANGUAGE_CODES = languages.map(l => l.value);
+const LANGUAGE_CODES = languages.map((language) => language.value);
 
-/** Correct OG locale codes (language_COUNTRY) */
 const LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
   es: 'es_ES',
@@ -28,30 +28,38 @@ const LOCALE_MAP: Record<string, string> = {
   hu: 'hu_HU',
 };
 
+function getActiveLanguage(langParam?: string) {
+  return langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
+    ? langParam
+    : 'en';
+}
+
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<{ lang?: string }>;
 }): Promise<Metadata> {
   const { lang: langParam } = await searchParams;
-  const lang =
-    langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
-      ? langParam
-      : 'en';
+  const lang = getActiveLanguage(langParam);
 
-  const t = (key: string): string => {
+  const translate = (key: string): string => {
     const keys = key.split('.');
     let result: any = translations[lang as keyof typeof translations];
-    for (const k of keys) {
-      result = result?.[k];
+
+    for (const currentKey of keys) {
+      result = result?.[currentKey];
+
       if (result === undefined) {
-        let fallbackResult: any = translations['en'];
-        for (const fk of keys) {
-          fallbackResult = fallbackResult?.[fk];
+        let fallbackResult: any = translations.en;
+
+        for (const fallbackKey of keys) {
+          fallbackResult = fallbackResult?.[fallbackKey];
         }
+
         return fallbackResult || key;
       }
     }
+
     return result || key;
   };
 
@@ -60,9 +68,9 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: t('seo.title'),
-    description: t('seo.description'),
-    keywords: t('seo.keywords').split(', '),
+    title: translate('seo.title'),
+    description: translate('seo.description'),
+    keywords: translate('seo.keywords').split(', '),
     robots: {
       index: true,
       follow: true,
@@ -90,8 +98,8 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t('seo.og.title'),
-      description: t('seo.og.description'),
+      title: translate('seo.og.title'),
+      description: translate('seo.og.description'),
       url: canonicalUrl,
       siteName: 'Farm Advisor AI',
       images: [
@@ -99,24 +107,24 @@ export async function generateMetadata({
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: t('seo.og.title'),
+          alt: translate('seo.og.title'),
           type: 'image/png',
         },
       ],
       locale,
-      alternateLocale: LANGUAGE_CODES.filter((c) => c !== lang).map(
-        (c) => LOCALE_MAP[c] || `${c}_${c.toUpperCase()}`
+      alternateLocale: LANGUAGE_CODES.filter((code) => code !== lang).map(
+        (code) => LOCALE_MAP[code] || `${code}_${code.toUpperCase()}`
       ),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: t('seo.twitter.title'),
-      description: t('seo.twitter.description'),
+      title: translate('seo.twitter.title'),
+      description: translate('seo.twitter.description'),
       images: [
         {
           url: '/og-image.png',
-          alt: t('seo.twitter.title'),
+          alt: translate('seo.twitter.title'),
         },
       ],
     },
@@ -126,63 +134,70 @@ export async function generateMetadata({
   };
 }
 
-/**
- * Helper to safely get a nested translation value.
- */
 function t(lang: string, key: string): string {
   const keys = key.split('.');
   let result: any = translations[lang as keyof typeof translations];
-  for (const k of keys) {
-    result = result?.[k];
-    if (result === undefined) return '';
+
+  for (const currentKey of keys) {
+    result = result?.[currentKey];
+
+    if (result === undefined) {
+      return '';
+    }
   }
+
   return typeof result === 'string' ? result : '';
 }
 
-/**
- * JSON-LD structured data for the page.
- * Includes WebSite, Organization, and WebApplication schemas.
- */
 function JsonLd({ lang }: { lang: string }) {
   const title = t(lang, 'seo.title') || t(lang, 'title') || 'Farm Advisor AI';
   const description = t(lang, 'seo.description') || '';
+  const canonicalUrl = lang === 'en' ? SITE_URL : `${SITE_URL}/?lang=${lang}`;
 
   const structuredData = [
-    // Organization
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${SITE_URL}#organization`,
       name: 'Farm Advisor AI',
       url: SITE_URL,
       logo: `${SITE_URL}/og-image.png`,
       description: 'AI-powered agricultural advisory platform helping farmers make data-driven decisions.',
     },
-    // WebSite with SearchAction
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      '@id': `${SITE_URL}#website`,
       name: 'Farm Advisor AI',
       url: SITE_URL,
       description,
       inLanguage: LANGUAGE_CODES,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/?lang={language}`,
-        },
-        'query-input': 'required name=language',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: {
+        '@id': `${SITE_URL}#website`,
+      },
+      about: {
+        '@id': `${SITE_URL}#organization`,
       },
     },
-    // WebApplication
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
       name: title,
-      url: SITE_URL,
+      url: canonicalUrl,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       description,
+      inLanguage: lang,
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -194,63 +209,16 @@ function JsonLd({ lang }: { lang: string }) {
         'Real-time weather reports',
         'Local market price tracking',
         'Soil test report analysis',
-        'Multi-language support for 18 languages',
-      ],
-    },
-    // FAQPage
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is Farm Advisor AI?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Farm Advisor AI is a free, AI-powered agricultural advisory tool that provides personalized crop recommendations, pest and disease identification, real-time weather reports, and local market prices to help farmers make informed decisions.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How does the crop recommendation system work?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The crop recommendation system uses AI to analyze your location, soil type, and local weather patterns to suggest the most suitable crops for your specific conditions.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I identify plant pests and diseases using Farm Advisor AI?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes, you can upload a photo of an affected plant and the AI will diagnose the pest or disease, providing both organic and inorganic treatment recommendations.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What languages does Farm Advisor AI support?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Farm Advisor AI supports 18 languages including English, Spanish, French, German, Italian, Polish, Portuguese, Ukrainian, Dutch, Danish, Swedish, Romanian, Bulgarian, Catalan, Finnish, Irish, Estonian, and Hungarian.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is Farm Advisor AI free to use?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes, Farm Advisor AI is completely free to use. Simply visit the website, select your language, and start getting AI-powered farming advice.',
-          },
-        },
+        `Multi-language support for ${LANGUAGE_CODES.length} languages`,
       ],
     },
   ];
 
   return (
     <>
-      {structuredData.map((data, i) => (
+      {structuredData.map((data, index) => (
         <script
-          key={i}
+          key={index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
         />
@@ -259,47 +227,100 @@ function JsonLd({ lang }: { lang: string }) {
   );
 }
 
-/**
- * Server component wrapper for the homepage.
- * Renders JSON-LD structured data and semantic HTML for crawlers,
- * then loads the interactive client component on top.
- */
+function SearchOverview({ lang }: { lang: string }) {
+  const copy = homeHeadlines[lang] ?? homeHeadlines.en;
+  const summary = t(lang, 'seo.description');
+  const featureCards = [
+    {
+      title: copy.recommendationsTitle,
+      description: copy.recommendationsDescription,
+    },
+    {
+      title: copy.diagnosticsTitle,
+      description: copy.diagnosticsDescription,
+    },
+    {
+      title: t(lang, 'completeRecommendation.title'),
+      description: t(lang, 'completeRecommendation.description'),
+    },
+    {
+      title: copy.insightsTitle,
+      description: copy.insightsDescription,
+    },
+  ];
+
+  return (
+    <>
+      <div className="section-shell">
+        <div className="section-divider" />
+      </div>
+
+      <section
+        className="section-shell py-6 md:py-10"
+        aria-labelledby="overview-title"
+      >
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <article className="glass-panel rounded-[1.75rem] p-6 md:p-8">
+            <span className="section-kicker">{copy.badge}</span>
+            <h2
+              id="overview-title"
+              className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl"
+            >
+              {copy.panelTitle}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-foreground/72 sm:text-lg">
+              {summary}
+            </p>
+            <p className="mt-4 text-base leading-7 text-foreground/70">
+              {copy.description}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2 text-sm text-foreground/70">
+              {featureCards.map((card) => (
+                <span
+                  key={card.title}
+                  className="rounded-full border border-primary/15 bg-primary/10 px-3 py-2"
+                >
+                  {card.title}
+                </span>
+              ))}
+            </div>
+          </article>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {featureCards.map((card) => (
+              <article
+                key={card.title}
+                className="glass-panel rounded-[1.5rem] p-5 md:p-6"
+              >
+                <h3 className="text-xl font-semibold text-foreground">{card.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-foreground/70 md:text-base">
+                  {card.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export default async function Home({
   searchParams,
 }: {
   searchParams: Promise<{ lang?: string }>;
 }) {
   const { lang: langParam } = await searchParams;
-  const lang =
-    langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
-      ? langParam
-      : 'en';
+  const lang = getActiveLanguage(langParam);
 
   return (
     <>
-      {/* JSON-LD structured data for search engines */}
       <JsonLd lang={lang} />
-
-      {/* Semantic SEO content — visible to crawlers, accessible via screen readers */}
-      <section className="sr-only" aria-label="About Farm Advisor AI">
-        <article lang={lang}>
-          <h1>{t(lang, 'seo.title') || t(lang, 'title')}</h1>
-          <p>{t(lang, 'seo.description')}</p>
-          <h2>{t(lang, 'cropRecommendation.title')}</h2>
-          <p>{t(lang, 'cropRecommendation.description')}</p>
-          <h2>{t(lang, 'pestIdentification.title')}</h2>
-          <p>{t(lang, 'pestIdentification.description')}</p>
-          <h2>{t(lang, 'weatherReport.title')}</h2>
-          <h2>{t(lang, 'marketPrices.title')}</h2>
-          <h2>{t(lang, 'completeRecommendation.title')}</h2>
-          <p>{t(lang, 'completeRecommendation.description')}</p>
-        </article>
-      </section>
-
-      {/* Interactive app */}
       <Suspense>
         <HomeClient />
       </Suspense>
+      <SearchOverview lang={lang} />
     </>
   );
 }

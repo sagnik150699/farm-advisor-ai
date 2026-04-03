@@ -23,24 +23,35 @@ type I18nContextType = {
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(defaultLanguage);
+export function I18nProvider({
+  children,
+  initialLanguage = defaultLanguage,
+}: {
+  children: ReactNode;
+  initialLanguage?: Language;
+}) {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
 
   // Read ?lang from URL on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const langParam = params.get('lang');
-    if (langParam && languages.some((l) => l.value === langParam)) {
+    if (langParam && languages.some((l) => l.value === langParam) && langParam !== language) {
       setLanguage(langParam as Language);
     }
-  }, []);
+  }, [language]);
 
   // Keep <html lang> and URL ?lang in sync with selected language
   useEffect(() => {
     document.documentElement.lang = language;
     const url = new URL(window.location.href);
-    if (url.searchParams.get('lang') !== language) {
+    if (language === defaultLanguage) {
+      url.searchParams.delete('lang');
+    } else if (url.searchParams.get('lang') !== language) {
       url.searchParams.set('lang', language);
+    }
+
+    if (url.toString() !== window.location.href) {
       window.history.replaceState({}, '', url.toString());
     }
   }, [language]);

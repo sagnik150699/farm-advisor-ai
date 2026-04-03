@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { I18nProvider } from '@/context/i18n-provider';
 import { Footer } from '@/components/footer';
 import { FirebaseAnalytics } from '@/components/firebase-analytics';
+import { defaultLanguage, languages, type Language } from '@/lib/i18n';
 
 const bodyFont = DM_Sans({
   subsets: ['latin'],
@@ -72,7 +73,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const headersList = await headers();
-  const lang = headersList.get('x-lang') || 'en';
+  const langHeader = headersList.get('x-lang');
+  const lang = languages.some(({ value }) => value === langHeader)
+    ? (langHeader as Language)
+    : defaultLanguage;
 
   return (
     <html lang={lang}>
@@ -81,7 +85,7 @@ export default async function RootLayout({
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className={`${bodyFont.variable} ${headlineFont.variable} font-body antialiased flex min-h-screen flex-col`}>
-        <I18nProvider>
+        <I18nProvider initialLanguage={lang}>
           <Suspense>
             <FirebaseAnalytics />
           </Suspense>
