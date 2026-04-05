@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Leaf, Languages, LineChart, ScanSearch, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -60,18 +60,27 @@ export function Header() {
 
   return (
     <motion.header
-      className="sticky top-0 z-50 px-3 py-2 sm:px-4 sm:py-3"
+      className="sticky top-0 z-50 isolate px-3 py-2 sm:px-4 sm:py-3"
       initial={reduceMotion ? undefined : "hidden"}
       animate="visible"
       variants={reduceMotion ? undefined : headerVariants}
       transition={reduceMotion ? undefined : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <div
+        aria-hidden="true"
         className={cn(
-          "section-shell rounded-[1.75rem] border px-4 py-3 transition-all duration-300 md:px-5",
+          "pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300",
           isScrolled
-            ? "border-white/70 bg-white/88 shadow-[0_18px_45px_-24px_rgba(76,70,30,0.45)] backdrop-blur-2xl"
-            : "border-white/45 bg-white/60 shadow-[0_12px_36px_-28px_rgba(76,70,30,0.28)] backdrop-blur-xl"
+            ? "bg-[linear-gradient(180deg,rgba(255,250,240,0.98),rgba(255,250,240,0.92)_70%,rgba(255,250,240,0))]"
+            : "bg-[linear-gradient(180deg,rgba(255,250,240,0.94),rgba(255,250,240,0.82)_70%,rgba(255,250,240,0))]"
+        )}
+      />
+      <div
+        className={cn(
+          "section-shell relative rounded-[1.75rem] border px-4 py-3 transition-all duration-300 md:px-5",
+          isScrolled
+            ? "border-white/80 bg-[linear-gradient(180deg,rgba(255,252,246,0.98),rgba(248,243,228,0.94))] shadow-[0_18px_45px_-24px_rgba(76,70,30,0.45)] backdrop-blur-2xl"
+            : "border-white/70 bg-[linear-gradient(180deg,rgba(255,252,246,0.95),rgba(248,243,228,0.9))] shadow-[0_12px_36px_-28px_rgba(76,70,30,0.28)] backdrop-blur-2xl"
         )}
       >
         <div className="flex items-center justify-between gap-3">

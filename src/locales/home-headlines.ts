@@ -27,7 +27,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'One AI workspace for smarter farming decisions.',
     description:
       'Plan crops, inspect plant issues, and track local weather and market signals from a single agronomy workspace.',
-    ctaRecommendations: 'Explore recommendations',
+    ctaRecommendations: 'Start',
     ctaDiagnosePlant: 'Diagnose a plant',
     panelKicker: 'Live dashboard',
     panelTitle: 'Farm intelligence in one place',
@@ -53,7 +53,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Un espacio de trabajo con IA para tomar decisiones agrícolas más inteligentes.',
     description:
       'Planifica cultivos, revisa problemas en las plantas y sigue el clima local y las señales del mercado desde un solo espacio agronómico.',
-    ctaRecommendations: 'Explorar recomendaciones',
+    ctaRecommendations: 'Empezar',
     ctaDiagnosePlant: 'Diagnosticar una planta',
     panelKicker: 'Panel en vivo',
     panelTitle: 'Inteligencia agrícola en un solo lugar',
@@ -79,7 +79,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Un espace de travail IA pour des décisions agricoles plus avisées.',
     description:
       'Planifiez les cultures, examinez les problèmes des plantes et suivez la météo locale et les signaux du marché depuis un seul espace agronomique.',
-    ctaRecommendations: 'Voir les recommandations',
+    ctaRecommendations: 'Commencer',
     ctaDiagnosePlant: 'Diagnostiquer une plante',
     panelKicker: 'Tableau en direct',
     panelTitle: 'L’intelligence agricole en un seul endroit',
@@ -106,7 +106,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Ein KI-Arbeitsbereich für bessere landwirtschaftliche Entscheidungen.',
     description:
       'Plane Kulturen, prüfe Pflanzenprobleme und verfolge lokale Wetter- und Marktsignale in einem einzigen Agrar-Arbeitsbereich.',
-    ctaRecommendations: 'Empfehlungen ansehen',
+    ctaRecommendations: 'Starten',
     ctaDiagnosePlant: 'Pflanze diagnostizieren',
     panelKicker: 'Live-Dashboard',
     panelTitle: 'Agrarwissen an einem Ort',
@@ -133,7 +133,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Uno spazio di lavoro IA per decisioni agricole più intelligenti.',
     description:
       'Pianifica le colture, controlla i problemi delle piante e segui meteo locale e segnali di mercato da un unico spazio agronomico.',
-    ctaRecommendations: 'Esplora i consigli',
+    ctaRecommendations: 'Inizia',
     ctaDiagnosePlant: 'Diagnostica una pianta',
     panelKicker: 'Dashboard live',
     panelTitle: 'Intelligenza agricola in un solo posto',
@@ -160,7 +160,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Jedna przestrzeń robocza AI do lepszych decyzji rolniczych.',
     description:
       'Planuj uprawy, sprawdzaj problemy roślin i śledź lokalną pogodę oraz sygnały rynkowe w jednym miejscu agronomicznym.',
-    ctaRecommendations: 'Zobacz rekomendacje',
+    ctaRecommendations: 'Zacznij',
     ctaDiagnosePlant: 'Zdiagnozuj roślinę',
     panelKicker: 'Panel na żywo',
     panelTitle: 'Wiedza rolnicza w jednym miejscu',
@@ -187,7 +187,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Um espaço de trabalho com IA para decisões agrícolas mais inteligentes.',
     description:
       'Planeje culturas, avalie problemas nas plantas e acompanhe clima local e sinais de mercado em um único espaço agronômico.',
-    ctaRecommendations: 'Explorar recomendações',
+    ctaRecommendations: 'Começar',
     ctaDiagnosePlant: 'Diagnosticar uma planta',
     panelKicker: 'Painel ao vivo',
     panelTitle: 'Inteligência agrícola em um só lugar',
@@ -214,7 +214,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Єдиний AI-простір для розумніших рішень у сільському господарстві.',
     description:
       'Плануйте культури, перевіряйте проблеми рослин і відстежуйте місцеву погоду та ринкові сигнали в одному агрономічному просторі.',
-    ctaRecommendations: 'Переглянути рекомендації',
+    ctaRecommendations: 'Почати',
     ctaDiagnosePlant: 'Діагностувати рослину',
     panelKicker: 'Жива панель',
     panelTitle: 'Аграрна аналітика в одному місці',
@@ -240,7 +240,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Eén AI-werkruimte voor slimmere landbouwbeslissingen.',
     description:
       'Plan gewassen, bekijk plantproblemen en volg lokaal weer en marktsignalen vanuit één agronomische werkruimte.',
-    ctaRecommendations: 'Aanbevelingen bekijken',
+    ctaRecommendations: 'Start',
     ctaDiagnosePlant: 'Een plant diagnosticeren',
     panelKicker: 'Live-dashboard',
     panelTitle: 'Landbouwinzichten op één plek',
@@ -266,7 +266,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Ét AI-arbejdsrum til smartere beslutninger i landbruget.',
     description:
       'Planlæg afgrøder, undersøg planteproblemer og følg lokalt vejr og markedssignaler fra ét agronomisk arbejdsrum.',
-    ctaRecommendations: 'Se anbefalinger',
+    ctaRecommendations: 'Start',
     ctaDiagnosePlant: 'Diagnosticér en plante',
     panelKicker: 'Live-dashboard',
     panelTitle: 'Landbrugsindsigt samlet ét sted',
@@ -292,7 +292,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'En AI-arbetsyta för smartare beslut i jordbruket.',
     description:
       'Planera grödor, granska växtproblem och följ lokalt väder och marknadssignaler från en enda agronomisk arbetsyta.',
-    ctaRecommendations: 'Se rekommendationer',
+    ctaRecommendations: 'Starta',
     ctaDiagnosePlant: 'Diagnostisera en växt',
     panelKicker: 'Livepanel',
     panelTitle: 'Jordbruksinsikter på ett ställe',
@@ -318,7 +318,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Un spațiu de lucru AI pentru decizii agricole mai inteligente.',
     description:
       'Planifică culturile, verifică problemele plantelor și urmărește vremea locală și semnalele pieței dintr-un singur spațiu agronomic.',
-    ctaRecommendations: 'Vezi recomandările',
+    ctaRecommendations: 'Începe',
     ctaDiagnosePlant: 'Diagnostică o plantă',
     panelKicker: 'Panou live',
     panelTitle: 'Inteligență agricolă într-un singur loc',
@@ -344,7 +344,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Едно AI работно пространство за по-умни земеделски решения.',
     description:
       'Планирайте култури, проверявайте проблеми по растенията и следете местното време и пазарните сигнали в едно агрономическо пространство.',
-    ctaRecommendations: 'Виж препоръките',
+    ctaRecommendations: 'Започни',
     ctaDiagnosePlant: 'Диагностицирай растение',
     panelKicker: 'Табло на живо',
     panelTitle: 'Земеделска информация на едно място',
@@ -370,7 +370,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Un espai de treball amb IA per a decisions agrícoles més intel·ligents.',
     description:
       'Planifica cultius, revisa problemes de les plantes i segueix el temps local i els senyals del mercat des d’un únic espai agronòmic.',
-    ctaRecommendations: 'Explora recomanacions',
+    ctaRecommendations: 'Comença',
     ctaDiagnosePlant: 'Diagnostica una planta',
     panelKicker: 'Tauler en viu',
     panelTitle: 'Intel·ligència agrícola en un sol lloc',
@@ -396,7 +396,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Yksi tekoälytyötila fiksumpiin maatalouspäätöksiin.',
     description:
       'Suunnittele viljelyä, tarkista kasvien ongelmia ja seuraa paikallista säätä sekä markkinasignaaleja yhdestä agronomisesta työtilasta.',
-    ctaRecommendations: 'Katso suositukset',
+    ctaRecommendations: 'Aloita',
     ctaDiagnosePlant: 'Tee kasvidiagnoosi',
     panelKicker: 'Live-koontinäyttö',
     panelTitle: 'Maatalousäly yhdessä paikassa',
@@ -422,7 +422,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Spás oibre AI amháin le haghaidh cinntí feirmeoireachta níos cliste.',
     description:
       'Pleanáil barra, seiceáil fadhbanna plandaí agus lean comharthaí aimsire agus margaidh áitiúla ó aon spás agranamaíochta amháin.',
-    ctaRecommendations: 'Féach moltaí',
+    ctaRecommendations: 'Tosaigh',
     ctaDiagnosePlant: 'Diagnóisigh planda',
     panelKicker: 'Painéal beo',
     panelTitle: 'Faisnéis fheirmeoireachta in aon áit amháin',
@@ -448,7 +448,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Üks tehisaru tööruum targemate põllumajandusotsuste jaoks.',
     description:
       'Planeeri põllukultuure, kontrolli taimede probleeme ning jälgi kohalikku ilma ja turusignaale ühest agronoomilisest tööruumist.',
-    ctaRecommendations: 'Vaata soovitusi',
+    ctaRecommendations: 'Alusta',
     ctaDiagnosePlant: 'Diagnoosi taim',
     panelKicker: 'Reaalajas juhtlaud',
     panelTitle: 'Põllumajandusteadmine ühes kohas',
@@ -474,7 +474,7 @@ export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
     title: 'Egy AI-munkatér okosabb mezőgazdasági döntésekhez.',
     description:
       'Tervezd meg a növénytermesztést, vizsgáld meg a növényi problémákat, és kövesd a helyi időjárást és piaci jelzéseket egyetlen agronómiai munkatérből.',
-    ctaRecommendations: 'Ajánlások megtekintése',
+    ctaRecommendations: 'Indítás',
     ctaDiagnosePlant: 'Növény diagnosztizálása',
     panelKicker: 'Élő irányítópult',
     panelTitle: 'Mezőgazdasági tudás egy helyen',
