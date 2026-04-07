@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sagnik150699/Sagnik-Bhattacharya/master/public/sagnik-bhattacharya.png" alt="Sagnik Bhattacharya" width="180">
+</p>
+
 # Farm Advisor AI
 
 Farm Advisor AI is a multilingual, AI-powered farming assistant built with Next.js, Genkit, and Gemini. It helps users explore crop recommendations, diagnose plant issues from photos, upload soil reports for richer guidance, and review location-based weather and market summaries from one interface.
