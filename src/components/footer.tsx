@@ -27,14 +27,12 @@ export function Footer() {
             . {t('title')} All rights reserved.
           </p>
           <p className="text-center sm:text-right">
-            Want to deploy this for your company?{' '}
+            Need this for your organization?{' '}
             <Link
-              href="https://sagnikbhattacharya.com/contact"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/commercial-license"
               className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
             >
-              Get a commercial license &rarr;
+              Review commercial licensing &rarr;
             </Link>
           </p>
         </div>

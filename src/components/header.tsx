@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Leaf, Languages, LineChart, ScanSearch, Sprout } from "lucide-react";
+import { Building2, Leaf, Languages, LineChart, ScanSearch, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,6 +19,7 @@ const navItems = [
   { href: '#recommendations', label: 'Recommendations', icon: Sprout },
   { href: '#diagnostics', label: 'Diagnostics', icon: ScanSearch },
   { href: '#insights', label: 'Insights', icon: LineChart },
+  { href: '/commercial-license', label: 'Organizations', icon: Building2 },
 ];
 
 const headerVariants = {

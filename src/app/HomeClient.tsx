@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -85,7 +86,7 @@ export default function HomeClient() {
     delay: `${index * 0.4}s`,
   }));
 
-  const handleHeroClick = (target: 'recommendations' | 'diagnostics') => {
+  const handleHeroClick = (target: 'recommendations' | 'diagnostics' | 'commercial') => {
     void trackAnalyticsEvent('hero_cta_clicked', { target });
   };
 
@@ -130,23 +131,36 @@ export default function HomeClient() {
               </div>
 
               <MotionReveal delay={0.45}>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <MotionRipple className="rounded-lg">
-                    <Button asChild size="lg" className="pulse-ring animate-pulse-glow w-full sm:w-auto">
-                      <a href="#recommendations" onClick={() => handleHeroClick('recommendations')}>
-                        {copy.ctaRecommendations}
-                        <ArrowRight className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  </MotionRipple>
-                  <MotionRipple className="rounded-lg">
-                    <Button asChild size="lg" variant="outline" className="w-full bg-white/75 sm:w-auto">
-                      <a href="#diagnostics" onClick={() => handleHeroClick('diagnostics')}>
-                        {copy.ctaDiagnosePlant}
-                        <ScanSearch className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  </MotionRipple>
+                <div className="space-y-3">
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <MotionRipple className="rounded-lg">
+                      <Button asChild size="lg" className="pulse-ring animate-pulse-glow w-full sm:w-auto">
+                        <a href="#recommendations" onClick={() => handleHeroClick('recommendations')}>
+                          {copy.ctaRecommendations}
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    </MotionRipple>
+                    <MotionRipple className="rounded-lg">
+                      <Button asChild size="lg" variant="outline" className="w-full bg-white/75 sm:w-auto">
+                        <a href="#diagnostics" onClick={() => handleHeroClick('diagnostics')}>
+                          {copy.ctaDiagnosePlant}
+                          <ScanSearch className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    </MotionRipple>
+                  </div>
+                  <p className="text-sm leading-6 text-foreground/72">
+                    Organizations evaluating a private deployment or white-label rollout can{' '}
+                    <Link
+                      href="/commercial-license"
+                      onClick={() => handleHeroClick('commercial')}
+                      className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
+                    >
+                      review commercial licensing
+                    </Link>
+                    .
+                  </p>
                 </div>
               </MotionReveal>
 

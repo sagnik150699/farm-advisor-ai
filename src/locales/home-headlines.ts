@@ -23,11 +23,11 @@ type HomeHeadlineCopy = {
 
 export const homeHeadlines: Record<string, HomeHeadlineCopy> = {
   en: {
-    badge: 'Agritech advisor',
-    title: 'One AI workspace for smarter farming decisions.',
+    badge: 'Licenseable agritech platform',
+    title: 'Licenseable multilingual AI platform for farm advisory teams.',
     description:
-      'Plan crops, inspect plant issues, and track local weather and market signals from a single agronomy workspace.',
-    ctaRecommendations: 'Start',
+      'Evaluate crop planning, plant diagnostics, soil-report analysis, weather context, and market signals in one deployable advisory workspace.',
+    ctaRecommendations: 'Explore the platform',
     ctaDiagnosePlant: 'Diagnose a plant',
     panelKicker: 'Live dashboard',
     panelTitle: 'Farm intelligence in one place',

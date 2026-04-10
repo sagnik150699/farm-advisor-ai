@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { homeHeadlines } from '@/locales/home-headlines';
 import { translations, languages } from '@/lib/i18n';
+import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://farmadvisorai.codingliquids.com';
 const LANGUAGE_CODES = languages.map((language) => language.value);
 
 const LOCALE_MAP: Record<string, string> = {
@@ -101,7 +102,7 @@ export async function generateMetadata({
       title: translate('seo.og.title'),
       description: translate('seo.og.description'),
       url: canonicalUrl,
-      siteName: 'Farm Advisor AI',
+      siteName: SITE_NAME,
       images: [
         {
           url: '/og-image.png',
@@ -159,16 +160,17 @@ function JsonLd({ lang }: { lang: string }) {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       '@id': `${SITE_URL}#organization`,
-      name: 'Farm Advisor AI',
+      name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/og-image.png`,
-      description: 'AI-powered agricultural advisory platform helping farmers make data-driven decisions.',
+      description:
+        'Licenseable multilingual farm advisory AI platform for organizations, agronomists, and advisory teams.',
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${SITE_URL}#website`,
-      name: 'Farm Advisor AI',
+      name: SITE_NAME,
       url: SITE_URL,
       description,
       inLanguage: LANGUAGE_CODES,
@@ -198,11 +200,7 @@ function JsonLd({ lang }: { lang: string }) {
       operatingSystem: 'Web',
       description,
       inLanguage: lang,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
+      acquireLicensePage: COMMERCIAL_LICENSE_URL,
       featureList: [
         'AI-powered crop recommendations',
         'Pest and disease identification from photos',
@@ -210,6 +208,7 @@ function JsonLd({ lang }: { lang: string }) {
         'Local market price tracking',
         'Soil test report analysis',
         `Multi-language support for ${LANGUAGE_CODES.length} languages`,
+        'Commercial licensing for private deployment, white-labeling, and SaaS integration',
       ],
     },
   ];
@@ -273,6 +272,16 @@ function SearchOverview({ lang }: { lang: string }) {
             </p>
             <p className="mt-4 text-base leading-7 text-foreground/70">
               {copy.description}
+            </p>
+            <p className="mt-4 text-base leading-7 text-foreground/70">
+              Organizations can{' '}
+              <Link
+                href="/commercial-license"
+                className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
+              >
+                review commercial licensing options
+              </Link>{' '}
+              for private deployment, white-label delivery, and SaaS integration.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2 text-sm text-foreground/70">

@@ -32,6 +32,13 @@ https://farmadvisorai.codingliquids.com
 - Security headers: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`
 - `robots.txt` with per-crawler rules and sitemap reference
 
+## Commercial Licensing
+
+- This repository is distributed under a proprietary commercial license.
+- Organizations that want to use, deploy, white-label, or build on the software must obtain a commercial license.
+- Licensing details are defined in [`LICENSE`](./LICENSE).
+- Commercial inquiries: https://sagnikbhattacharya.com/contact
+
 ## Supported Languages
 
 English, Spanish, French, German, Italian, Polish, Portuguese, Ukrainian, Dutch, Danish, Swedish, Romanian, Bulgarian, Catalan, Finnish, Irish, Estonian, and Hungarian.
@@ -134,7 +141,7 @@ The current hosting config maps both variables from the same Firebase secret nam
 - Weather, market, and location outputs are AI-generated responses, not guaranteed live feeds from dedicated weather or commodity APIs.
 - Recommendations in this app should be treated as decision support, not as a substitute for local agronomy or plant pathology experts.
 - Some regional heuristics, such as soil and weather categorization, may need tuning for the exact geography you want to support.
-- This repository does not currently include an explicit open-source license file.
+- This repository is not open source. It is governed by the proprietary commercial license in [`LICENSE`](./LICENSE).
 
 ## Author
 
