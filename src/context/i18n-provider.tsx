@@ -8,6 +8,7 @@ import {
   ReactNode,
   useCallback,
 } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   translations,
   Language,
@@ -23,6 +24,12 @@ type I18nContextType = {
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
+function getSupportedLanguage(language: string | null): Language {
+  return language && languages.some((l) => l.value === language)
+    ? (language as Language)
+    : defaultLanguage;
+}
+
 export function I18nProvider({
   children,
   initialLanguage = defaultLanguage,
@@ -31,17 +38,25 @@ export function I18nProvider({
   initialLanguage?: Language;
 }) {
   const [language, setLanguage] = useState<Language>(initialLanguage);
+  const pathname = usePathname();
 
-  // Read ?lang from URL on mount
+  // Read ?lang from URL on mount and browser history navigation.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const langParam = params.get('lang');
-    if (langParam && languages.some((l) => l.value === langParam) && langParam !== language) {
-      setLanguage(langParam as Language);
-    }
-  }, [language]);
+    const syncLanguageFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const nextLanguage = getSupportedLanguage(params.get('lang'));
+      setLanguage((currentLanguage) =>
+        currentLanguage === nextLanguage ? currentLanguage : nextLanguage
+      );
+    };
+
+    syncLanguageFromUrl();
+    window.addEventListener('popstate', syncLanguageFromUrl);
+    return () => window.removeEventListener('popstate', syncLanguageFromUrl);
+  }, []);
 
   // Keep <html lang> and URL ?lang in sync with selected language
+  const router = useRouter();
   useEffect(() => {
     document.documentElement.lang = language;
     const url = new URL(window.location.href);
@@ -51,10 +66,13 @@ export function I18nProvider({
       url.searchParams.set('lang', language);
     }
 
-    if (url.toString() !== window.location.href) {
-      window.history.replaceState({}, '', url.toString());
+    const newRelativeStr = `${url.pathname}${url.search}${url.hash}`;
+    const currentRelativeStr = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+    if (newRelativeStr !== currentRelativeStr) {
+       router.replace(newRelativeStr, { scroll: false });
     }
-  }, [language]);
+  }, [language, pathname, router]);
 
   const t = useCallback(
     (key: string): string => {

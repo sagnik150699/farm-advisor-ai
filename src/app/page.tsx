@@ -3,7 +3,8 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { homeHeadlines } from '@/locales/home-headlines';
-import { translations, languages } from '@/lib/i18n';
+import { translations, languages, type Language } from '@/lib/i18n';
+import { getLocalizedHref } from '@/lib/localized-href';
 import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 
 const LANGUAGE_CODES = languages.map((language) => language.value);
@@ -29,9 +30,9 @@ const LOCALE_MAP: Record<string, string> = {
   hu: 'hu_HU',
 };
 
-function getActiveLanguage(langParam?: string) {
+function getActiveLanguage(langParam?: string): Language {
   return langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
-    ? langParam
+    ? (langParam as Language)
     : 'en';
 }
 
@@ -226,7 +227,7 @@ function JsonLd({ lang }: { lang: string }) {
   );
 }
 
-function SearchOverview({ lang }: { lang: string }) {
+function SearchOverview({ lang }: { lang: Language }) {
   const copy = homeHeadlines[lang] ?? homeHeadlines.en;
   const summary = t(lang, 'seo.description');
   const featureCards = [
@@ -276,7 +277,7 @@ function SearchOverview({ lang }: { lang: string }) {
             <p className="mt-4 text-base leading-7 text-foreground/70">
               Organizations can{' '}
               <Link
-                href="/commercial-license"
+                href={getLocalizedHref('/commercial-license', lang)}
                 className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
               >
                 review commercial licensing options

@@ -30,6 +30,7 @@ import {
 import { trackAnalyticsEvent } from '@/lib/analytics';
 import { useI18n } from '@/context/i18n-provider';
 import { homeHeadlines } from '@/locales/home-headlines';
+import { getLocalizedHref } from '@/lib/localized-href';
 
 const formSchema = z.object({
   location: z.string().min(2, { message: 'Location is required.' }),
@@ -43,6 +44,7 @@ export default function HomeClient() {
   const [loading, setLoading] = useState(false);
   const { language } = useI18n();
   const copy = homeHeadlines[language] ?? homeHeadlines.en;
+  const commercialLicenseHref = getLocalizedHref('/commercial-license', language);
 
   const form = useForm<CropRecFormType>({
     resolver: zodResolver(formSchema),
@@ -153,7 +155,7 @@ export default function HomeClient() {
                   <p className="text-sm leading-6 text-foreground/72">
                     Organizations evaluating a private deployment or white-label rollout can{' '}
                     <Link
-                      href="/commercial-license"
+                      href={commercialLicenseHref}
                       onClick={() => handleHeroClick('commercial')}
                       className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
                     >

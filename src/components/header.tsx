@@ -14,13 +14,9 @@ import { useI18n } from "@/context/i18n-provider";
 import { languages } from "@/lib/i18n";
 import { trackAnalyticsEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
+import { getLocalizedHref } from '@/lib/localized-href';
 
-const navItems = [
-  { href: '#recommendations', label: 'Recommendations', icon: Sprout },
-  { href: '#diagnostics', label: 'Diagnostics', icon: ScanSearch },
-  { href: '#insights', label: 'Insights', icon: LineChart },
-  { href: '/commercial-license', label: 'Organizations', icon: Building2 },
-];
+import { homeHeadlines } from '@/locales/home-headlines';
 
 const headerVariants = {
   hidden: { opacity: 0, y: -20, filter: 'blur(8px)' },
@@ -40,6 +36,14 @@ export function Header() {
   const { t, setLanguage, language } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
+  const copy = homeHeadlines[language] ?? homeHeadlines.en;
+
+  const navItems = [
+    { href: '#recommendations', label: copy.recommendationsKicker, icon: Sprout },
+    { href: '#diagnostics', label: copy.diagnosticsKicker, icon: ScanSearch },
+    { href: '#insights', label: copy.insightsKicker, icon: LineChart },
+    { href: '/commercial-license', label: 'Organizations', icon: Building2 },
+  ];
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 16);
@@ -108,7 +112,7 @@ export function Header() {
             {navItems.map(({ href, label, icon: Icon }, index) => (
               <motion.a
                 key={href}
-                href={href}
+                href={getLocalizedHref(href, language)}
                 className="nav-link-anim icon-bounce inline-flex items-center gap-2 rounded-full border border-transparent px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:border-primary/15 hover:bg-primary/10 hover:text-primary"
                 custom={index}
                 initial={reduceMotion ? undefined : "hidden"}
@@ -159,7 +163,7 @@ export function Header() {
           {navItems.map(({ href, label, icon: Icon }, index) => (
             <motion.a
               key={href}
-              href={href}
+              href={getLocalizedHref(href, language)}
               className="icon-bounce inline-flex shrink-0 items-center gap-2 rounded-full border border-primary/10 bg-primary/[0.07] px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
               initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
               animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}

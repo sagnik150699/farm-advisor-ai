@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useI18n } from '@/context/i18n-provider';
 import { MotionReveal } from '@/components/motion/motion-primitives';
+import { getLocalizedHref } from '@/lib/localized-href';
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   return (
     <footer className="section-shell mt-auto pb-6 pt-2">
@@ -29,7 +30,7 @@ export function Footer() {
           <p className="text-center sm:text-right">
             Need this for your organization?{' '}
             <Link
-              href="/commercial-license"
+              href={getLocalizedHref('/commercial-license', language)}
               className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
             >
               Review commercial licensing &rarr;

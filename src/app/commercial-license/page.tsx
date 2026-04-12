@@ -22,6 +22,16 @@ import {
   SITE_NAME,
   SITE_URL,
 } from '@/lib/site';
+import { languages, type Language } from '@/lib/i18n';
+import { getLocalizedHref } from '@/lib/localized-href';
+
+const LANGUAGE_CODES = languages.map((language) => language.value);
+
+function getActiveLanguage(langParam?: string): Language {
+  return langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
+    ? (langParam as Language)
+    : 'en';
+}
 
 const faqItems = [
   {
@@ -152,7 +162,14 @@ function JsonLd() {
   );
 }
 
-export default function CommercialLicensePage() {
+export default async function CommercialLicensePage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ lang?: string }>;
+}) {
+  const { lang: langParam } = searchParams ? await searchParams : {};
+  const lang = getActiveLanguage(langParam);
+
   return (
     <>
       <JsonLd />
@@ -179,7 +196,7 @@ export default function CommercialLicensePage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-white/80">
-                <Link href="/">
+                <Link href={getLocalizedHref('/', lang)}>
                   Explore the product
                 </Link>
               </Button>
