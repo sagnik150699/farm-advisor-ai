@@ -1,5 +1,6 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
+import { SITE_URL } from '@/lib/site';
 
 export default function NotFound() {
-  redirect('https://farmadvisorai.codingliquids.com/');
+  permanentRedirect(SITE_URL);
 }
