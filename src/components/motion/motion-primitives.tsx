@@ -31,8 +31,8 @@ export function MotionReveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, filter: 'blur(12px)' }}
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28 }}
+      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once, amount }}
       transition={{ duration: reduceMotion ? 0.01 : duration, delay, ease: easeOut }}
     >
@@ -97,11 +97,10 @@ export function MotionItem({ children, className }: MotionItemProps) {
         reduceMotion
           ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
           : {
-              hidden: { opacity: 0, y: 24, filter: 'blur(10px)' },
+              hidden: { opacity: 0, y: 24 },
               visible: {
                 opacity: 1,
                 y: 0,
-                filter: 'blur(0px)',
                 transition: { duration: 0.55, ease: easeOut },
               },
             }
@@ -146,8 +145,8 @@ export function MotionScale({ children, className, delay = 0, once = true }: Mot
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, filter: 'blur(8px)' }}
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, filter: 'blur(0px)' }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
+      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
       viewport={{ once, amount: 0.25 }}
       transition={{ duration: reduceMotion ? 0.01 : 0.55, delay, ease: easeOut }}
     >
@@ -178,8 +177,8 @@ export function MotionSlide({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: xOffset, filter: 'blur(6px)' }}
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, filter: 'blur(0px)' }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: xOffset }}
+      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
       viewport={{ once, amount: 0.2 }}
       transition={{ duration: reduceMotion ? 0.01 : 0.6, delay, ease: easeOut }}
     >
@@ -404,11 +403,10 @@ export function MotionTextReveal({
           className="inline-block"
           style={mode === 'word' ? { marginRight: '0.28em' } : {}}
           variants={{
-            hidden: { opacity: 0, y: 16, filter: 'blur(6px)' },
+            hidden: { opacity: 0, y: 16 },
             visible: {
               opacity: 1,
               y: 0,
-              filter: 'blur(0px)',
               transition: { duration: 0.4, ease: easeOut },
             },
           }}

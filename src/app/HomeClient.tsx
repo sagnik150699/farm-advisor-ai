@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, CloudSun, Languages, ScanSearch, Sparkles, Sprout, Upload } from 'lucide-react';
+import { ArrowRight, CloudSun, ScanSearch, Sparkles, Sprout } from 'lucide-react';
 import { Header } from "@/components/header";
 import { CropRecommendation } from "@/components/crop-recommendation";
 import { PestIdentification } from "@/components/pest-identification";
@@ -14,7 +14,6 @@ import { MarketPrices } from "@/components/market-prices";
 import { CompleteRecommendation } from '@/components/complete-recommendation';
 import { Button } from '@/components/ui/button';
 import {
-  MotionHover,
   MotionItem,
   MotionReveal,
   MotionStagger,
@@ -240,42 +239,13 @@ export default function HomeClient() {
                         </div>
                       </div>
 
-                      <div className="grid gap-3">
-                        {heroHighlights.map(({ icon: Icon, title, description }, index) => (
-                          <MotionItem key={title}>
-                            <MotionHover>
-                              <div className="card-hover-glow rounded-[1.5rem] border border-white/65 bg-white/72 p-4 shadow-[0_18px_40px_-34px_rgba(72,68,30,0.42)]">
-                                <div className="flex items-start gap-4">
-                                  <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary">
-                                    <Icon className="h-5 w-5" />
-                                  </div>
-                                  <div>
-                                    <div className="flex items-center gap-2">
-                                      <p className="font-semibold text-foreground">{title}</p>
-                                      <span className="rounded-full bg-accent/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-foreground">
-                                        0{index + 1}
-                                      </span>
-                                    </div>
-                                    <p className="mt-1 text-sm leading-6 text-foreground/65">
-                                      {description}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                            </MotionHover>
-                          </MotionItem>
-                        ))}
-                      </div>
-
                       <div className="flex flex-wrap gap-2 text-sm text-foreground/70">
-                        <div className="rounded-full border border-primary/15 bg-primary/10 px-3 py-2">
-                          <Languages className="mr-2 inline h-4 w-4 text-primary" />
-                          Multilingual support
-                        </div>
-                        <div className="rounded-full border border-accent/20 bg-white/70 px-3 py-2">
-                          <Upload className="mr-2 inline h-4 w-4 text-accent-foreground" />
-                          Soil reports + images
-                        </div>
+                        {heroHighlights.map(({ icon: Icon, title }) => (
+                          <div key={title} className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-3 py-2">
+                            <Icon className="h-4 w-4 text-primary" />
+                            {title}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
