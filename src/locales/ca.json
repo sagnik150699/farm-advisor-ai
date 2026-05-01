@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Assessor Agrícola d'IA en Diversos Idiomes",
-    "description": "Obteniu recomanacions de cultius impulsades per IA, identificació de plagues i malalties, preus de mercat en temps real i informes meteorològics localitzats per ajudar els agricultors a prendre decisions informades — disponible en 18 idiomes.",
-    "keywords": "assessor agrícola, agricultura d'IA, recomanació de cultius, identificació de plagues, agricultura multilingüe, aplicació d'agricultura, assistent d'agricultura",
+    "description": "Obteniu recomanacions de cultius impulsades per IA, identificació de plagues i malalties, preus de mercat en temps real, informes meteorològics localitzats i orientació per al cultiu en polyhouse (hivernacle) i cultiu protegit — disponible en 18 idiomes.",
+    "keywords": "assessor agrícola, agricultura d'IA, recomanació de cultius, identificació de plagues, agricultura multilingüe, aplicació d'agricultura, assistent d'agricultura, cultiu en hivernacle, polyhouse, agricultura en hivernacle, cultiu protegit, hivernacle túnel",
     "og": {
       "title": "Farm Advisor AI | Assessor Agrícola d'IA",
-      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat i informes meteorològics."
+      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat, informes meteorològics i cultiu en polyhouse (hivernacle)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Assessor Agrícola d'IA",
-      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat i informes meteorològics."
+      "description": "Assistent d'agricultura impulsat per IA per a recomanacions de cultius, identificació de plagues, preus de mercat, informes meteorològics i cultiu en polyhouse (hivernacle)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Cultiu en polyhouse (hivernacle) – guia",
+    "description": "Planifica, construeix i opera sistemes de cultiu protegit amb el suport de la IA. Farm Advisor AI ajuda amb la tria de cultius en polyhouse, el control de clima i humitat, els calendaris de reg per degoteig i fertirrigació, el control integrat de plagues i malalties i la planificació del ROI per a projectes d'hivernacles i túnels.",
+    "keywords": "cultiu en hivernacle, polyhouse, agricultura en hivernacle, cultiu protegit, hivernacle túnel",
+    "topics": [
+      "Estructura del polyhouse i tria del material de coberta",
+      "Tria de cultius per a cultiu protegit (tomàquet, pebrot, cogombre, fulles verdes, hortalisses exòtiques, flors)",
+      "Control del clima: temperatura, humitat, ventilació, malles d'ombra",
+      "Programació del reg per degoteig i la fertirrigació",
+      "Control integrat de plagues i malalties dins del polyhouse",
+      "Rendiment, costos, subvencions i ROI dels projectes de polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Recomanacions de Cultius",

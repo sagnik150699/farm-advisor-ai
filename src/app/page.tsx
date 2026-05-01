@@ -151,12 +151,39 @@ function t(lang: string, key: string): string {
   return typeof result === 'string' ? result : '';
 }
 
+function tList(lang: string, key: string): string[] {
+  const keys = key.split('.');
+  let result: any = translations[lang as keyof typeof translations];
+
+  for (const currentKey of keys) {
+    result = result?.[currentKey];
+
+    if (result === undefined) {
+      let fallback: any = translations.en;
+      for (const fallbackKey of keys) {
+        fallback = fallback?.[fallbackKey];
+      }
+      return Array.isArray(fallback) ? fallback : [];
+    }
+  }
+
+  return Array.isArray(result) ? result : [];
+}
+
 function JsonLd({ lang }: { lang: string }) {
   const title = t(lang, 'seo.title') || t(lang, 'title') || 'Farm Advisor AI';
   const description = t(lang, 'seo.description') || '';
   const canonicalUrl = lang === 'en' ? SITE_URL : `${SITE_URL}/?lang=${lang}`;
 
-  const structuredData = [
+  const polyHouseTitle =
+    t(lang, 'polyHouseFarming.title') || t('en', 'polyHouseFarming.title');
+  const polyHouseDescription =
+    t(lang, 'polyHouseFarming.description') ||
+    t('en', 'polyHouseFarming.description');
+  const polyHouseTopics = tList(lang, 'polyHouseFarming.topics');
+  const polyHouseTopicsEn = tList('en', 'polyHouseFarming.topics');
+
+  const structuredData: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -165,7 +192,7 @@ function JsonLd({ lang }: { lang: string }) {
       url: SITE_URL,
       logo: `${SITE_URL}/og-image.png`,
       description:
-        'Licenseable multilingual farm advisory AI platform for organizations, agronomists, and advisory teams.',
+        'Licenseable multilingual farm advisory AI platform for organizations, agronomists, and advisory teams. Covers crop planning, plant diagnosis, soil-report analysis, weather, market signals, and poly house (polyhouse / greenhouse) protected-cultivation guidance.',
     },
     {
       '@context': 'https://schema.org',
@@ -187,9 +214,14 @@ function JsonLd({ lang }: { lang: string }) {
       isPartOf: {
         '@id': `${SITE_URL}#website`,
       },
-      about: {
-        '@id': `${SITE_URL}#organization`,
-      },
+      about: [
+        {
+          '@id': `${SITE_URL}#organization`,
+        },
+        {
+          '@id': `${SITE_URL}#poly-house-farming`,
+        },
+      ],
     },
     {
       '@context': 'https://schema.org',
@@ -208,8 +240,88 @@ function JsonLd({ lang }: { lang: string }) {
         'Real-time weather reports',
         'Local market price tracking',
         'Soil test report analysis',
+        'Poly house (polyhouse / greenhouse) farming guidance for protected cultivation',
         `Multi-language support for ${LANGUAGE_CODES.length} languages`,
         'Commercial licensing for private deployment, white-labeling, and SaaS integration',
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${SITE_URL}#poly-house-farming`,
+      name: polyHouseTitle,
+      serviceType: 'Poly house (polyhouse / greenhouse) farming advisory',
+      description: polyHouseDescription,
+      inLanguage: lang,
+      areaServed: 'Worldwide',
+      provider: {
+        '@id': `${SITE_URL}#organization`,
+      },
+      audience: {
+        '@type': 'Audience',
+        audienceType:
+          'Farmers, agronomists, and advisory teams running greenhouse or polytunnel projects',
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: polyHouseTitle,
+        itemListElement: (polyHouseTopics.length > 0
+          ? polyHouseTopics
+          : polyHouseTopicsEn
+        ).map((topic, index) => ({
+          '@type': 'Offer',
+          position: index + 1,
+          itemOffered: {
+            '@type': 'Service',
+            name: topic,
+          },
+        })),
+      },
+      keywords:
+        t(lang, 'polyHouseFarming.keywords') ||
+        t('en', 'polyHouseFarming.keywords'),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#poly-house-faq`,
+      inLanguage: lang,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name:
+            lang === 'en'
+              ? 'What is poly house farming?'
+              : `${polyHouseTitle} — overview`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: polyHouseDescription,
+          },
+        },
+        {
+          '@type': 'Question',
+          name:
+            lang === 'en'
+              ? 'Which crops are best for polyhouse cultivation?'
+              : `${polyHouseTitle} — crop selection`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              (polyHouseTopics[1] ?? polyHouseTopicsEn[1] ?? '') ||
+              polyHouseDescription,
+          },
+        },
+        {
+          '@type': 'Question',
+          name:
+            lang === 'en'
+              ? 'How does Farm Advisor AI help with poly house farming?'
+              : `${polyHouseTitle} — how Farm Advisor AI helps`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: polyHouseDescription,
+          },
+        },
       ],
     },
   ];
@@ -230,6 +342,15 @@ function JsonLd({ lang }: { lang: string }) {
 function SearchOverview({ lang }: { lang: Language }) {
   const copy = homeHeadlines[lang] ?? homeHeadlines.en;
   const summary = t(lang, 'seo.description');
+  const polyHouseTitle =
+    t(lang, 'polyHouseFarming.title') || t('en', 'polyHouseFarming.title');
+  const polyHouseDescription =
+    t(lang, 'polyHouseFarming.description') ||
+    t('en', 'polyHouseFarming.description');
+  const polyHouseTopics = tList(lang, 'polyHouseFarming.topics');
+  const polyHouseTopicsEn = tList('en', 'polyHouseFarming.topics');
+  const polyHouseTopicList =
+    polyHouseTopics.length > 0 ? polyHouseTopics : polyHouseTopicsEn;
   const featureCards = [
     {
       title: copy.recommendationsTitle,
@@ -246,6 +367,10 @@ function SearchOverview({ lang }: { lang: Language }) {
     {
       title: copy.insightsTitle,
       description: copy.insightsDescription,
+    },
+    {
+      title: polyHouseTitle,
+      description: polyHouseDescription,
     },
   ];
 
@@ -311,6 +436,35 @@ function SearchOverview({ lang }: { lang: Language }) {
             ))}
           </div>
         </div>
+
+        <article
+          id="poly-house-farming"
+          className="glass-panel mt-8 rounded-[1.75rem] p-6 md:p-8"
+          aria-labelledby="poly-house-farming-title"
+        >
+          <span className="section-kicker">Polyhouse · Greenhouse · Protected cultivation</span>
+          <h2
+            id="poly-house-farming-title"
+            className="mt-4 text-2xl font-semibold text-foreground sm:text-3xl"
+          >
+            {polyHouseTitle}
+          </h2>
+          <p className="mt-4 text-base leading-7 text-foreground/72 sm:text-lg">
+            {polyHouseDescription}
+          </p>
+          {polyHouseTopicList.length > 0 && (
+            <ul className="mt-5 grid gap-2 text-sm leading-6 text-foreground/75 md:grid-cols-2 md:text-base md:leading-7">
+              {polyHouseTopicList.map((topic) => (
+                <li
+                  key={topic}
+                  className="rounded-2xl border border-primary/10 bg-primary/5 px-4 py-3"
+                >
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
       </section>
     </>
   );

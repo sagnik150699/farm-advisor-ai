@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Landbrugsrådgiver på Flere Sprog",
-    "description": "Få AI-drevne afgrødeanbefalinger, skadedyrs- og sygdomsidentifikation, realtidsmarkedspriser og lokale vejrrapporter for at hjælpe landmænd med at træffe informerede beslutninger — tilgængelig på 18 sprog.",
-    "keywords": "landbrugsrådgiver, AI landbrug, afgrødeanbefaling, skadedyrsidentifikation, flersproget landbrug, landbrugsapp, landbrugsassistent",
+    "description": "Få AI-drevne afgrødeanbefalinger, skadedyrs- og sygdomsidentifikation, realtidsmarkedspriser, lokale vejrrapporter og vejledning til polyhouse-dyrkning (drivhus) og beskyttet dyrkning — tilgængelig på 18 sprog.",
+    "keywords": "landbrugsrådgiver, AI landbrug, afgrødeanbefaling, skadedyrsidentifikation, flersproget landbrug, landbrugsapp, landbrugsassistent, drivhusdyrkning, polyhouse, drivhus, beskyttet dyrkning, folietunnel",
     "og": {
       "title": "Farm Advisor AI | AI Landbrugsrådgiver",
-      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser og vejrrapporter."
+      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser, vejrrapporter og polyhouse-dyrkning (drivhus)."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Landbrugsrådgiver",
-      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser og vejrrapporter."
+      "description": "AI-drevet landbrugsassistent til afgrødeanbefalinger, skadedyrs-ID, markedspriser, vejrrapporter og polyhouse-dyrkning (drivhus)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-dyrkning (drivhus) – guide",
+    "description": "Planlæg, byg og drift beskyttede dyrkningssystemer med hjælp fra AI. Farm Advisor AI hjælper med afgrødevalg i polyhouse, klima- og fugtstyring, dryp- og fertigationsplaner, integreret skadedyrs- og sygdomsbekæmpelse samt ROI-planlægning for drivhus- og folietunnelprojekter.",
+    "keywords": "drivhusdyrkning, polyhouse, drivhus, beskyttet dyrkning, folietunnel",
+    "topics": [
+      "Polyhouse-konstruktion og valg af afdækningsmateriale",
+      "Afgrødevalg til beskyttet dyrkning (tomat, peberfrugt, agurk, bladgrønt, eksotiske grøntsager, blomster)",
+      "Klimastyring: temperatur, luftfugtighed, ventilation, skyggenet",
+      "Planlægning af drypvanding og fertigation",
+      "Integreret bekæmpelse af skadedyr og sygdomme i polyhouse",
+      "Udbytte, omkostninger, tilskud og ROI for polyhouse-projekter"
+    ]
   },
   "cropRecommendation": {
     "title": "Afgrødeanbefalinger",

@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Landbouwadviseur in Meerdere Talen",
-    "description": "Ontvang AI-gestuurde gewasadviezen, plaag- en ziekte-identificatie, realtime marktprijzen en lokale weersvoorspellingen om boeren te helpen geïnformeerde beslissingen te nemen — beschikbaar in 18 talen.",
-    "keywords": "landbouwadviseur, AI landbouw, gewasadvies, plaagidentificatie, meertalige landbouw, landbouw app, boerenassistent",
+    "description": "Ontvang AI-gestuurde gewasadviezen, plaag- en ziekte-identificatie, realtime marktprijzen, lokale weersvoorspellingen en begeleiding voor polyhouse-teelt (kas) en beschermde teelt — beschikbaar in 18 talen.",
+    "keywords": "landbouwadviseur, AI landbouw, gewasadvies, plaagidentificatie, meertalige landbouw, landbouw app, boerenassistent, kasteelt, polyhouse, kassen, glastuinbouw, beschermde teelt, foliekas",
     "og": {
       "title": "Farm Advisor AI | AI Landbouwadviseur",
-      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen en weersvoorspellingen."
+      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen, weersvoorspellingen en polyhouse-teelt (kas)."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Landbouwadviseur",
-      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen en weersvoorspellingen."
+      "description": "AI-aangedreven boerenassistent voor gewasadviezen, plaagidentificatie, marktprijzen, weersvoorspellingen en polyhouse-teelt (kas)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-teelt (kas) – gids",
+    "description": "Plan, bouw en beheer beschermde teeltsystemen met AI-ondersteuning. Farm Advisor AI ondersteunt gewaskeuze in polyhouse, klimaat- en vochtbeheersing, druppelirrigatie- en fertigatieplanning, geïntegreerde gewasbescherming en ROI-planning voor kas- en folietunnelprojecten.",
+    "keywords": "kasteelt, polyhouse, kassen, glastuinbouw, beschermde teelt, foliekas",
+    "topics": [
+      "Polyhouse-constructie en keuze van bedekkingsmateriaal",
+      "Gewaskeuze voor beschermde teelt (tomaat, paprika, komkommer, bladgewassen, exotische groenten, snijbloemen)",
+      "Klimaatbeheersing: temperatuur, vochtigheid, ventilatie, schaduwdoek",
+      "Planning van druppelirrigatie en fertigatie",
+      "Geïntegreerde plaag- en ziektebeheersing in de polyhouse",
+      "Opbrengst, kosten, subsidies en ROI van polyhouse-projecten"
+    ]
   },
   "cropRecommendation": {
     "title": "Gewasadviezen",

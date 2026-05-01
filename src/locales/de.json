@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | KI-Agrarberater in Mehreren Sprachen",
-    "description": "Erhalten Sie KI-gesteuerte Ernteempfehlungen, Schädlings- und Krankheitserkennung, Echtzeit-Marktpreise und lokale Wetterberichte, um Landwirten zu helfen, fundierte Entscheidungen zu treffen — verfügbar in 18 Sprachen.",
-    "keywords": "Agrarberater, KI-Landwirtschaft, Ernteempfehlung, Schädlingserkennung, mehrsprachige Landwirtschaft, Landwirtschafts-App, landwirtschaftlicher Assistent",
+    "description": "Erhalten Sie KI-gesteuerte Ernteempfehlungen, Schädlings- und Krankheitserkennung, Echtzeit-Marktpreise, lokale Wetterberichte sowie Beratung für Polyhouse-Anbau (Gewächshaus) und geschützten Anbau — verfügbar in 18 Sprachen.",
+    "keywords": "Agrarberater, KI-Landwirtschaft, Ernteempfehlung, Schädlingserkennung, mehrsprachige Landwirtschaft, Landwirtschafts-App, landwirtschaftlicher Assistent, Gewächshausanbau, Polyhouse, Folienhaus, geschützter Anbau, Foliengewächshaus, Folientunnel",
     "og": {
       "title": "Farm Advisor AI | KI-Agrarberater",
-      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise und Wetterberichte."
+      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise, Wetterberichte und Polyhouse-Anbau (Gewächshaus)."
     },
     "twitter": {
       "title": "Farm Advisor AI | KI-Agrarberater",
-      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise und Wetterberichte."
+      "description": "KI-gestützter landwirtschaftlicher Assistent für Ernteempfehlungen, Schädlingserkennung, Marktpreise, Wetterberichte und Polyhouse-Anbau (Gewächshaus)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-Anbau (Gewächshausanbau) – Leitfaden",
+    "description": "Planen, bauen und betreiben Sie geschützte Anbausysteme mit KI-Unterstützung. Farm Advisor AI hilft bei der Kulturwahl im Polyhouse, Klima- und Feuchteregelung, Tropfbewässerungs- und Fertigationsplänen, integriertem Pflanzenschutz sowie der ROI-Planung für Gewächshaus- und Folientunnelprojekte.",
+    "keywords": "Gewächshausanbau, Polyhouse, Folienhaus, geschützter Anbau, Foliengewächshaus, Folientunnel",
+    "topics": [
+      "Polyhouse-Konstruktion und Auswahl der Folienabdeckung",
+      "Kulturwahl für geschützten Anbau (Tomate, Paprika, Gurke, Blattgemüse, Spezialgemüse, Schnittblumen)",
+      "Klimaregelung: Temperatur, Feuchte, Lüftung, Schattennetze",
+      "Tropfbewässerung und Fertigationsplanung",
+      "Integrierter Pflanzenschutz im Polyhouse",
+      "Ertrag, Kosten, Förderung und ROI-Planung für Polyhouse-Projekte"
+    ]
   },
   "cropRecommendation": {
     "title": "Ernteempfehlungen",

@@ -43,11 +43,13 @@ const prompt = ai.definePrompt({
   name: 'generateCropRecommendationsPrompt',
   input: { schema: GenerateCropRecommendationsInputSchema },
   output: { schema: GenerateCropRecommendationsOutputSchema },
-  prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If you receive irrelevant or non-agricultural input, provide a helpful message about your purpose.
+  prompt: `You are an expert agricultural advisor with deep experience in both open-field farming and protected cultivation (poly house / polyhouse / greenhouse / polytunnel farming). Your role is to assist with farming-related questions, including poly house (greenhouse) farming where relevant. If you receive irrelevant or non-agricultural input, provide a helpful message about your purpose.
 
 Based on the provided location, soil type, and weather patterns, recommend the 3 best crops to plant.
 
 For each crop, provide a brief reason for the recommendation. Also provide a short introductory paragraph explaining the overall recommendation.
+
+When the climate is harsh (extreme heat, frost, heavy rain), when high-value horticultural crops (tomato, capsicum, cucumber, leafy greens, exotic vegetables, cut flowers) are a fit, or when the user explicitly asks about poly house / polyhouse / greenhouse / protected cultivation, briefly suggest whether poly house farming would improve yield, quality, off-season production, water-use efficiency, or pest control — and which of the recommended crops would suit a polyhouse setup.
 
 Finally, include a friendly disclaimer. The disclaimer should state that these are AI-generated suggestions and that for critical decisions, consulting a local agricultural expert is recommended.
 

@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Licenseable Multilingual Farm Advisory AI Platform",
-    "description": "License a multilingual farm advisory AI platform for organizations. Farm Advisor AI combines crop recommendations, plant diagnosis, soil-report analysis, weather context, and market signals in one deployable workspace.",
-    "keywords": "farm advisor, farm advisory ai platform, commercial agriculture software license, multilingual farming platform, crop recommendation, pest identification, white-label agriculture ai, agriculture app",
+    "description": "License a multilingual farm advisory AI platform for organizations. Farm Advisor AI combines crop recommendations, plant diagnosis, soil-report analysis, weather context, market signals, and poly house (polyhouse / greenhouse) protected-cultivation guidance in one deployable workspace.",
+    "keywords": "farm advisor, farm advisory ai platform, commercial agriculture software license, multilingual farming platform, crop recommendation, pest identification, white-label agriculture ai, agriculture app, poly house farming, polyhouse farming, greenhouse farming, protected cultivation, polyhouse cultivation, polyhouse crops, polyhouse vegetables, polyhouse design, polytunnel farming",
     "og": {
       "title": "Farm Advisor AI | Licenseable Farm Advisory AI Platform",
-      "description": "License Farm Advisor AI for multilingual crop guidance, plant diagnosis, soil-report analysis, weather context, and market signals."
+      "description": "License Farm Advisor AI for multilingual crop guidance, plant diagnosis, soil-report analysis, weather context, market signals, and poly house (greenhouse) farming advice."
     },
     "twitter": {
       "title": "Farm Advisor AI | Licenseable Farm Advisory AI Platform",
-      "description": "License Farm Advisor AI for multilingual crop guidance, plant diagnosis, soil-report analysis, weather context, and market signals."
+      "description": "License Farm Advisor AI for multilingual crop guidance, plant diagnosis, soil-report analysis, weather context, market signals, and poly house (greenhouse) farming advice."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Poly House Farming Guidance",
+    "description": "Plan, build, and run protected cultivation systems with AI assistance. Farm Advisor AI supports polyhouse crop selection, climate and humidity control, drip irrigation and fertigation schedules, integrated pest and disease management, and ROI planning for greenhouse and polytunnel projects.",
+    "keywords": "poly house farming, polyhouse farming, greenhouse farming, protected cultivation, polyhouse cultivation, polyhouse crops, polyhouse vegetables, polyhouse design, polytunnel farming",
+    "topics": [
+      "Polyhouse structure and covering material selection",
+      "Crop choice for protected cultivation (tomato, capsicum, cucumber, leafy greens, exotic vegetables, flowers)",
+      "Climate control: temperature, humidity, ventilation, shade nets",
+      "Drip irrigation and fertigation scheduling",
+      "Integrated pest and disease management inside polyhouses",
+      "Yield, cost, subsidy, and ROI planning for polyhouse projects"
+    ]
   },
   "cropRecommendation": {
     "title": "Crop Recommendations",

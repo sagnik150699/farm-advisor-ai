@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó Több Nyelven",
-    "description": "Kapjon AI-alapú terményajánlásokat, kártevő- és betegségazonosítást, valós idejű piaci árakat és helyi időjárás-jelentéseket, hogy segítse a gazdákat megalapozott döntések meghozatalában — 18 nyelven elérhető.",
-    "keywords": "mezőgazdasági tanácsadó, AI mezőgazdaság, terményajánlás, kártevő-azonosítás, többnyelvű mezőgazdaság, mezőgazdasági alkalmazás, gazdálkodási asszisztens",
+    "description": "Kapjon AI-alapú terményajánlásokat, kártevő- és betegségazonosítást, valós idejű piaci árakat, helyi időjárás-jelentéseket és útmutatást a polyhouse (fólia alatti / üvegházi) és védett termesztéshez — 18 nyelven elérhető.",
+    "keywords": "mezőgazdasági tanácsadó, AI mezőgazdaság, terményajánlás, kártevő-azonosítás, többnyelvű mezőgazdaság, mezőgazdasági alkalmazás, gazdálkodási asszisztens, fólia alatti termesztés, polyhouse, üvegház, fóliasátor, védett termesztés, fóliaházi termesztés",
     "og": {
       "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó",
-      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz és időjárás-jelentésekhez."
+      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz, időjárás-jelentésekhez és polyhouse (fólia alatti / üvegházi) termesztéshez."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Mezőgazdasági Tanácsadó",
-      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz és időjárás-jelentésekhez."
+      "description": "AI-alapú gazdálkodási asszisztens terményajánlásokhoz, kártevő-azonosításhoz, piaci árakhoz, időjárás-jelentésekhez és polyhouse (fólia alatti / üvegházi) termesztéshez."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse (fólia alatti) termesztés – útmutató",
+    "description": "Tervezd, építsd és üzemeltesd a védett termesztési rendszereket mesterséges intelligenciával. A Farm Advisor AI segít a polyhouse-ban történő növényválasztásban, a klíma és páratartalom szabályozásában, a csepegtető öntözés és fertigáció ütemezésében, az integrált növényvédelemben, valamint a polyhouse és fóliaház projektek megtérülési tervezésében.",
+    "keywords": "fólia alatti termesztés, polyhouse, üvegház, fóliasátor, védett termesztés, fóliaházi termesztés",
+    "topics": [
+      "Polyhouse szerkezet és borítóanyag választása",
+      "Növényválasztás védett termesztéshez (paradicsom, paprika, uborka, leveles zöldségek, egzotikus zöldségek, vágott virágok)",
+      "Klímaszabályozás: hőmérséklet, páratartalom, szellőzés, árnyékolóhálók",
+      "Csepegtető öntözés és fertigáció ütemezése",
+      "Integrált kártevő- és betegségvédelem polyhouse-ban",
+      "Hozam, költségek, támogatások és ROI a polyhouse projekteknél"
+    ]
   },
   "cropRecommendation": {
     "title": "Terményajánlások",

@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Conseiller Agricole IA en Plusieurs Langues",
-    "description": "Obtenez des recommandations de cultures basées sur l'IA, l'identification des ravageurs et des maladies, les prix du marché en temps réel et les rapports météorologiques localisés pour aider les agriculteurs à prendre des décisions éclairées — disponible en 18 langues.",
-    "keywords": "conseiller agricole, agriculture IA, recommandation de culture, identification des ravageurs, agriculture multilingue, application agricole, assistant agricole",
+    "description": "Obtenez des recommandations de cultures basées sur l'IA, l'identification des ravageurs et des maladies, les prix du marché en temps réel, des rapports météorologiques localisés et des conseils pour la culture sous polyhouse (serre) et la culture protégée — disponible en 18 langues.",
+    "keywords": "conseiller agricole, agriculture IA, recommandation de culture, identification des ravageurs, agriculture multilingue, application agricole, assistant agricole, culture sous serre, polyhouse, agriculture sous serre, culture protégée, serre tunnel",
     "og": {
       "title": "Farm Advisor AI | Conseiller Agricole IA",
-      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché et les rapports météorologiques."
+      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché, les rapports météorologiques et la culture sous polyhouse (serre)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Conseiller Agricole IA",
-      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché et les rapports météorologiques."
+      "description": "Assistant agricole basé sur l'IA pour les recommandations de cultures, l'identification des ravageurs, les prix du marché, les rapports météorologiques et la culture sous polyhouse (serre)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Guide de la culture sous polyhouse (serre)",
+    "description": "Planifiez, construisez et exploitez des systèmes de culture protégée avec l'aide de l'IA. Farm Advisor AI accompagne le choix des cultures en polyhouse, le contrôle du climat et de l'humidité, les calendriers d'irrigation goutte-à-goutte et de fertirrigation, la gestion intégrée des ravageurs et maladies, ainsi que la planification du ROI pour les projets de serres et tunnels.",
+    "keywords": "culture sous serre, polyhouse, agriculture sous serre, culture protégée, serre tunnel",
+    "topics": [
+      "Structure du polyhouse et choix du matériau de couverture",
+      "Choix des cultures pour la culture protégée (tomate, poivron, concombre, feuilles vertes, légumes exotiques, fleurs)",
+      "Contrôle du climat : température, humidité, ventilation, filets d'ombrage",
+      "Planification du goutte-à-goutte et de la fertirrigation",
+      "Gestion intégrée des ravageurs et maladies sous polyhouse",
+      "Rendement, coûts, subventions et ROI des projets de polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Recommandations de Cultures",

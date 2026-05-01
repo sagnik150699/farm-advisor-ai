@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Asesor Agrícola de IA en Múltiples Idiomas",
-    "description": "Obtenga recomendaciones de cultivos impulsadas por IA, identificación de plagas y enfermedades, precios de mercado en tiempo real e informes meteorológicos localizados para ayudar a los agricultores a tomar decisiones informadas — disponible en 18 idiomas.",
-    "keywords": "asesor agrícola, agricultura de IA, recomendación de cultivos, identificación de plagas, agricultura multilingüe, aplicación de agricultura, asistente de agricultura",
+    "description": "Obtenga recomendaciones de cultivos impulsadas por IA, identificación de plagas y enfermedades, precios de mercado en tiempo real, informes meteorológicos localizados y orientación para cultivo en polyhouse (invernadero) y agricultura protegida — disponible en 18 idiomas.",
+    "keywords": "asesor agrícola, agricultura de IA, recomendación de cultivos, identificación de plagas, agricultura multilingüe, aplicación de agricultura, asistente de agricultura, cultivo en invernadero, polyhouse, polihouse, agricultura bajo plástico, agricultura protegida, cultivo protegido",
     "og": {
       "title": "Farm Advisor AI | Asesor Agrícola de IA",
-      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado e informes meteorológicos."
+      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado, informes meteorológicos y cultivo en polyhouse (invernadero)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Asesor Agrícola de IA",
-      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado e informes meteorológicos."
+      "description": "Asistente de agricultura impulsado por IA para recomendaciones de cultivos, identificación de plagas, precios de mercado, informes meteorológicos y cultivo en polyhouse (invernadero)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Guía de cultivo en polyhouse (invernadero)",
+    "description": "Planifica, construye y opera sistemas de cultivo protegido con la ayuda de la IA. Farm Advisor AI apoya la selección de cultivos en polyhouse, el control de clima y humedad, los calendarios de riego por goteo y fertirrigación, el manejo integrado de plagas y enfermedades y la planificación del ROI para proyectos de invernadero y túneles.",
+    "keywords": "cultivo en invernadero, polyhouse, polihouse, agricultura bajo plástico, agricultura protegida, cultivo protegido",
+    "topics": [
+      "Estructura del polyhouse y selección del material de cubierta",
+      "Elección de cultivos para agricultura protegida (tomate, pimiento, pepino, hojas verdes, hortalizas exóticas, flores)",
+      "Control de clima: temperatura, humedad, ventilación, mallas de sombra",
+      "Programación de riego por goteo y fertirrigación",
+      "Manejo integrado de plagas y enfermedades dentro del polyhouse",
+      "Planificación de rendimiento, costo, subsidios y ROI para proyectos de polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Recomendaciones de Cultivos",

@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Consultor Agrícola de IA em Vários Idiomas",
-    "description": "Receba recomendações de culturas orientadas por IA, identificação de pragas e doenças, preços de mercado em tempo real e relatórios meteorológicos localizados para ajudar os agricultores a tomar decisões informadas — disponível em 18 idiomas.",
-    "keywords": "consultor agrícola, agricultura de IA, recomendação de culturas, identificação de pragas, agricultura multilíngue, aplicativo de agricultura, assistente de agricultura",
+    "description": "Receba recomendações de culturas orientadas por IA, identificação de pragas e doenças, preços de mercado em tempo real, relatórios meteorológicos localizados e orientação para cultivo em polyhouse (estufa) e agricultura protegida — disponível em 18 idiomas.",
+    "keywords": "consultor agrícola, agricultura de IA, recomendação de culturas, identificação de pragas, agricultura multilíngue, aplicativo de agricultura, assistente de agricultura, cultivo em estufa, polyhouse, agricultura em estufa, cultivo protegido, estufa agrícola",
     "og": {
       "title": "Farm Advisor AI | Consultor Agrícola de IA",
-      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado e relatórios meteorológicos."
+      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado, relatórios meteorológicos e cultivo em polyhouse (estufa)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Consultor Agrícola de IA",
-      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado e relatórios meteorológicos."
+      "description": "Assistente de agricultura alimentado por IA para recomendações de culturas, identificação de pragas, preços de mercado, relatórios meteorológicos e cultivo em polyhouse (estufa)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Guia de cultivo em polyhouse (estufa)",
+    "description": "Planeje, construa e opere sistemas de cultivo protegido com apoio da IA. Farm Advisor AI ajuda na escolha das culturas em polyhouse, no controle de clima e umidade, nos cronogramas de irrigação por gotejamento e fertirrigação, no manejo integrado de pragas e doenças e no planejamento de ROI para projetos de estufas e túneis.",
+    "keywords": "cultivo em estufa, polyhouse, agricultura em estufa, cultivo protegido, estufa agrícola",
+    "topics": [
+      "Estrutura do polyhouse e escolha do material de cobertura",
+      "Escolha de culturas para cultivo protegido (tomate, pimentão, pepino, folhosas, hortaliças exóticas, flores)",
+      "Controle de clima: temperatura, umidade, ventilação, telas de sombreamento",
+      "Programação de irrigação por gotejamento e fertirrigação",
+      "Manejo integrado de pragas e doenças no polyhouse",
+      "Produtividade, custos, subsídios e ROI dos projetos de polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Recomendações de Culturas",

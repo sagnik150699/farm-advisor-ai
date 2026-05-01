@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Jordbruksrådgivare på Flera Språk",
-    "description": "Få AI-drivna grödrekommendationer, skadedjurs- och sjukdomsidentifiering, realtidsmarknadspriser och lokala väderrapporter för att hjälpa bönder att fatta välgrundade beslut — tillgänglig på 18 språk.",
-    "keywords": "jordbruksrådgivare, AI jordbruk, grödrekommendation, skadedjursidentifiering, flerspråkigt jordbruk, jordbruksapp, jordbruksassistent",
+    "description": "Få AI-drivna grödrekommendationer, skadedjurs- och sjukdomsidentifiering, realtidsmarknadspriser, lokala väderrapporter och vägledning för polyhouse-odling (växthus) och skyddad odling — tillgänglig på 18 språk.",
+    "keywords": "jordbruksrådgivare, AI jordbruk, grödrekommendation, skadedjursidentifiering, flerspråkigt jordbruk, jordbruksapp, jordbruksassistent, växthusodling, polyhouse, växthus, skyddad odling, folietunnel",
     "og": {
       "title": "Farm Advisor AI | AI Jordbruksrådgivare",
-      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser och väderrapporter."
+      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser, väderrapporter och polyhouse-odling (växthus)."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Jordbruksrådgivare",
-      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser och väderrapporter."
+      "description": "AI-driven jordbruksassistent för grödrekommendationer, skadedjurs-ID, marknadspriser, väderrapporter och polyhouse-odling (växthus)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-odling (växthus) – guide",
+    "description": "Planera, bygg och driv skyddad odling med AI-stöd. Farm Advisor AI hjälper till med grödval i polyhouse, klimat- och fuktstyrning, schemaläggning av droppbevattning och fertigation, integrerat växtskydd samt ROI-planering för växthus- och folietunnelprojekt.",
+    "keywords": "växthusodling, polyhouse, växthus, skyddad odling, folietunnel",
+    "topics": [
+      "Polyhouse-konstruktion och val av täckmaterial",
+      "Grödval för skyddad odling (tomat, paprika, gurka, bladgrönt, exotiska grönsaker, snittblommor)",
+      "Klimatstyrning: temperatur, luftfuktighet, ventilation, skuggnät",
+      "Schemaläggning av droppbevattning och fertigation",
+      "Integrerat växtskydd i polyhouse",
+      "Avkastning, kostnader, stöd och ROI för polyhouse-projekt"
+    ]
   },
   "cropRecommendation": {
     "title": "Grödrekommendationer",

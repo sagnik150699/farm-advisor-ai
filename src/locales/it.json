@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Consulente Agricolo IA in Più Lingue",
-    "description": "Ottieni raccomandazioni sui raccolti basate sull'IA, identificazione di parassiti e malattie, prezzi di mercato in tempo reale e bollettini meteorologici localizzati per aiutare gli agricoltori a prendere decisioni informate — disponibile in 18 lingue.",
-    "keywords": "consulente agricolo, agricoltura IA, raccomandazione raccolti, identificazione parassiti, agricoltura multilingue, app agricoltura, assistente agricolo",
+    "description": "Ottieni raccomandazioni sui raccolti basate sull'IA, identificazione di parassiti e malattie, prezzi di mercato in tempo reale, bollettini meteorologici localizzati e indicazioni per la coltivazione in polyhouse (serra) e in coltura protetta — disponibile in 18 lingue.",
+    "keywords": "consulente agricolo, agricoltura IA, raccomandazione raccolti, identificazione parassiti, agricoltura multilingue, app agricoltura, assistente agricolo, coltivazione in serra, polyhouse, agricoltura in serra, serra tunnel, coltivazione protetta",
     "og": {
       "title": "Farm Advisor AI | Consulente Agricolo IA",
-      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato e bollettini meteorologici."
+      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato, bollettini meteorologici e coltivazione in polyhouse (serra)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Consulente Agricolo IA",
-      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato e bollettini meteorologici."
+      "description": "Assistente agricolo basato sull'IA per raccomandazioni sui raccolti, identificazione di parassiti, prezzi di mercato, bollettini meteorologici e coltivazione in polyhouse (serra)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Guida alla coltivazione in polyhouse (serra)",
+    "description": "Pianifica, costruisci e gestisci sistemi di coltivazione protetta con l'aiuto dell'IA. Farm Advisor AI supporta la scelta delle colture in polyhouse, il controllo di clima e umidità, la programmazione di irrigazione a goccia e fertirrigazione, la difesa integrata da parassiti e malattie e la pianificazione del ROI per progetti di serre e tunnel.",
+    "keywords": "coltivazione in serra, polyhouse, agricoltura in serra, serra tunnel, coltivazione protetta",
+    "topics": [
+      "Struttura del polyhouse e scelta del materiale di copertura",
+      "Scelta delle colture per coltura protetta (pomodoro, peperone, cetriolo, ortaggi a foglia, ortaggi esotici, fiori)",
+      "Controllo del clima: temperatura, umidità, ventilazione, reti ombreggianti",
+      "Programmazione dell'irrigazione a goccia e della fertirrigazione",
+      "Difesa integrata da parassiti e malattie nel polyhouse",
+      "Resa, costi, incentivi e ROI dei progetti di polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Raccomandazioni sui Raccolti",

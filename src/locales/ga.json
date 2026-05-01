@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI i dTeangacha Éagsúla",
-    "description": "Faigh moltaí barr AI-bhunaithe, sainaithint lotnaidí agus galair, praghsanna margaidh fíor-ama, agus tuarascálacha aimsire logánta chun cabhrú le feirmeoirí cinntí eolasacha a dhéanamh — ar fáil i 18 dteanga.",
-    "keywords": "comhairleoir talmhaíochta, talmhaíocht AI, moladh barr, sainaithint lotnaidí, talmhaíocht ilteangach, aip talmhaíochta, cúntóir feirmeoireachta",
+    "description": "Faigh moltaí barr AI-bhunaithe, sainaithint lotnaidí agus galair, praghsanna margaidh fíor-ama, tuarascálacha aimsire logánta agus treoir maidir le feirmeoireacht polyhouse (tithe gloine) agus saothrú cosanta — ar fáil i 18 dteanga.",
+    "keywords": "comhairleoir talmhaíochta, talmhaíocht AI, moladh barr, sainaithint lotnaidí, talmhaíocht ilteangach, aip talmhaíochta, cúntóir feirmeoireachta, feirmeoireacht thithe gloine, polyhouse, tithe gloine, saothrú cosanta, tollán plaisteach",
     "og": {
       "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI",
-      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, agus tuarascálacha aimsire."
+      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, tuarascálacha aimsire agus feirmeoireacht polyhouse (tithe gloine)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Comhairleoir Talmhaíochta AI",
-      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, agus tuarascálacha aimsire."
+      "description": "Cúntóir feirmeoireachta faoi thiomáint AI le haghaidh moltaí barr, sainaithint lotnaidí, praghsanna margaidh, tuarascálacha aimsire agus feirmeoireacht polyhouse (tithe gloine)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Feirmeoireacht polyhouse (tithe gloine) – treoir",
+    "description": "Pleanáil, tóg agus oibrigh córais saothraithe chosanta le cabhair ón Intleacht Shaorga. Cabhraíonn Farm Advisor AI le rogha barr i polyhouse, le smacht ar aeráid agus taise, le sceidil uiscithe braoinín agus leasaithe, le bainistíocht chomhtháite lotnaidí agus galar, agus le pleanáil ROI le haghaidh tionscadal tithe gloine agus tollán plaisteach.",
+    "keywords": "feirmeoireacht thithe gloine, polyhouse, tithe gloine, saothrú cosanta, tollán plaisteach",
+    "topics": [
+      "Struchtúr polyhouse agus rogha an ábhair clúdaithe",
+      "Rogha barr le haghaidh saothraithe chosanta (trátaí, piobair, cúcamair, glasraí duille, glasraí coimhthíocha, bláthanna)",
+      "Smacht aeráide: teocht, taise, aeráil, líonta scáthaithe",
+      "Sceidealú uiscithe braoinín agus leasaithe",
+      "Bainistíocht chomhtháite lotnaidí agus galar laistigh de polyhouse",
+      "Toradh, costas, fóirdheontais agus ROI tionscadal polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Moltaí Barr",

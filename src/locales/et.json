@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Põllumajandusnõustaja Mitmes Keeles",
-    "description": "Saate tehisintellektil põhinevaid taimekasvatussoovitusi, kahjurite ja haiguste tuvastamist, reaalajas turuhindu ja kohalikke ilmateateid, et aidata põllumeestel teha teadlikke otsuseid — saadaval 18 keeles.",
-    "keywords": "põllumajandusnõustaja, tehisintellekti põllumajandus, taimekasvatussoovitus, kahjurite tuvastamine, mitmekeelne põllumajandus, põllumajandusrakendus, põllumajandusassistent",
+    "description": "Saate tehisintellektil põhinevaid taimekasvatussoovitusi, kahjurite ja haiguste tuvastamist, reaalajas turuhindu, kohalikke ilmateateid ning juhiseid polyhouse'i (kasvuhoone) ja kaitstud kasvatuse jaoks — saadaval 18 keeles.",
+    "keywords": "põllumajandusnõustaja, tehisintellekti põllumajandus, taimekasvatussoovitus, kahjurite tuvastamine, mitmekeelne põllumajandus, põllumajandusrakendus, põllumajandusassistent, kasvuhoonekasvatus, polyhouse, kasvuhooned, kaitstud kasvatus, kiletunnel",
     "og": {
       "title": "Farm Advisor AI | AI Põllumajandusnõustaja",
-      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade ja ilmateadete jaoks."
+      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade, ilmateadete ja polyhouse-kasvatuse (kasvuhoone) jaoks."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Põllumajandusnõustaja",
-      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade ja ilmateadete jaoks."
+      "description": "Tehisintellektil põhinev põllumajandusassistent taimekasvatussoovituste, kahjurite tuvastamise, turuhindade, ilmateadete ja polyhouse-kasvatuse (kasvuhoone) jaoks."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-kasvatus (kasvuhoone) – juhend",
+    "description": "Planeeri, ehita ja halda kaitstud kasvatussüsteeme tehisintellekti toel. Farm Advisor AI aitab polyhouse'is kultuuri valikul, kliima- ja õhuniiskuse juhtimisel, tilkkastmise ja fertigatsiooni ajakavadel, integreeritud taimekaitsel ning polyhouse'i ja kiletunnelite projektide ROI planeerimisel.",
+    "keywords": "kasvuhoonekasvatus, polyhouse, kasvuhooned, kaitstud kasvatus, kiletunnel",
+    "topics": [
+      "Polyhouse'i konstruktsioon ja kattematerjali valik",
+      "Kultuuri valik kaitstud kasvatuseks (tomat, paprika, kurk, lehtsalat, eksootilised köögiviljad, lõikelilled)",
+      "Kliima juhtimine: temperatuur, õhuniiskus, ventilatsioon, varjuvõrgud",
+      "Tilkkastmise ja fertigatsiooni ajakavad",
+      "Integreeritud taimekaitse polyhouse'is",
+      "Saagikus, kulud, toetused ja ROI polyhouse-projektidel"
+    ]
   },
   "cropRecommendation": {
     "title": "Taimekasvatussoovitused",

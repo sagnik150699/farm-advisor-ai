@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | AI Maatalousneuvoja Useilla Kielillä",
-    "description": "Hanki tekoälyyn perustuvia viljelykasvisuosituksia, tuholaisten ja tautien tunnistusta, reaaliaikaisia markkinahintoja ja paikallisia sääraportteja auttaaksesi viljelijöitä tekemään tietoon perustuvia päätöksiä — saatavilla 18 kielellä.",
-    "keywords": "maatalousneuvoja, tekoälymaatalous, viljelykasvisuositus, tuholaisten tunnistus, monikielinen maatalous, maataloussovellus, viljelyassistentti",
+    "description": "Hanki tekoälyyn perustuvia viljelykasvisuosituksia, tuholaisten ja tautien tunnistusta, reaaliaikaisia markkinahintoja, paikallisia sääraportteja sekä neuvontaa polyhouse-viljelyyn (kasvihuone) ja suojattuun viljelyyn — saatavilla 18 kielellä.",
+    "keywords": "maatalousneuvoja, tekoälymaatalous, viljelykasvisuositus, tuholaisten tunnistus, monikielinen maatalous, maataloussovellus, viljelyassistentti, kasvihuoneviljely, polyhouse, kasvihuoneet, suojattu viljely, tunnelikasvihuone",
     "og": {
       "title": "Farm Advisor AI | AI Maatalousneuvoja",
-      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin ja sääraportteihin."
+      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin, sääraportteihin ja polyhouse-viljelyyn (kasvihuone)."
     },
     "twitter": {
       "title": "Farm Advisor AI | AI Maatalousneuvoja",
-      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin ja sääraportteihin."
+      "description": "Tekoälypohjainen viljelyassistentti viljelykasvisuosituksiin, tuholaisten tunnistukseen, markkinahintoihin, sääraportteihin ja polyhouse-viljelyyn (kasvihuone)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Polyhouse-viljely (kasvihuone) – opas",
+    "description": "Suunnittele, rakenna ja pyöritä suojattua viljelyä tekoälyn avulla. Farm Advisor AI auttaa polyhouse-viljelyn lajikevalinnassa, ilmaston- ja kosteuden hallinnassa, tippukastelu- ja lannoitusaikatauluissa, integroidussa kasvinsuojelussa sekä ROI-suunnittelussa kasvihuone- ja tunnelikasvihuoneprojekteille.",
+    "keywords": "kasvihuoneviljely, polyhouse, kasvihuoneet, suojattu viljely, tunnelikasvihuone",
+    "topics": [
+      "Polyhouse-rakenne ja kateaineen valinta",
+      "Lajikevalinta suojattuun viljelyyn (tomaatti, paprika, kurkku, lehtisalaatit, eksoottiset vihannekset, kukat)",
+      "Ilmastonhallinta: lämpötila, kosteus, tuuletus, varjostusverkot",
+      "Tippukastelun ja lannoitteenannon aikataulutus",
+      "Integroitu kasvinsuojelu polyhouse-viljelyssä",
+      "Sato, kustannukset, tuet ja ROI polyhouse-projekteissa"
+    ]
   },
   "cropRecommendation": {
     "title": "Viljelykasvisuositukset",

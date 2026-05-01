@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Consultant Agricol AI în Mai Multe Limbi",
-    "description": "Obțineți recomandări de culturi bazate pe AI, identificarea dăunătorilor și bolilor, prețuri de piață în timp real și rapoarte meteo localizate pentru a ajuta fermierii să ia decizii informate — disponibil în 18 limbi.",
-    "keywords": "consultant agricol, agricultură AI, recomandare culturi, identificare dăunători, agricultură multilingvă, aplicație agricultură, asistent agricol",
+    "description": "Obțineți recomandări de culturi bazate pe AI, identificarea dăunătorilor și bolilor, prețuri de piață în timp real, rapoarte meteo localizate și îndrumare pentru cultivarea în polyhouse (sere) și cultură protejată — disponibil în 18 limbi.",
+    "keywords": "consultant agricol, agricultură AI, recomandare culturi, identificare dăunători, agricultură multilingvă, aplicație agricultură, asistent agricol, cultivare în sere, polyhouse, agricultură în sere, cultură protejată, sere tunel",
     "og": {
       "title": "Farm Advisor AI | Consultant Agricol AI",
-      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață și rapoarte meteo."
+      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață, rapoarte meteo și cultivare în polyhouse (sere)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Consultant Agricol AI",
-      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață și rapoarte meteo."
+      "description": "Asistent agricol bazat pe AI pentru recomandări de culturi, identificare dăunători, prețuri de piață, rapoarte meteo și cultivare în polyhouse (sere)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Cultivare în polyhouse (sere) – ghid",
+    "description": "Planifică, construiește și operează sisteme de cultură protejată cu ajutorul AI. Farm Advisor AI te ajută cu alegerea culturilor în polyhouse, controlul climei și umidității, programele de fertirigare prin picurare, managementul integrat al dăunătorilor și planificarea ROI pentru proiecte de sere și tuneluri.",
+    "keywords": "cultivare în sere, polyhouse, agricultură în sere, cultură protejată, sere tunel",
+    "topics": [
+      "Construcția polyhouse și alegerea materialului de acoperire",
+      "Alegerea culturilor pentru cultură protejată (tomate, ardei, castravete, frunzoase, legume exotice, flori)",
+      "Controlul climei: temperatură, umiditate, ventilație, plase de umbrire",
+      "Programarea irigării prin picurare și a fertirigării",
+      "Management integrat al dăunătorilor și bolilor în polyhouse",
+      "Producție, costuri, subvenții și ROI pentru proiectele polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Recomandări de Culturi",

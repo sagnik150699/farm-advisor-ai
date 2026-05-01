@@ -24,16 +24,29 @@
   },
   "seo": {
     "title": "Farm Advisor AI | Doradca Rolniczy AI w Wielu Językach",
-    "description": "Otrzymuj rekomendacje upraw oparte na AI, identyfikację szkodników i chorób, ceny rynkowe w czasie rzeczywistym i lokalne prognozy pogody, aby pomóc rolnikom podejmować świadome decyzje — dostępne w 18 językach.",
-    "keywords": "doradca rolniczy, rolnictwo AI, rekomendacje upraw, identyfikacja szkodników, wielojęzyczne rolnictwo, aplikacja rolnicza, asystent rolniczy",
+    "description": "Otrzymuj rekomendacje upraw oparte na AI, identyfikację szkodników i chorób, ceny rynkowe w czasie rzeczywistym, lokalne prognozy pogody oraz wskazówki dotyczące upraw w polyhouse (tunele foliowe / szklarnie) i upraw pod osłonami — dostępne w 18 językach.",
+    "keywords": "doradca rolniczy, rolnictwo AI, rekomendacje upraw, identyfikacja szkodników, wielojęzyczne rolnictwo, aplikacja rolnicza, asystent rolniczy, uprawa w tunelach foliowych, polyhouse, szklarnie, uprawa pod osłonami, uprawa szklarniowa",
     "og": {
       "title": "Farm Advisor AI | Doradca Rolniczy AI",
-      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych i prognoz pogody."
+      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych, prognoz pogody i upraw w polyhouse (szklarnie / tunele foliowe)."
     },
     "twitter": {
       "title": "Farm Advisor AI | Doradca Rolniczy AI",
-      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych i prognoz pogody."
+      "description": "Asystent rolniczy oparty na AI do rekomendacji upraw, identyfikacji szkodników, cen rynkowych, prognoz pogody i upraw w polyhouse (szklarnie / tunele foliowe)."
     }
+  },
+  "polyHouseFarming": {
+    "title": "Uprawa w polyhouse (tunele foliowe / szklarnie)",
+    "description": "Planuj, buduj i prowadź uprawy pod osłonami przy wsparciu AI. Farm Advisor AI pomaga w doborze roślin do polyhouse, sterowaniu klimatem i wilgotnością, harmonogramach nawadniania kropelkowego i fertygacji, integrowanej ochronie roślin oraz w planowaniu zwrotu z inwestycji w tunele foliowe i szklarnie.",
+    "keywords": "uprawa w tunelach foliowych, polyhouse, szklarnie, uprawa pod osłonami, uprawa szklarniowa",
+    "topics": [
+      "Konstrukcja polyhouse i wybór folii pokryciowej",
+      "Dobór roślin do upraw pod osłonami (pomidor, papryka, ogórek, sałaty, warzywa egzotyczne, kwiaty)",
+      "Sterowanie klimatem: temperatura, wilgotność, wentylacja, siatki cieniujące",
+      "Harmonogram nawadniania kropelkowego i fertygacji",
+      "Integrowana ochrona przed szkodnikami i chorobami w polyhouse",
+      "Plon, koszty, dotacje i ROI projektów polyhouse"
+    ]
   },
   "cropRecommendation": {
     "title": "Rekomendacje Upraw",
