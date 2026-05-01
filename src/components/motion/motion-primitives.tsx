@@ -385,8 +385,14 @@ export function MotionTextReveal({
     return <span className={className}>{text}</span>;
   }
 
+  // Key on `text` so a language switch remounts the cascade and the
+  // viewport-once animation re-runs cleanly. Without this, the inner
+  // word/char spans get new keys (because they're keyed by their content)
+  // and remount in `hidden` state while the parent's `whileInView` has
+  // already fired, leaving the new translation invisible.
   return (
     <motion.span
+      key={text}
       className={className}
       initial="hidden"
       whileInView="visible"
