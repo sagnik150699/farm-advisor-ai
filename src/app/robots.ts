@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/site';
+import { LLMS_FULL_TXT_PATH, LLMS_TXT_PATH, SITE_URL } from '@/lib/site';
 
 const DISALLOWED_PATHS = [
   '/api/',
@@ -8,22 +8,30 @@ const DISALLOWED_PATHS = [
   '/admin/',
 ];
 
+const ALLOWED_PATHS = [
+  '/',
+  '/robots.txt',
+  '/sitemap.xml',
+  LLMS_TXT_PATH,
+  LLMS_FULL_TXT_PATH,
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: 'Googlebot',
-        allow: '/',
+        allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: 'Bingbot',
-        allow: '/',
+        allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
       },
     ],

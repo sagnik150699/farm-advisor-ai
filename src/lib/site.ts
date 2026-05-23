@@ -3,3 +3,7 @@ export const SITE_URL = 'https://farmadvisorai.codingliquids.com';
 export const CONTACT_URL = 'https://sagnikbhattacharya.com/contact';
 export const COMMERCIAL_LICENSE_PATH = '/commercial-license';
 export const COMMERCIAL_LICENSE_URL = `${SITE_URL}${COMMERCIAL_LICENSE_PATH}`;
+export const LLMS_TXT_PATH = '/llms.txt';
+export const LLMS_TXT_URL = `${SITE_URL}${LLMS_TXT_PATH}`;
+export const LLMS_FULL_TXT_PATH = '/llms-full.txt';
+export const LLMS_FULL_TXT_URL = `${SITE_URL}${LLMS_FULL_TXT_PATH}`;

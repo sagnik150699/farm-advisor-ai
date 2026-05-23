@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Building2, Leaf, Languages, LineChart, ScanSearch, Sprout } from "lucide-react";
@@ -33,7 +34,7 @@ const navItemVariants = {
 };
 
 export function Header() {
-  const { t, setLanguage, language } = useI18n();
+  const { t, language } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
   const copy = homeHeadlines[language] ?? homeHeadlines.en;
@@ -53,9 +54,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLanguageChange = (nextLanguage: typeof language) => {
-    setLanguage(nextLanguage);
-
+  const handleLanguageClick = (nextLanguage: typeof language) => {
     if (nextLanguage !== language) {
       void trackAnalyticsEvent('language_changed', {
         language: nextLanguage,
@@ -145,13 +144,19 @@ export function Header() {
                 {languages.map((lang) => (
                   <DropdownMenuItem
                     key={lang.value}
-                    onSelect={() => handleLanguageChange(lang.value)}
+                    asChild
                     className={cn(
                       "transition-colors",
                       lang.value === language ? "bg-accent" : ""
                     )}
                   >
-                    {t(lang.labelKey)}
+                    <Link
+                      href={getLocalizedHref('/', lang.value)}
+                      hrefLang={lang.value}
+                      onClick={() => handleLanguageClick(lang.value)}
+                    >
+                      {t(lang.labelKey)}
+                    </Link>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>

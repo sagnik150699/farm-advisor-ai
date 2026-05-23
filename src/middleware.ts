@@ -6,10 +6,43 @@ const SUPPORTED_LANGUAGES = [
   'nl', 'da', 'sv', 'ro', 'bg', 'ca', 'fi', 'ga', 'et', 'hu',
 ];
 
+const DEFAULT_LANGUAGE = 'en';
+
+function getPathLanguage(pathname: string) {
+  const firstSegment = pathname.split('/').filter(Boolean)[0];
+  return firstSegment && SUPPORTED_LANGUAGES.includes(firstSegment)
+    ? firstSegment
+    : null;
+}
+
 export function middleware(request: NextRequest) {
-  const lang = request.nextUrl.searchParams.get('lang');
-  const validLang =
-    lang && SUPPORTED_LANGUAGES.includes(lang) ? lang : 'en';
+  const { nextUrl } = request;
+  const langParam = nextUrl.searchParams.get('lang');
+  const pathLang = getPathLanguage(nextUrl.pathname);
+
+  if (pathLang === DEFAULT_LANGUAGE) {
+    const redirectUrl = nextUrl.clone();
+    redirectUrl.pathname =
+      nextUrl.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    return NextResponse.redirect(redirectUrl, 308);
+  }
+
+  if (langParam) {
+    const redirectUrl = nextUrl.clone();
+    redirectUrl.searchParams.delete('lang');
+
+    if (
+      SUPPORTED_LANGUAGES.includes(langParam) &&
+      langParam !== DEFAULT_LANGUAGE &&
+      nextUrl.pathname === '/'
+    ) {
+      redirectUrl.pathname = `/${langParam}`;
+    }
+
+    return NextResponse.redirect(redirectUrl, 308);
+  }
+
+  const validLang = pathLang ?? DEFAULT_LANGUAGE;
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-lang', validLang);

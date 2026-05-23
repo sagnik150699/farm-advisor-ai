@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useI18n } from '@/context/i18n-provider';
+import { languages } from '@/lib/i18n';
 import { MotionReveal } from '@/components/motion/motion-primitives';
 import { getLocalizedHref } from '@/lib/localized-href';
 
@@ -37,6 +38,23 @@ export function Footer() {
             </Link>
           </p>
         </div>
+
+        <nav
+          aria-label="Language versions"
+          className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs text-muted-foreground"
+        >
+          {languages.map((lang) => (
+            <Link
+              key={lang.value}
+              href={getLocalizedHref('/', lang.value)}
+              hrefLang={lang.value}
+              aria-current={lang.value === language ? 'page' : undefined}
+              className="font-medium transition-colors hover:text-primary hover:underline underline-offset-4"
+            >
+              {t(lang.labelKey)}
+            </Link>
+          ))}
+        </nav>
       </MotionReveal>
     </footer>
   );

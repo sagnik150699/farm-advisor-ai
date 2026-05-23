@@ -4,10 +4,10 @@ import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { homeHeadlines } from '@/locales/home-headlines';
 import { translations, languages, type Language } from '@/lib/i18n';
-import { getLocalizedHref } from '@/lib/localized-href';
+import { getLanguageUrl, getLocalizedHref } from '@/lib/localized-href';
 import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 
-const LANGUAGE_CODES = languages.map((language) => language.value);
+export const LANGUAGE_CODES = languages.map((language) => language.value);
 
 const LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
@@ -30,20 +30,13 @@ const LOCALE_MAP: Record<string, string> = {
   hu: 'hu_HU',
 };
 
-function getActiveLanguage(langParam?: string): Language {
+export function getActiveLanguage(langParam?: string): Language {
   return langParam && (LANGUAGE_CODES as readonly string[]).includes(langParam)
     ? (langParam as Language)
     : 'en';
 }
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}): Promise<Metadata> {
-  const { lang: langParam } = await searchParams;
-  const lang = getActiveLanguage(langParam);
-
+export function generateHomeMetadata(lang: Language): Metadata {
   const translate = (key: string): string => {
     const keys = key.split('.');
     let result: any = translations[lang as keyof typeof translations];
@@ -66,7 +59,7 @@ export async function generateMetadata({
   };
 
   const locale = LOCALE_MAP[lang] || `${lang}_${lang.toUpperCase()}`;
-  const canonicalUrl = lang === 'en' ? SITE_URL : `${SITE_URL}/?lang=${lang}`;
+  const canonicalUrl = getLanguageUrl(lang);
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -91,10 +84,7 @@ export async function generateMetadata({
       canonical: canonicalUrl,
       languages: {
         ...Object.fromEntries(
-          LANGUAGE_CODES.map((code) => [
-            code,
-            code === 'en' ? SITE_URL : `${SITE_URL}/?lang=${code}`,
-          ])
+          LANGUAGE_CODES.map((code) => [code, getLanguageUrl(code)])
         ),
         'x-default': SITE_URL,
       },
@@ -136,6 +126,16 @@ export async function generateMetadata({
   };
 }
 
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}): Promise<Metadata> {
+  const { lang: langParam } = await searchParams;
+  const lang = getActiveLanguage(langParam);
+  return generateHomeMetadata(lang);
+}
+
 function t(lang: string, key: string): string {
   const keys = key.split('.');
   let result: any = translations[lang as keyof typeof translations];
@@ -173,7 +173,7 @@ function tList(lang: string, key: string): string[] {
 function JsonLd({ lang }: { lang: string }) {
   const title = t(lang, 'seo.title') || t(lang, 'title') || 'Farm Advisor AI';
   const description = t(lang, 'seo.description') || '';
-  const canonicalUrl = lang === 'en' ? SITE_URL : `${SITE_URL}/?lang=${lang}`;
+  const canonicalUrl = getLanguageUrl(getActiveLanguage(lang));
 
   const polyHouseTitle =
     t(lang, 'polyHouseFarming.title') || t('en', 'polyHouseFarming.title');
@@ -470,14 +470,7 @@ function SearchOverview({ lang }: { lang: Language }) {
   );
 }
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}) {
-  const { lang: langParam } = await searchParams;
-  const lang = getActiveLanguage(langParam);
-
+export function HomePage({ lang }: { lang: Language }) {
   return (
     <>
       <JsonLd lang={lang} />
@@ -487,4 +480,15 @@ export default async function Home({
       <SearchOverview lang={lang} />
     </>
   );
+}
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const { lang: langParam } = await searchParams;
+  const lang = getActiveLanguage(langParam);
+
+  return <HomePage lang={lang} />;
 }

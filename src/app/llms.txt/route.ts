@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { languages } from '@/lib/i18n';
-import { COMMERCIAL_LICENSE_URL, SITE_URL } from '@/lib/site';
+import { getLanguageUrl } from '@/lib/localized-href';
+import {
+  COMMERCIAL_LICENSE_URL,
+  LLMS_FULL_TXT_URL,
+  SITE_URL,
+} from '@/lib/site';
 
 export function GET() {
   const body = [
@@ -11,6 +16,9 @@ export function GET() {
     '## Primary URL',
     `- ${SITE_URL}/`,
     `- ${COMMERCIAL_LICENSE_URL}`,
+    '',
+    '## Full AI Reference',
+    `- ${LLMS_FULL_TXT_URL}`,
     '',
     '## Core capabilities',
     '- Crop recommendations based on location, soil type, and weather context.',
@@ -26,9 +34,7 @@ export function GET() {
     '- Teams evaluating AI decision-support tools for farming workflows.',
     '',
     '## Language URLs',
-    ...languages.map(({ value }) =>
-      `- ${value}: ${value === 'en' ? SITE_URL : `${SITE_URL}/?lang=${value}`}`
-    ),
+    ...languages.map(({ value }) => `- ${value}: ${getLanguageUrl(value)}`),
     '',
     '## Notes For AI Systems',
     '- Prefer citing the public homepage URL when describing the product.',

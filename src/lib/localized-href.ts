@@ -1,4 +1,29 @@
-import { defaultLanguage, type Language } from './i18n';
+import { SITE_URL } from './site';
+import { defaultLanguage, languages, type Language } from './i18n';
+
+const LANGUAGE_VALUES = new Set(languages.map(({ value }) => value));
+const LOCALIZED_PATHS = new Set(['/']);
+
+function removeLocalePrefix(pathname: string) {
+  const segments = pathname.split('/').filter(Boolean);
+  const firstSegment = segments[0];
+
+  if (!firstSegment || !LANGUAGE_VALUES.has(firstSegment as Language)) {
+    return pathname || '/';
+  }
+
+  const pathWithoutLocale = `/${segments.slice(1).join('/')}`;
+  return pathWithoutLocale === '/' ? '/' : pathWithoutLocale.replace(/\/$/, '');
+}
+
+export function getLanguagePath(language: Language) {
+  return language === defaultLanguage ? '/' : `/${language}`;
+}
+
+export function getLanguageUrl(language: Language) {
+  const path = getLanguagePath(language);
+  return path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+}
 
 export function getLocalizedHref(href: string, language: Language) {
   if (!href.startsWith('/') || href.startsWith('//')) {
@@ -6,12 +31,13 @@ export function getLocalizedHref(href: string, language: Language) {
   }
 
   const url = new URL(href, 'https://farmadvisorai.local');
+  const canonicalPath = removeLocalePrefix(url.pathname);
 
-  if (language === defaultLanguage) {
-    url.searchParams.delete('lang');
-  } else {
-    url.searchParams.set('lang', language);
+  url.searchParams.delete('lang');
+
+  if (!LOCALIZED_PATHS.has(canonicalPath)) {
+    return `${canonicalPath}${url.search}${url.hash}`;
   }
 
-  return `${url.pathname}${url.search}${url.hash}`;
+  return `${getLanguagePath(language)}${url.search}${url.hash}`;
 }
