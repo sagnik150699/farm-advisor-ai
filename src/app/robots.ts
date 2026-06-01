@@ -16,6 +16,14 @@ const ALLOWED_PATHS = [
   LLMS_FULL_TXT_PATH,
 ];
 
+const AI_SEARCH_USER_AGENTS = [
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'PerplexityBot',
+  'Claude-SearchBot',
+  'Claude-User',
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -31,6 +39,11 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: 'Bingbot',
+        allow: ALLOWED_PATHS,
+        disallow: DISALLOWED_PATHS,
+      },
+      {
+        userAgent: AI_SEARCH_USER_AGENTS,
         allow: ALLOWED_PATHS,
         disallow: DISALLOWED_PATHS,
       },

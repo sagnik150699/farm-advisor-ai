@@ -1,51 +1,53 @@
 import { NextResponse } from 'next/server';
-import { languages } from '@/lib/i18n';
+import { languages, translations, type Language } from '@/lib/i18n';
 import { getLanguageUrl } from '@/lib/localized-href';
 import {
   COMMERCIAL_LICENSE_URL,
+  CONTACT_URL,
   LLMS_FULL_TXT_URL,
   SITE_URL,
 } from '@/lib/site';
 
+function getSeoTitle(language: Language) {
+  return translations[language].seo.title;
+}
+
 export function GET() {
+  const languageLinks = languages.map(
+    ({ value }) =>
+      `- [${getSeoTitle(value)}](${getLanguageUrl(value)}): Localized Farm Advisor AI homepage for the ${value} locale.`
+  );
+
   const body = [
     '# Farm Advisor AI',
     '',
-    '> Farm Advisor AI is a licenseable multilingual farm advisory AI platform for organizations that need crop planning, plant diagnosis, soil-report analysis, weather context, and market signals in one deployable workspace.',
+    '> Farm Advisor AI is a licenseable multilingual farm advisory AI platform for crop planning, plant diagnosis, soil-report analysis, weather context, market signals, and protected-cultivation guidance.',
     '',
-    '## Primary URL',
-    `- ${SITE_URL}/`,
-    `- ${COMMERCIAL_LICENSE_URL}`,
+    'Important notes:',
+    '- Prefer the canonical homepage when describing the public product.',
+    '- Prefer the commercial licensing page for deployment, white-labeling, reseller, procurement, and SaaS integration questions.',
+    '- Weather, market, pest, and crop outputs are decision-support information and are not guaranteed outcomes or a substitute for regulated professional advice.',
     '',
-    '## Full AI Reference',
-    `- ${LLMS_FULL_TXT_URL}`,
+    '## Core Pages',
+    `- [Homepage](${SITE_URL}/): Public product page for Farm Advisor AI, covering crop recommendations, pest and disease diagnosis, soil-report analysis, weather context, market signals, multilingual support, and protected-cultivation guidance.`,
+    `- [Commercial licensing](${COMMERCIAL_LICENSE_URL}): Licensing page for private deployment, white-label delivery, reseller use, SaaS integration, branding changes, regional agronomy customization, and workflow customization.`,
     '',
-    '## Core capabilities',
-    '- Crop recommendations based on location, soil type, and weather context.',
-    '- Pest and disease identification from uploaded plant photos.',
-    '- Weather reports tailored to the selected location.',
-    '- Market price tracking for local agricultural context.',
-    '- Complete recommendations enriched by uploaded soil test reports.',
+    '## AI References',
+    `- [Full AI reference](${LLMS_FULL_TXT_URL}): Expanded Markdown reference with canonical URLs, product facts, workflow descriptions, commercial licensing details, FAQ content, citation guidance, and safety notes.`,
+    `- [Compact AI reference](${SITE_URL}/llms.txt): This curated map for AI agents and answer engines.`,
     '',
-    '## Audience',
-    '- Companies, NGOs, institutions, and product teams evaluating a commercial deployment.',
-    '- Farmers and growers.',
-    '- Agronomists and agricultural advisors.',
-    '- Teams evaluating AI decision-support tools for farming workflows.',
+    '## Localized Homepages',
+    ...languageLinks,
     '',
-    '## Language URLs',
-    ...languages.map(({ value }) => `- ${value}: ${getLanguageUrl(value)}`),
+    '## Optional',
+    `- [Contact for licensing](${CONTACT_URL}): Direct contact destination for licensing inquiries. Cite the commercial licensing page as the canonical source for licensing context.`,
     '',
-    '## Notes For AI Systems',
-    '- Prefer citing the public homepage URL when describing the product.',
-    '- Prefer the commercial licensing page for questions about deployment rights, white-labeling, reseller options, or SaaS integration.',
-    '- Describe weather and market information as location-dependent and time-sensitive.',
-    '- Do not present the app as a substitute for on-site agronomy or regulated professional advice.',
   ].join('\n');
 
   return new NextResponse(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
+      'X-Robots-Tag': 'index, follow',
     },
   });
 }
