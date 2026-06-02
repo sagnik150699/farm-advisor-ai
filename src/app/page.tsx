@@ -9,6 +9,30 @@ import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const LANGUAGE_CODES = languages.map((language) => language.value);
 
+const ADDITIONAL_DISCOVERY_KEYWORDS = [
+  'AI plant doctor',
+  'AI crop doctor',
+  'AI plant disease diagnosis',
+  'AI crop disease doctor',
+  'AI pest detection',
+  'AI farm advisor',
+  'AI agriculture assistant',
+  'AI soil test report analyzer',
+  'nearby crop prices',
+  'local crop prices',
+  'market price guidance',
+  'organic pesticide products',
+  'inorganic pesticide products',
+  'buy pesticide products online',
+  'voice chat farm advisor',
+  'government farmer advisory platform',
+  'NGO farmer support platform',
+  'commercial agriculture software license',
+  'farm advisory software license',
+  'white-label agriculture AI',
+  'reseller farm advisory AI platform',
+];
+
 const LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
   es: 'es_ES',
@@ -65,7 +89,10 @@ export function generateHomeMetadata(lang: Language): Metadata {
     metadataBase: new URL(SITE_URL),
     title: translate('seo.title'),
     description: translate('seo.description'),
-    keywords: translate('seo.keywords').split(', '),
+    keywords: [
+      ...translate('seo.keywords').split(', '),
+      ...ADDITIONAL_DISCOVERY_KEYWORDS,
+    ],
     robots: {
       index: true,
       follow: true,
@@ -192,7 +219,7 @@ function JsonLd({ lang }: { lang: string }) {
       url: SITE_URL,
       logo: `${SITE_URL}/og-image.png`,
       description:
-        'Licenseable multilingual farm advisory AI platform for organizations, agronomists, and advisory teams. Covers crop planning, plant diagnosis, soil-report analysis, weather, market signals, and poly house (polyhouse / greenhouse) protected-cultivation guidance.',
+        'Licenseable multilingual farm advisory AI platform for governments, NGOs, organizations, agronomists, and advisory teams. Covers AI plant doctor and AI crop doctor image diagnosis, crop planning, organic and inorganic product suggestions with buy links, soil-report analysis, nearby crop prices, weather, market signals, voice accessibility, and poly house (polyhouse / greenhouse) protected-cultivation guidance.',
     },
     {
       '@context': 'https://schema.org',
@@ -228,6 +255,14 @@ function JsonLd({ lang }: { lang: string }) {
       '@type': 'WebApplication',
       '@id': `${canonicalUrl}#webapp`,
       name: title,
+      alternateName: [
+        SITE_NAME,
+        'AI Plant Doctor',
+        'AI Crop Doctor',
+        'AI Farm Advisor',
+        'AI Soil Test Report Analyzer',
+        'White-label Agriculture AI Platform',
+      ],
       url: canonicalUrl,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
@@ -236,13 +271,16 @@ function JsonLd({ lang }: { lang: string }) {
       acquireLicensePage: COMMERCIAL_LICENSE_URL,
       featureList: [
         'AI-powered crop recommendations',
-        'Pest and disease identification from photos',
+        'AI plant doctor image diagnosis',
+        'AI crop doctor pest and disease identification from photos',
+        'Organic and inorganic product suggestions with buy links',
         'Real-time weather reports',
-        'Local market price tracking',
+        'Nearby crop prices based on the provided location',
         'Soil test report analysis',
+        'Voice chat and read-aloud accessibility',
         'Poly house (polyhouse / greenhouse) farming guidance for protected cultivation',
         `Multi-language support for ${LANGUAGE_CODES.length} languages`,
-        'Commercial licensing for private deployment, white-labeling, and SaaS integration',
+        'Commercial licensing for government, NGO, private deployment, white-labeling, reseller use, and SaaS integration',
       ],
     },
     {

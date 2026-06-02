@@ -52,7 +52,7 @@ const faqItems = [
   {
     question: 'Which workflows are included in the platform?',
     answer:
-      'The platform combines crop recommendations, plant pest and disease diagnosis, soil-report-based recommendations, weather context, market signals, and multilingual user experiences in one workspace.',
+      'The platform combines AI crop recommendations, AI plant doctor and AI crop doctor pest or disease diagnosis from images, organic and inorganic product suggestions with buy links, soil-report-based recommendations, nearby crop prices, weather context, voice chat/read-aloud accessibility, and multilingual user experiences in one workspace.',
   },
   {
     question: 'Can the system be tuned for a region, crop portfolio, or advisory workflow?',
@@ -71,7 +71,7 @@ const licensingOptions = [
     icon: Building2,
     title: 'Single-organization deployment',
     description:
-      'Run the platform for one company, advisory team, NGO, or institutional program.',
+      'Run the platform for one company, government farmer-support program, advisory team, NGO, cooperative, or institutional rollout.',
   },
   {
     icon: Globe2,
@@ -98,7 +98,7 @@ const deploymentSignals = [
     icon: BadgeCheck,
     title: 'Multilingual advisory coverage',
     description:
-      'The platform is already positioned around multilingual crop, diagnostic, soil, weather, and market workflows.',
+      'The platform is already positioned around multilingual AI crop guidance, AI plant doctor diagnosis, soil reports, nearby crop prices, weather, and buyable remedy-product workflows.',
   },
   {
     icon: Globe2,
@@ -111,14 +111,14 @@ const deploymentSignals = [
 export const metadata: Metadata = {
   title: `Commercial Licensing | ${SITE_NAME}`,
   description:
-    'License Farm Advisor AI for organization deployment, white-label delivery, or SaaS integration. Review included workflows, deployment fit, and commercial licensing FAQs.',
+    'License Farm Advisor AI for government, NGO, organization deployment, white-label delivery, reseller use, or SaaS integration. Review AI plant doctor, crop guidance, soil-report, nearby-price, and commercial licensing FAQs.',
   alternates: {
     canonical: COMMERCIAL_LICENSE_URL,
   },
   openGraph: {
     title: `Commercial Licensing | ${SITE_NAME}`,
     description:
-      'License Farm Advisor AI for organization deployment, white-label delivery, or SaaS integration.',
+      'License Farm Advisor AI for government, NGO, organization deployment, white-label delivery, reseller use, or SaaS integration.',
     url: COMMERCIAL_LICENSE_URL,
     siteName: SITE_NAME,
     images: [
@@ -135,7 +135,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Commercial Licensing | ${SITE_NAME}`,
     description:
-      'License Farm Advisor AI for organization deployment, white-label delivery, or SaaS integration.',
+      'License Farm Advisor AI for government, NGO, organization deployment, white-label delivery, reseller use, or SaaS integration.',
     images: [`${SITE_URL}/og-image.png`],
   },
 };
@@ -183,9 +183,11 @@ export default async function CommercialLicensePage({
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-foreground/75 sm:text-lg">
               Farm Advisor AI packages crop planning, plant diagnosis, soil-report
-              analysis, weather context, and market signals into one deployable
-              advisory workspace. This page is for companies, institutions, NGOs,
-              and product teams exploring a commercial license.
+              analysis, AI plant doctor image diagnosis, organic and inorganic
+              product suggestions with buy links, nearby crop prices, weather
+              context, and market signals into one deployable advisory workspace.
+              This page is for governments, companies, institutions, NGOs,
+              cooperatives, and product teams exploring a commercial license.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

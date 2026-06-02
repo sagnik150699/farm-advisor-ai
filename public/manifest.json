@@ -1,7 +1,7 @@
 {
   "name": "Farm Advisor AI",
   "short_name": "FarmAdvisor",
-  "description": "AI-powered agricultural advisor for crop recommendations, pest identification, weather reports, and market prices.",
+  "description": "AI-powered agricultural advisor with AI plant doctor diagnosis, crop recommendations, soil report analysis, nearby crop prices, buyable organic and inorganic product suggestions, weather reports, voice accessibility, and white-label licensing for governments, NGOs, and organizations.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
