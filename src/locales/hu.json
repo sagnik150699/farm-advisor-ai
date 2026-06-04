@@ -61,7 +61,14 @@
     "black": "Csernozjom (Fekete)",
     "redAndYellow": "Podzol (Vörös és Sárga)",
     "laterite": "Laterit",
-    "arid": "Aridiszol (Sivatagi)"
+    "arid": "Aridiszol (Sivatagi)",
+    "sandy": "Homokos",
+    "clay": "Agyagos",
+    "loamy": "Vályog (loam)",
+    "silt": "Iszapos",
+    "peaty": "Tőzeges",
+    "chalky": "Meszes",
+    "saline": "Szikes"
   },
   "weatherPatterns": {
     "label": "Időjárási minták",

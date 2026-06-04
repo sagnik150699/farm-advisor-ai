@@ -61,7 +61,14 @@
     "black": "Chernozem (Terra Nera)",
     "redAndYellow": "Podzol (Rosso e Giallo)",
     "laterite": "Laterite",
-    "arid": "Aridisol (Deserto)"
+    "arid": "Aridisol (Deserto)",
+    "sandy": "Sabbioso",
+    "clay": "Argilloso",
+    "loamy": "Franco (loam)",
+    "silt": "Limoso",
+    "peaty": "Torboso",
+    "chalky": "Calcareo",
+    "saline": "Salino"
   },
   "weatherPatterns": {
     "label": "Modelli Meteorologici",

@@ -16,7 +16,20 @@ const GuessSoilTypeInputSchema = z.object({
 });
 export type GuessSoilTypeInput = z.infer<typeof GuessSoilTypeInputSchema>;
 
-const SOIL_TYPES = ["Alluvial", "Black", "Red and Yellow", "Laterite", "Arid"] as const;
+const SOIL_TYPES = [
+  "Alluvial",
+  "Black",
+  "Red and Yellow",
+  "Laterite",
+  "Arid",
+  "Sandy",
+  "Clay",
+  "Loamy",
+  "Silt",
+  "Peaty",
+  "Chalky",
+  "Saline",
+] as const;
 
 const GuessSoilTypeOutputSchema = z.object({
   soilType: z.enum(SOIL_TYPES).describe('The guessed soil type for the location.'),
@@ -32,7 +45,7 @@ const prompt = ai.definePrompt({
   name: 'guessSoilTypePrompt',
   input: {schema: GuessSoilTypeInputSchema},
   output: {schema: GuessSoilTypeOutputSchema},
-  prompt: `You are an expert in Indian soil types. Given a location in India, guess the predominant soil type. If you are uncertain, make the best guess you can based on the available information.
+  prompt: `You are an expert soil scientist with global knowledge of soil types. Given a location anywhere in the world, guess the predominant soil type. If you are uncertain, make the best guess you can based on the available information.
 
 The soil type must be one of the following: ${SOIL_TYPES.join(', ')}.
 

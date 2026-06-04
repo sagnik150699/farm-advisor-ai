@@ -61,7 +61,14 @@
     "black": "Chernozem (Dubh)",
     "redAndYellow": "Podsol (Dearg agus Buí)",
     "laterite": "Laterite",
-    "arid": "Aridisol (Fásach)"
+    "arid": "Aridisol (Fásach)",
+    "sandy": "Gainmheach",
+    "clay": "Créúil (clay)",
+    "loamy": "Crélathaí (loam)",
+    "silt": "Sioltach",
+    "peaty": "Móinteach",
+    "chalky": "Cailceach",
+    "saline": "Salannach"
   },
   "weatherPatterns": {
     "label": "Patrúin Aimsire",

@@ -61,7 +61,14 @@
     "black": "Black (Chernozem)",
     "redAndYellow": "Red and Yellow (Podsol)",
     "laterite": "Laterite",
-    "arid": "Aridisol (Desert)"
+    "arid": "Aridisol (Desert)",
+    "sandy": "Sandy",
+    "clay": "Clay",
+    "loamy": "Loamy",
+    "silt": "Silt",
+    "peaty": "Peaty",
+    "chalky": "Chalky",
+    "saline": "Saline"
   },
   "weatherPatterns": {
     "label": "Weather Patterns",

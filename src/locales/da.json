@@ -61,7 +61,14 @@
     "black": "Sortjord (Chernozem)",
     "redAndYellow": "Rød og Gul (Podsol)",
     "laterite": "Laterit",
-    "arid": "Aridisol (Ørken)"
+    "arid": "Aridisol (Ørken)",
+    "sandy": "Sandet",
+    "clay": "Leret",
+    "loamy": "Muldet (loam)",
+    "silt": "Siltet",
+    "peaty": "Tørveholdig",
+    "chalky": "Kalkholdig",
+    "saline": "Salin"
   },
   "weatherPatterns": {
     "label": "Vejrmønstre",

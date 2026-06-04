@@ -61,7 +61,14 @@
     "black": "Mustmuld (Chernozem)",
     "redAndYellow": "Punane ja kollane (Podsol)",
     "laterite": "Lateriit",
-    "arid": "Ariidne (Kõrb)"
+    "arid": "Ariidne (Kõrb)",
+    "sandy": "Liivane",
+    "clay": "Savine",
+    "loamy": "Saviliiv (loam)",
+    "silt": "Tolmjas",
+    "peaty": "Turbane",
+    "chalky": "Lubjarikas",
+    "saline": "Soolane"
   },
   "weatherPatterns": {
     "label": "Ilmamustrid",

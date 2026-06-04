@@ -61,7 +61,14 @@
     "black": "Txernozem (Negre)",
     "redAndYellow": "Podzol (Vermell i Groc)",
     "laterite": "Laterita",
-    "arid": "Aridisòl (Desert)"
+    "arid": "Aridisòl (Desert)",
+    "sandy": "Sorrenc",
+    "clay": "Argilós",
+    "loamy": "Franc (loam)",
+    "silt": "Llimós",
+    "peaty": "Torbós",
+    "chalky": "Calcari",
+    "saline": "Salí"
   },
   "weatherPatterns": {
     "label": "Patrons Meteorològics",

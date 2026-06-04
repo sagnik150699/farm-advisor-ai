@@ -61,7 +61,14 @@
     "black": "Mustamulta (Chernozem)",
     "redAndYellow": "Puna- ja Keltamaa (Podsol)",
     "laterite": "Lateriitti",
-    "arid": "Aridisoli (Aavikko)"
+    "arid": "Aridisoli (Aavikko)",
+    "sandy": "Hiekkainen",
+    "clay": "Savinen",
+    "loamy": "Hietainen (loam)",
+    "silt": "Hiesuinen",
+    "peaty": "Turvemaa",
+    "chalky": "Kalkkipitoinen",
+    "saline": "Suolainen"
   },
   "weatherPatterns": {
     "label": "Säämallit",

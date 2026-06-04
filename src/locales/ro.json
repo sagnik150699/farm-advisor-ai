@@ -61,7 +61,14 @@
     "black": "Cernoziom (Negru)",
     "redAndYellow": "Podzol (Roșu și Galben)",
     "laterite": "Laterit",
-    "arid": "Aridisol (Deșert)"
+    "arid": "Aridisol (Deșert)",
+    "sandy": "Nisipos",
+    "clay": "Argilos",
+    "loamy": "Lutos (loam)",
+    "silt": "Prăfos",
+    "peaty": "Turbos",
+    "chalky": "Calcaros",
+    "saline": "Salin"
   },
   "weatherPatterns": {
     "label": "Modele Meteorologice",

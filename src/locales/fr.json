@@ -61,7 +61,14 @@
     "black": "Tchernozem (Sol Noir)",
     "redAndYellow": "Podzol (Rouge et Jaune)",
     "laterite": "Latérite",
-    "arid": "Aridisol (Désert)"
+    "arid": "Aridisol (Désert)",
+    "sandy": "Sableux",
+    "clay": "Argileux",
+    "loamy": "Franc (loam)",
+    "silt": "Silteux",
+    "peaty": "Tourbeux",
+    "chalky": "Calcaire",
+    "saline": "Salin"
   },
   "weatherPatterns": {
     "label": "Modèles Météorologiques",

@@ -61,7 +61,14 @@
     "black": "Czarnoziem",
     "redAndYellow": "Czerwone i żółte (Płowe)",
     "laterite": "Lateryt",
-    "arid": "Aridisol (Pustynna)"
+    "arid": "Aridisol (Pustynna)",
+    "sandy": "Piaszczysta",
+    "clay": "Ilasta (ił)",
+    "loamy": "Gliniasta (loam)",
+    "silt": "Pylasta",
+    "peaty": "Torfowa",
+    "chalky": "Wapienna",
+    "saline": "Zasolona"
   },
   "weatherPatterns": {
     "label": "Wzorce Pogodowe",

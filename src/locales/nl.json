@@ -61,7 +61,14 @@
     "black": "Zwarte aarde (Chernozem)",
     "redAndYellow": "Rode en Gele (Podzol)",
     "laterite": "Lateriet",
-    "arid": "Aridisol (Woestijn)"
+    "arid": "Aridisol (Woestijn)",
+    "sandy": "Zandig",
+    "clay": "Kleiïg",
+    "loamy": "Leemachtig (loam)",
+    "silt": "Siltig",
+    "peaty": "Veenachtig",
+    "chalky": "Kalkrijk",
+    "saline": "Zilt"
   },
   "weatherPatterns": {
     "label": "Weerpatronen",

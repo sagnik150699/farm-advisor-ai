@@ -560,6 +560,13 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                         <SelectItem value="Red and Yellow">{t('soilType.redAndYellow')}</SelectItem>
                         <SelectItem value="Laterite">{t('soilType.laterite')}</SelectItem>
                         <SelectItem value="Arid">{t('soilType.arid')}</SelectItem>
+                        <SelectItem value="Sandy">{t('soilType.sandy')}</SelectItem>
+                        <SelectItem value="Clay">{t('soilType.clay')}</SelectItem>
+                        <SelectItem value="Loamy">{t('soilType.loamy')}</SelectItem>
+                        <SelectItem value="Silt">{t('soilType.silt')}</SelectItem>
+                        <SelectItem value="Peaty">{t('soilType.peaty')}</SelectItem>
+                        <SelectItem value="Chalky">{t('soilType.chalky')}</SelectItem>
+                        <SelectItem value="Saline">{t('soilType.saline')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />

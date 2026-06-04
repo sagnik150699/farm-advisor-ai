@@ -61,7 +61,14 @@
     "black": "Schwarzerde (Tschernosem)",
     "redAndYellow": "Rot- und Gelbboden (Podsol)",
     "laterite": "Laterit",
-    "arid": "Aridisol (Wüstenboden)"
+    "arid": "Aridisol (Wüstenboden)",
+    "sandy": "Sandig",
+    "clay": "Tonig (Ton)",
+    "loamy": "Lehmig (Lehm)",
+    "silt": "Schluffig",
+    "peaty": "Moorig (Torf)",
+    "chalky": "Kalkhaltig",
+    "saline": "Salzhaltig"
   },
   "weatherPatterns": {
     "label": "Wettermuster",

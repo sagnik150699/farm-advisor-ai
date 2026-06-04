@@ -61,7 +61,14 @@
     "black": "Chernozem (Suelo Negro)",
     "redAndYellow": "Podsol (Rojo y Amarillo)",
     "laterite": "Laterita",
-    "arid": "Aridisol (Desierto)"
+    "arid": "Aridisol (Desierto)",
+    "sandy": "Arenoso",
+    "clay": "Arcilloso",
+    "loamy": "Franco (loam)",
+    "silt": "Limoso",
+    "peaty": "Turboso",
+    "chalky": "Calcáreo",
+    "saline": "Salino"
   },
   "weatherPatterns": {
     "label": "Patrones Climáticos",

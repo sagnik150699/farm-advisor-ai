@@ -2,7 +2,7 @@ import { SITE_URL } from './site';
 import { defaultLanguage, languages, type Language } from './i18n';
 
 const LANGUAGE_VALUES = new Set(languages.map(({ value }) => value));
-const LOCALIZED_PATHS = new Set(['/']);
+const LOCALIZED_PATHS = new Set(['/', '/commercial-license']);
 
 function removeLocalePrefix(pathname: string) {
   const segments = pathname.split('/').filter(Boolean);
@@ -39,5 +39,16 @@ export function getLocalizedHref(href: string, language: Language) {
     return `${canonicalPath}${url.search}${url.hash}`;
   }
 
-  return `${getLanguagePath(language)}${url.search}${url.hash}`;
+  const localizedPath =
+    language === defaultLanguage
+      ? canonicalPath
+      : canonicalPath === '/'
+        ? `/${language}`
+        : `/${language}${canonicalPath}`;
+
+  return `${localizedPath}${url.search}${url.hash}`;
+}
+
+export function getLocalizedUrl(href: string, language: Language) {
+  return `${SITE_URL}${getLocalizedHref(href, language)}`;
 }
