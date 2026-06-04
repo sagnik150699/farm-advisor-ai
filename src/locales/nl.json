@@ -1,4 +1,3 @@
-
 {
   "title": "Landbouwadviseur AI",
   "changeLanguage": "Taal wijzigen",
@@ -86,7 +85,8 @@
     "description": "We hebben een grondsoort voorgesteld op basis van uw locatie:"
   },
   "error": {
-    "title": "Fout"
+    "title": "Fout",
+    "description": "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
   },
   "geolocationError": {
     "title": "Geolocatiefout",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "Plaag- & Ziekte-ID",
     "description": "Upload een foto van een aangetaste plant voor een diagnose.",
-    "uploadPlaceholder": "Upload een afbeelding om te beginnen"
+    "uploadPlaceholder": "Upload een afbeelding om te beginnen",
+    "cropAlt": "Plantafbeelding om bij te snijden"
   },
   "chooseFile": "Kies Bestand",
   "noFileChosen": "Geen bestand gekozen",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Locatie Niet Ingesteld",
     "description": "Stel uw locatie in op de kaart hierboven voordat u een aanbeveling krijgt."
+  },
+  "footer": {
+    "rightsReserved": "Alle rechten voorbehouden.",
+    "orgPrompt": "Nodig voor jouw organisatie?",
+    "reviewLicensing": "Bekijk commerciële licenties"
   }
 }

@@ -1,4 +1,3 @@
-
 {
   "title": "Consulente Agricolo IA",
   "changeLanguage": "Cambia lingua",
@@ -86,7 +85,8 @@
     "description": "Abbiamo suggerito un tipo di terreno in base alla tua posizione:"
   },
   "error": {
-    "title": "Errore"
+    "title": "Errore",
+    "description": "Si è verificato un errore imprevisto. Riprova."
   },
   "geolocationError": {
     "title": "Errore di Geolocalizzazione",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "ID Parassiti e Malattie",
     "description": "Carica una foto di una pianta malata per ottenere una diagnosi.",
-    "uploadPlaceholder": "Carica un'immagine per iniziare"
+    "uploadPlaceholder": "Carica un'immagine per iniziare",
+    "cropAlt": "Immagine della pianta da ritagliare"
   },
   "chooseFile": "Scegli File",
   "noFileChosen": "Nessun file scelto",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Posizione non Impostata",
     "description": "Imposta la tua posizione nella scheda sopra prima di ottenere una raccomandazione."
+  },
+  "footer": {
+    "rightsReserved": "Tutti i diritti riservati.",
+    "orgPrompt": "Ti serve per la tua organizzazione?",
+    "reviewLicensing": "Scopri le licenze commerciali"
   }
 }

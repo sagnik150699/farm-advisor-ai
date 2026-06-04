@@ -1,4 +1,3 @@
-
 {
   "title": "Conseiller Agricole IA",
   "changeLanguage": "Changer de langue",
@@ -86,7 +85,8 @@
     "description": "Nous avons suggéré un type de sol en fonction de votre position :"
   },
   "error": {
-    "title": "Erreur"
+    "title": "Erreur",
+    "description": "Une erreur inattendue s’est produite. Veuillez réessayer."
   },
   "geolocationError": {
     "title": "Erreur de Géolocalisation",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "ID Ravageurs & Maladies",
     "description": "Téléchargez une photo d'une plante affectée pour obtenir un diagnostic.",
-    "uploadPlaceholder": "Téléchargez une image pour commencer"
+    "uploadPlaceholder": "Téléchargez une image pour commencer",
+    "cropAlt": "Image de la plante à recadrer"
   },
   "chooseFile": "Choisir un Fichier",
   "noFileChosen": "Aucun fichier choisi",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Lieu non Défini",
     "description": "Veuillez définir votre lieu dans la carte ci-dessus avant d'obtenir une recommandation."
+  },
+  "footer": {
+    "rightsReserved": "Tous droits réservés.",
+    "orgPrompt": "Vous en avez besoin pour votre organisation ?",
+    "reviewLicensing": "Voir les licences commerciales"
   }
 }

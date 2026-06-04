@@ -431,7 +431,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
       <CardContent>
         <div className="space-y-4">
             <div className="rounded-[1.5rem] border border-primary/10 bg-white/60 p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div className="flex min-w-0 flex-col gap-2 sm:min-w-[200px] sm:flex-1 sm:flex-row sm:items-center">
                   <Input
                     id="report-upload"

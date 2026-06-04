@@ -43,7 +43,7 @@ export function Header() {
     { href: '#recommendations', label: copy.recommendationsKicker, icon: Sprout },
     { href: '#diagnostics', label: copy.diagnosticsKicker, icon: ScanSearch },
     { href: '#insights', label: copy.insightsKicker, icon: LineChart },
-    { href: '/commercial-license', label: 'Organizations', icon: Building2 },
+    { href: '/commercial-license', label: copy.navOrganizations, icon: Building2 },
   ];
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export function Header() {
               animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
               transition={reduceMotion ? undefined : { delay: 0.5, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              18 Languages
+              {copy.languagesBadge}
             </motion.div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

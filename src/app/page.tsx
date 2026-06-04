@@ -438,14 +438,14 @@ function SearchOverview({ lang }: { lang: Language }) {
               {copy.description}
             </p>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              Organizations can{' '}
+              {copy.commercialPrompt}
               <Link
                 href={getLocalizedHref('/commercial-license', lang)}
                 className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
               >
-                review commercial licensing options
-              </Link>{' '}
-              for private deployment, white-label delivery, and SaaS integration.
+                {copy.commercialLink}
+              </Link>
+              .
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2 text-sm text-foreground/70">

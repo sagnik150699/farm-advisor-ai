@@ -1,4 +1,3 @@
-
 {
   "title": "Farm Advisor AI",
   "changeLanguage": "Change language",
@@ -86,7 +85,8 @@
     "description": "We've suggested a soil type based on your location:"
   },
   "error": {
-    "title": "Error"
+    "title": "Error",
+    "description": "An unexpected error occurred. Please try again."
   },
   "geolocationError": {
     "title": "Geolocation Error",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "Pest & Disease ID",
     "description": "Upload a photo of an affected plant to get a diagnosis.",
-    "uploadPlaceholder": "Upload an image to get started"
+    "uploadPlaceholder": "Upload an image to get started",
+    "cropAlt": "Plant image to crop"
   },
   "chooseFile": "Choose File",
   "noFileChosen": "No file chosen",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Location Not Set",
     "description": "Please set your location in the card above before getting a recommendation."
+  },
+  "footer": {
+    "rightsReserved": "All rights reserved.",
+    "orgPrompt": "Need this for your organization?",
+    "reviewLicensing": "Review commercial licensing"
   }
 }

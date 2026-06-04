@@ -1,4 +1,3 @@
-
 {
   "title": "Consultor Agrícola IA",
   "changeLanguage": "Mudar idioma",
@@ -86,7 +85,8 @@
     "description": "Sugerimos um tipo de solo com base na sua localização:"
   },
   "error": {
-    "title": "Erro"
+    "title": "Erro",
+    "description": "Ocorreu um erro inesperado. Tente novamente."
   },
   "geolocationError": {
     "title": "Erro de Geolocalização",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "ID de Pragas e Doenças",
     "description": "Envie uma foto de uma planta afetada para obter um diagnóstico.",
-    "uploadPlaceholder": "Envie uma imagem para começar"
+    "uploadPlaceholder": "Envie uma imagem para começar",
+    "cropAlt": "Imagem da planta para recortar"
   },
   "chooseFile": "Escolher Ficheiro",
   "noFileChosen": "Nenhum ficheiro escolhido",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Localização Não Definida",
     "description": "Por favor, defina a sua localização no cartão acima antes de obter uma recomendação."
+  },
+  "footer": {
+    "rightsReserved": "Todos os direitos reservados.",
+    "orgPrompt": "Precisa disto para a sua organização?",
+    "reviewLicensing": "Ver licenciamento comercial"
   }
 }

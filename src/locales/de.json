@@ -1,4 +1,3 @@
-
 {
   "title": "KI-Agrarberater",
   "changeLanguage": "Sprache ändern",
@@ -86,7 +85,8 @@
     "description": "Wir haben basierend auf Ihrem Standort einen Bodentyp vorgeschlagen:"
   },
   "error": {
-    "title": "Fehler"
+    "title": "Fehler",
+    "description": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
   },
   "geolocationError": {
     "title": "Geolocation-Fehler",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "Schädlings- & Krankheits-ID",
     "description": "Laden Sie ein Foto einer befallenen Pflanze hoch, um eine Diagnose zu erhalten.",
-    "uploadPlaceholder": "Laden Sie ein Bild hoch, um zu beginnen"
+    "uploadPlaceholder": "Laden Sie ein Bild hoch, um zu beginnen",
+    "cropAlt": "Pflanzenbild zum Zuschneiden"
   },
   "chooseFile": "Datei wählen",
   "noFileChosen": "Keine Datei ausgewählt",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Standort nicht festgelegt",
     "description": "Bitte legen Sie Ihren Standort in der obigen Karte fest, bevor Sie eine Empfehlung erhalten."
+  },
+  "footer": {
+    "rightsReserved": "Alle Rechte vorbehalten.",
+    "orgPrompt": "Brauchst du das für deine Organisation?",
+    "reviewLicensing": "Kommerzielle Lizenzierung ansehen"
   }
 }

@@ -55,30 +55,30 @@ export default function HomeClient() {
   });
 
   const location = form.watch('location');
-  const locationStatus = location.trim() || 'Set your location to unlock local weather and market intelligence.';
+  const locationStatus = location.trim() || copy.locationPrompt;
 
   const heroHighlights = [
     {
       icon: Sprout,
       title: copy.highlightCropStrategy,
-      description: 'Blend location, soil, and weather inputs into a sharper planting plan.',
+      description: copy.featureCropStrategyDesc,
     },
     {
       icon: ScanSearch,
       title: copy.highlightPlantDiagnosis,
-      description: 'Turn field photos into pest and disease guidance with remedy follow-up.',
+      description: copy.featurePlantDiagnosisDesc,
     },
     {
       icon: CloudSun,
       title: copy.highlightFieldSignals,
-      description: 'Watch weather and market context update around your location.',
+      description: copy.featureFieldSignalsDesc,
     },
   ];
 
   const quickStats = [
-    { value: '18', label: 'languages ready', motionClass: 'animate-float-slow' },
-    { value: '3', label: 'AI workflows unified', motionClass: 'animate-float-delayed' },
-    { value: '24/7', label: 'decision support', motionClass: 'animate-float-slower' },
+    { value: '18', label: copy.statLanguages, motionClass: 'animate-float-slow' },
+    { value: '3', label: copy.statWorkflows, motionClass: 'animate-float-delayed' },
+    { value: '24/7', label: copy.statSupport, motionClass: 'animate-float-slower' },
   ];
 
   const liveSignalCards = heroHighlights.map(({ title }, index) => ({
@@ -152,13 +152,13 @@ export default function HomeClient() {
                     </MotionRipple>
                   </div>
                   <p className="text-sm leading-6 text-foreground/72">
-                    Organizations evaluating a private deployment or white-label rollout can{' '}
+                    {copy.commercialPrompt}
                     <Link
                       href={commercialLicenseHref}
                       onClick={() => handleHeroClick('commercial')}
                       className="font-medium text-primary transition-colors hover:text-primary/80 hover:underline underline-offset-4"
                     >
-                      review commercial licensing
+                      {copy.commercialLink}
                     </Link>
                     .
                   </p>
@@ -200,7 +200,7 @@ export default function HomeClient() {
                         </div>
                         <div className="inline-flex items-center gap-2 self-start rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-xs font-medium text-primary">
                           <span className="status-dot" />
-                          {loading ? 'Working...' : 'Ready'}
+                          {loading ? copy.statusWorking : copy.statusReady}
                         </div>
                       </div>
 
@@ -208,7 +208,7 @@ export default function HomeClient() {
                         <MotionShimmer>
                           <div className="rounded-[1.5rem] border border-white/70 bg-white/80 p-4 shadow-[0_18px_40px_-30px_rgba(72,68,30,0.38)]">
                             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/60">
-                              Active location context
+                              {copy.activeLocationLabel}
                             </p>
                             <p className="mt-3 text-base font-medium leading-7 text-foreground/85 md:text-lg">
                               {locationStatus}
@@ -218,7 +218,7 @@ export default function HomeClient() {
 
                         <div className="rounded-[1.5rem] border border-primary/10 bg-primary/[0.07] p-4">
                           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/65">
-                            Live signals
+                            {copy.liveSignalsLabel}
                           </p>
                           <div className="mt-3 space-y-3">
                             {liveSignalCards.map((signal, index) => (
@@ -289,15 +289,9 @@ export default function HomeClient() {
                     {copy.whyTitle}
                   </p>
                   <div className="mt-4 space-y-4 text-sm leading-7 text-foreground/70">
-                    <p>
-                      Use crop planning when you need a fast strategic read on what fits your region.
-                    </p>
-                    <p>
-                      Add the soil report workflow when you want the recommendation to react to richer, document-backed field context.
-                    </p>
-                    <p>
-                      Weather and pricing panels below stay synced to the same location so every recommendation feels grounded.
-                    </p>
+                    <p>{copy.whyBody1}</p>
+                    <p>{copy.whyBody2}</p>
+                    <p>{copy.whyBody3}</p>
                   </div>
                 </div>
               </MotionItem>

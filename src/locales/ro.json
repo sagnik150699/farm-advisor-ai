@@ -1,4 +1,3 @@
-
 {
   "title": "Consultant Agricol AI",
   "changeLanguage": "Schimbă limba",
@@ -86,7 +85,8 @@
     "description": "Am sugerat un tip de sol pe baza locației dvs.:"
   },
   "error": {
-    "title": "Eroare"
+    "title": "Eroare",
+    "description": "A apărut o eroare neașteptată. Încearcă din nou."
   },
   "geolocationError": {
     "title": "Eroare de Geolocație",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "ID Dăunători și Boli",
     "description": "Încărcați o fotografie a unei plante afectate pentru a obține un diagnostic.",
-    "uploadPlaceholder": "Încărcați o imagine pentru a începe"
+    "uploadPlaceholder": "Încărcați o imagine pentru a începe",
+    "cropAlt": "Imaginea plantei de decupat"
   },
   "chooseFile": "Alege Fișier",
   "noFileChosen": "Niciun fișier ales",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Locație Nesetată",
     "description": "Vă rugăm să setați locația pe cardul de mai sus înainte de a obține o recomandare."
+  },
+  "footer": {
+    "rightsReserved": "Toate drepturile rezervate.",
+    "orgPrompt": "Ai nevoie de asta pentru organizația ta?",
+    "reviewLicensing": "Vezi licențierea comercială"
   }
 }

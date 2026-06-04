@@ -26,15 +26,15 @@ export function Footer() {
             >
               Sagnik Bhattacharya
             </Link>
-            . {t('title')} All rights reserved.
+            . {t('title')} {t('footer.rightsReserved')}
           </p>
           <p className="text-center sm:text-right">
-            Need this for your organization?{' '}
+            {t('footer.orgPrompt')}{' '}
             <Link
               href={getLocalizedHref('/commercial-license', language)}
               className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
             >
-              Review commercial licensing &rarr;
+              {t('footer.reviewLicensing')} &rarr;
             </Link>
           </p>
         </div>

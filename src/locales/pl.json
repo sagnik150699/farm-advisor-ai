@@ -1,4 +1,3 @@
-
 {
   "title": "Doradca Rolniczy AI",
   "changeLanguage": "Zmień język",
@@ -86,7 +85,8 @@
     "description": "Zasugerowaliśmy rodzaj gleby na podstawie Twojej lokalizacji:"
   },
   "error": {
-    "title": "Błąd"
+    "title": "Błąd",
+    "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
   },
   "geolocationError": {
     "title": "Błąd Geolokalizacji",
@@ -102,7 +102,8 @@
   "pestIdentification": {
     "title": "ID Szkodników i Chorób",
     "description": "Prześlij zdjęcie chorej rośliny, aby uzyskać diagnozę.",
-    "uploadPlaceholder": "Prześlij obraz, aby rozpocząć"
+    "uploadPlaceholder": "Prześlij obraz, aby rozpocząć",
+    "cropAlt": "Obraz rośliny do przycięcia"
   },
   "chooseFile": "Wybierz Plik",
   "noFileChosen": "Nie wybrano pliku",
@@ -182,5 +183,10 @@
   "noLocation": {
     "title": "Nie Ustawiono Lokalizacji",
     "description": "Ustaw swoją lokalizację na karcie powyżej, zanim uzyskasz rekomendację."
+  },
+  "footer": {
+    "rightsReserved": "Wszelkie prawa zastrzeżone.",
+    "orgPrompt": "Potrzebujesz tego dla swojej organizacji?",
+    "reviewLicensing": "Zobacz licencje komercyjne"
   }
 }
