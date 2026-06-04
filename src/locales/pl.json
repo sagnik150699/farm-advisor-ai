@@ -79,6 +79,12 @@
     "semiArid": "Półpustynny",
     "tropicalWetAndDry": "Tropikalny wilgotny i suchy",
     "humidSubtropical": "Wilgotny podzwrotnikowy",
+    "mediterranean": "Śródziemnomorski",
+    "oceanic": "Umiarkowany oceaniczny",
+    "humidContinental": "Wilgotny kontynentalny",
+    "aridDesert": "Suchy pustynny",
+    "subarctic": "Subarktyczny / Borealny",
+    "tropicalRainforest": "Tropikalny las deszczowy",
     "mountain": "Górski"
   },
   "getRecommendations": "Uzyskaj Rekomendacje",

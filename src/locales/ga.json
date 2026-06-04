@@ -79,6 +79,12 @@
     "semiArid": "Leath-arid",
     "tropicalWetAndDry": "Trópaiceach fliuch agus tirim",
     "humidSubtropical": "Fothrópaiceach tais",
+    "mediterranean": "Meánmhuirí",
+    "oceanic": "Aigéanach measartha",
+    "humidContinental": "Ilchríochach tais",
+    "aridDesert": "Fásach arid",
+    "subarctic": "Fo-Artach / Boréalach",
+    "tropicalRainforest": "Foraois bháistí thrópaiceach",
     "mountain": "Sliabh"
   },
   "getRecommendations": "Faigh Moltaí",

@@ -79,6 +79,12 @@
     "semiArid": "Puolikuiva",
     "tropicalWetAndDry": "Trooppinen kostea ja kuiva",
     "humidSubtropical": "Kostea subtrooppinen",
+    "mediterranean": "Välimerellinen",
+    "oceanic": "Lauhkea merellinen",
+    "humidContinental": "Kostea mannerilmasto",
+    "aridDesert": "Kuiva aavikko",
+    "subarctic": "Subarktinen / Boreaalinen",
+    "tropicalRainforest": "Trooppinen sademetsä",
     "mountain": "Vuoristo"
   },
   "getRecommendations": "Hae Suositukset",

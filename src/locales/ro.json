@@ -79,6 +79,12 @@
     "semiArid": "Semi-arid",
     "tropicalWetAndDry": "Tropical umed și uscat",
     "humidSubtropical": "Subtropical umed",
+    "mediterranean": "Mediteraneean",
+    "oceanic": "Oceanic temperat",
+    "humidContinental": "Continental umed",
+    "aridDesert": "Deșert arid",
+    "subarctic": "Subarctic / Boreal",
+    "tropicalRainforest": "Pădure tropicală",
     "mountain": "Munte"
   },
   "getRecommendations": "Obține Recomandări",

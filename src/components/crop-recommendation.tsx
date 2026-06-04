@@ -515,7 +515,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-end">
-                <Button type="button" variant="outline" onClick={handleGeoLocation} disabled={loadingLocation} className="w-full sm:w-auto">
+                <Button type="button" variant="default" onClick={handleGeoLocation} disabled={loadingLocation} className="w-full sm:w-auto">
                   {loadingLocation ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
@@ -590,8 +590,14 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                         <SelectItem value="Hot and Dry">{t('weatherPatterns.hotAndDry')}</SelectItem>
                         <SelectItem value="Mild Winter">{t('weatherPatterns.mildWinter')}</SelectItem>
                         <SelectItem value="Semi-Arid">{t('weatherPatterns.semiArid')}</SelectItem>
-                         <SelectItem value="Tropical Wet and Dry">{t('weatherPatterns.tropicalWetAndDry')}</SelectItem>
+                        <SelectItem value="Tropical Wet and Dry">{t('weatherPatterns.tropicalWetAndDry')}</SelectItem>
                         <SelectItem value="Humid Subtropical">{t('weatherPatterns.humidSubtropical')}</SelectItem>
+                        <SelectItem value="Mediterranean">{t('weatherPatterns.mediterranean')}</SelectItem>
+                        <SelectItem value="Temperate Oceanic">{t('weatherPatterns.oceanic')}</SelectItem>
+                        <SelectItem value="Humid Continental">{t('weatherPatterns.humidContinental')}</SelectItem>
+                        <SelectItem value="Arid Desert">{t('weatherPatterns.aridDesert')}</SelectItem>
+                        <SelectItem value="Subarctic">{t('weatherPatterns.subarctic')}</SelectItem>
+                        <SelectItem value="Tropical Rainforest">{t('weatherPatterns.tropicalRainforest')}</SelectItem>
                         <SelectItem value="Mountain">{t('weatherPatterns.mountain')}</SelectItem>
                       </SelectContent>
                     </Select>

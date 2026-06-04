@@ -79,6 +79,12 @@
     "semiArid": "Semiàrid",
     "tropicalWetAndDry": "Tropical humit i sec",
     "humidSubtropical": "Subtropical humit",
+    "mediterranean": "Mediterrani",
+    "oceanic": "Oceànic temperat",
+    "humidContinental": "Continental humit",
+    "aridDesert": "Desert àrid",
+    "subarctic": "Subàrtic / Boreal",
+    "tropicalRainforest": "Selva tropical",
     "mountain": "Muntanya"
   },
   "getRecommendations": "Obtenir Recomanacions",

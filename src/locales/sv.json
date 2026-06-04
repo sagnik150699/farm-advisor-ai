@@ -79,6 +79,12 @@
     "semiArid": "Halvtorrt",
     "tropicalWetAndDry": "Tropisk våt och torr",
     "humidSubtropical": "Fuktigt subtropiskt",
+    "mediterranean": "Medelhavsklimat",
+    "oceanic": "Tempererat kustklimat",
+    "humidContinental": "Fuktigt inlandsklimat",
+    "aridDesert": "Torr öken",
+    "subarctic": "Subarktiskt / Borealt",
+    "tropicalRainforest": "Tropisk regnskog",
     "mountain": "Berg"
   },
   "getRecommendations": "Få Rekommendationer",

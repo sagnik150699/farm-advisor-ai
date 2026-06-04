@@ -79,6 +79,12 @@
     "semiArid": "Полусух",
     "tropicalWetAndDry": "Тропически влажен и сух",
     "humidSubtropical": "Влажен субтропичен",
+    "mediterranean": "Средиземноморски",
+    "oceanic": "Умерен океански",
+    "humidContinental": "Влажен континентален",
+    "aridDesert": "Сух пустинен",
+    "subarctic": "Субарктичен / Бореален",
+    "tropicalRainforest": "Тропическа дъждовна гора",
     "mountain": "Планински"
   },
   "getRecommendations": "Получете препоръки",

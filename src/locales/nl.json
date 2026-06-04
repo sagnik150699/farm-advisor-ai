@@ -79,6 +79,12 @@
     "semiArid": "Semi-aride",
     "tropicalWetAndDry": "Tropisch nat en droog",
     "humidSubtropical": "Vochtig subtropisch",
+    "mediterranean": "Mediterraan",
+    "oceanic": "Gematigd oceanisch",
+    "humidContinental": "Vochtig continentaal",
+    "aridDesert": "Droge woestijn",
+    "subarctic": "Subarctisch / Boreaal",
+    "tropicalRainforest": "Tropisch regenwoud",
     "mountain": "Berg"
   },
   "getRecommendations": "Advies Ophalen",

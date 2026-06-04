@@ -79,6 +79,12 @@
     "semiArid": "Poolkuiv",
     "tropicalWetAndDry": "Troopiline niiske ja kuiv",
     "humidSubtropical": "Niiske subtroopiline",
+    "mediterranean": "Vahemereline",
+    "oceanic": "Parasvöötme ookeaniline",
+    "humidContinental": "Niiske kontinentaalne",
+    "aridDesert": "Kuiv kõrb",
+    "subarctic": "Subarktiline / Boreaalne",
+    "tropicalRainforest": "Troopiline vihmamets",
     "mountain": "Mägine"
   },
   "getRecommendations": "Hangi soovitused",

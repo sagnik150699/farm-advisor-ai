@@ -79,6 +79,12 @@
     "semiArid": "Félszáraz",
     "tropicalWetAndDry": "Trópusi nedves és száraz",
     "humidSubtropical": "Nedves szubtrópusi",
+    "mediterranean": "Mediterrán",
+    "oceanic": "Mérsékelt óceáni",
+    "humidContinental": "Nedves kontinentális",
+    "aridDesert": "Száraz sivatagi",
+    "subarctic": "Szubarktikus / Boreális",
+    "tropicalRainforest": "Trópusi esőerdő",
     "mountain": "Hegyi"
   },
   "getRecommendations": "Ajánlások kérése",

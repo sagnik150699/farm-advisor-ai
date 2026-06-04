@@ -79,6 +79,12 @@
     "semiArid": "Напівпосушливий",
     "tropicalWetAndDry": "Тропічний вологий та сухий",
     "humidSubtropical": "Вологий субтропічний",
+    "mediterranean": "Середземноморський",
+    "oceanic": "Помірний океанічний",
+    "humidContinental": "Вологий континентальний",
+    "aridDesert": "Посушлива пустеля",
+    "subarctic": "Субарктичний / Бореальний",
+    "tropicalRainforest": "Тропічний дощовий ліс",
     "mountain": "Гірський"
   },
   "getRecommendations": "Отримати рекомендації",

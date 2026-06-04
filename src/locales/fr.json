@@ -79,6 +79,12 @@
     "semiArid": "Semi-aride",
     "tropicalWetAndDry": "Tropical Humide et Sec",
     "humidSubtropical": "Subtropical Humide",
+    "mediterranean": "Méditerranéen",
+    "oceanic": "Océanique tempéré",
+    "humidContinental": "Continental humide",
+    "aridDesert": "Désert aride",
+    "subarctic": "Subarctique / Boréal",
+    "tropicalRainforest": "Forêt tropicale humide",
     "mountain": "Montagne"
   },
   "getRecommendations": "Obtenir des Recommandations",
