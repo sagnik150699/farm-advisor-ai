@@ -14,7 +14,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { handlePestIdentification, handleTextToSpeech, handleFollowUpRemedyQuestion } from '@/lib/actions';
+import { handlePestIdentification, handleFollowUpRemedyQuestion } from '@/lib/actions';
+import { useReadAloud } from '@/hooks/use-read-aloud';
 import {
   getFileAnalyticsDetails,
   trackAnalyticsEvent,
@@ -94,12 +95,15 @@ const RemedyChat = ({
     const { toast } = useToast();
     const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
-    const [loadingAudio, setLoadingAudio] = useState(false);
-    const [isPlaying, setIsPlaying] = useState(false);
     const [isRecording, setIsRecording] = useState(false);
-    const audioRef = useRef<HTMLAudioElement>(null);
     const recognitionRef = useRef<SpeechRecognition | null>(null);
-    const [activeAudio, setActiveAudio] = useState<string | null>(null);
+    const {
+        readAloud,
+        isLoading: loadingAudio,
+        isPlaying,
+        activeId: activeAudio,
+        audioRef,
+    } = useReadAloud();
 
      useEffect(() => {
         const SpeechRecognition =
@@ -204,59 +208,6 @@ const RemedyChat = ({
         }
     };
     
-    const handleReadAloud = async (text: string, audioId: string) => {
-        if (isPlaying && activeAudio === audioId && audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.currentTime = 0;
-            setIsPlaying(false);
-            setLoadingAudio(false);
-            setActiveAudio(null);
-            return;
-        }
-
-        setLoadingAudio(true);
-        setActiveAudio(audioId);
-        try {
-            const response = await handleTextToSpeech({ text });
-            if (response.success && response.data && audioRef.current) {
-                audioRef.current.src = response.data.audioDataUri;
-                audioRef.current.play().catch(err => {
-                    console.error("Audio play failed", err);
-                    toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
-                    setLoadingAudio(false);
-                    setActiveAudio(null);
-                });
-            } else {
-                console.error("Text-to-speech failed:", response.error);
-                toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
-                setLoadingAudio(false);
-                setActiveAudio(null);
-            }
-        } catch (error) {
-            console.error("An unexpected error occurred during text-to-speech:", error);
-            toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
-            setLoadingAudio(false);
-            setActiveAudio(null);
-        }
-    };
-
-    useEffect(() => {
-        const audioElement = audioRef.current;
-        if (audioElement) {
-            const onPlaying = () => { setLoadingAudio(false); setIsPlaying(true); };
-            const onEnded = () => { setIsPlaying(false); setActiveAudio(null); };
-            const onPause = () => { setIsPlaying(false); setActiveAudio(null);};
-            audioElement.addEventListener('playing', onPlaying);
-            audioElement.addEventListener('ended', onEnded);
-            audioElement.addEventListener('pause', onPause);
-            return () => {
-                audioElement.removeEventListener('playing', onPlaying);
-                audioElement.removeEventListener('ended', onEnded);
-                audioElement.removeEventListener('pause', onPause);
-            };
-        }
-    }, []);
-
     return (
         <div className="mt-2 w-full space-y-4 rounded-[1.5rem] border border-primary/10 bg-white/70 p-4 shadow-inner shadow-primary/5">
             <div className="flex items-start gap-2">
@@ -265,7 +216,7 @@ const RemedyChat = ({
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6 shrink-0"
-                    onClick={() => handleReadAloud(remedy, 'initial-remedy')}
+                    onClick={() => readAloud(remedy, 'initial-remedy')}
                     disabled={loadingAudio && activeAudio !== 'initial-remedy'}
                     aria-label={t('readAloud')}
                 >
@@ -296,7 +247,7 @@ const RemedyChat = ({
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6 shrink-0"
-                          onClick={() => handleReadAloud(msg.assistant, `msg-${index}`)}
+                          onClick={() => readAloud(msg.assistant, `msg-${index}`)}
                           disabled={loadingAudio && activeAudio !== `msg-${index}`}
                           aria-label={t('readAloud')}
                       >
@@ -342,9 +293,7 @@ export function PestIdentification() {
   const [crop, setCrop] = useState<CropType>();
   const [completedCrop, setCompletedCrop] = useState<CropType>();
   const imgRef = useRef<HTMLImageElement | null>(null);
-  const [loadingAudio, setLoadingAudio] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -477,70 +426,6 @@ export function PestIdentification() {
     }
   };
   
-  const handleReadAloud = async (text: string) => {
-     if (isPlaying && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlaying(false);
-      setLoadingAudio(false);
-      return;
-    }
-    
-    setLoadingAudio(true);
-    try {
-        const response = await handleTextToSpeech({ text });
-        if (response.success && response.data && audioRef.current) {
-            audioRef.current.src = response.data.audioDataUri;
-            audioRef.current.play().catch(e => {
-            console.error("Audio play failed", e)
-            toast({
-                variant: 'destructive',
-                title: t('audioFailed.title'),
-                description: t('audioFailed.description'),
-            });
-            setLoadingAudio(false);
-            });
-        } else {
-            console.error("Text-to-speech failed:", response.error);
-            toast({
-                variant: 'destructive',
-                title: t('audioFailed.title'),
-                description: response.error || t('audioFailed.description'),
-            });
-            setLoadingAudio(false);
-        }
-    } catch (error) {
-        console.error("An unexpected error occurred during text-to-speech:", error);
-        toast({
-                variant: 'destructive',
-                title: t('audioFailed.title'),
-                description: t('audioFailed.description'),
-        });
-        setLoadingAudio(false);
-    }
-  };
-  
-  useEffect(() => {
-    const audioElement = audioRef.current;
-    if (audioElement) {
-      const onPlaying = () => {
-        setIsPlaying(true);
-        setLoadingAudio(false);
-      };
-      const onEnded = () => setIsPlaying(false);
-      const onPause = () => setIsPlaying(false);
-
-      audioElement.addEventListener('playing', onPlaying);
-      audioElement.addEventListener('ended', onEnded);
-      audioElement.addEventListener('pause', onPause);
-
-      return () => {
-        audioElement.removeEventListener('playing', onPlaying);
-        audioElement.removeEventListener('ended', onEnded);
-        audioElement.removeEventListener('pause', onPause);
-      };
-    }
-  }, []);
 
 
   return (
@@ -650,7 +535,7 @@ export function PestIdentification() {
                       <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => handleReadAloud(result.diagnosis)}
+                          onClick={() => readAloud(result.diagnosis)}
                           disabled={loadingAudio}
                           aria-label={t('readAloud')}
                       >

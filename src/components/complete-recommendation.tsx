@@ -15,7 +15,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { handleCompleteRecommendation, handleTextToSpeech, handleFollowUpCropQuestion } from '@/lib/actions';
+import { handleCompleteRecommendation, handleFollowUpCropQuestion } from '@/lib/actions';
+import { useReadAloud } from '@/hooks/use-read-aloud';
 import {
   getFileAnalyticsDetails,
   trackAnalyticsEvent,
@@ -41,10 +42,8 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     const { toast } = useToast();
     const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
-    const [loadingAudio, setLoadingAudio] = useState(false);
-    const [isPlaying, setIsPlaying] = useState(false);
     const [isRecording, setIsRecording] = useState(false);
-    const audioRef = useRef<HTMLAudioElement>(null);
+    const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
     const recognitionRef = useRef<SpeechRecognition | null>(null);
 
      useEffect(() => {
@@ -142,58 +141,6 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
         }
     };
     
-    const handleReadAloud = async (text: string) => {
-        if (isPlaying && audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.currentTime = 0;
-            setIsPlaying(false);
-            setLoadingAudio(false);
-            return;
-        }
-
-        setLoadingAudio(true);
-        try {
-            const response = await handleTextToSpeech({ text });
-            if (response.success && response.data && audioRef.current) {
-                audioRef.current.src = response.data.audioDataUri;
-                audioRef.current.play().catch(err => {
-                    console.error("Audio play failed", err);
-                    toast({ variant: 'destructive', title: t('audioFailed.title'), description: t('audioFailed.description') });
-                    setLoadingAudio(false);
-                });
-            } else {
-                console.error("Text-to-speech failed:", response.error);
-                toast({ variant: 'destructive', title: t('audioFailed.title'), description: response.error || t('audioFailed.description') });
-                setLoadingAudio(false);
-            }
-        } catch(error) {
-            console.error("An unexpected error occurred during text-to-speech:", error);
-            toast({
-                variant: 'destructive',
-                title: t('audioFailed.title'),
-                description: t('audioFailed.description'),
-            });
-            setLoadingAudio(false);
-        }
-    };
-
-    useEffect(() => {
-        const audioElement = audioRef.current;
-        if (audioElement) {
-            const onPlaying = () => { setLoadingAudio(false); setIsPlaying(true); };
-            const onEnded = () => setIsPlaying(false);
-            const onPause = () => setIsPlaying(false);
-            audioElement.addEventListener('playing', onPlaying);
-            audioElement.addEventListener('ended', onEnded);
-            audioElement.addEventListener('pause', onPause);
-            return () => {
-                audioElement.removeEventListener('playing', onPlaying);
-                audioElement.removeEventListener('ended', onEnded);
-                audioElement.removeEventListener('pause', onPause);
-            };
-        }
-    }, []);
-
     return (
         <div className="mt-4 w-full space-y-4 rounded-[1.5rem] border border-primary/10 bg-white/70 p-4 shadow-inner shadow-primary/5">
           <p className="text-sm text-foreground/80 whitespace-pre-wrap">{recommendation}</p>
@@ -221,7 +168,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6 shrink-0"
-                          onClick={() => handleReadAloud(msg.assistant)}
+                          onClick={() => readAloud(msg.assistant)}
                           disabled={loadingAudio}
                           aria-label={t('readAloud')}
                       >
@@ -267,9 +214,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
   const [fileName, setFileName] = useState('');
   const [result, setResult] = useState<{ recommendation: string; disclaimer: string } | null>(null);
   const { toast } = useToast();
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [loadingAudio, setLoadingAudio] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -352,71 +297,6 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
     }
   }
   
-  const handleReadAloud = async (text: string) => {
-     if (isPlaying && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlaying(false);
-      setLoadingAudio(false);
-      return;
-    }
-    
-    setLoadingAudio(true);
-    try {
-      const response = await handleTextToSpeech({ text });
-      if (response.success && response.data && audioRef.current) {
-          audioRef.current.src = response.data.audioDataUri;
-          audioRef.current.play().catch(e => {
-            console.error("Audio play failed", e)
-            toast({
-              variant: 'destructive',
-              title: t('audioFailed.title'),
-              description: t('audioFailed.description'),
-          });
-          setLoadingAudio(false);
-          });
-      } else {
-          console.error("Text-to-speech failed:", response.error);
-          toast({
-              variant: 'destructive',
-              title: t('audioFailed.title'),
-              description: response.error || t('audioFailed.description'),
-          });
-          setLoadingAudio(false);
-      }
-    } catch (error) {
-      console.error("An unexpected error occurred during text-to-speech:", error);
-      toast({
-            variant: 'destructive',
-            title: t('audioFailed.title'),
-            description: t('audioFailed.description'),
-      });
-      setLoadingAudio(false);
-    }
-  };
-  
-  useEffect(() => {
-    const audioElement = audioRef.current;
-    if (audioElement) {
-      const onPlaying = () => {
-        setIsPlaying(true);
-        setLoadingAudio(false);
-      };
-      const onEnded = () => setIsPlaying(false);
-      const onPause = () => setIsPlaying(false);
-
-      audioElement.addEventListener('playing', onPlaying);
-      audioElement.addEventListener('ended', onEnded);
-      audioElement.addEventListener('pause', onPause);
-
-      return () => {
-        audioElement.removeEventListener('playing', onPlaying);
-        audioElement.removeEventListener('ended', onEnded);
-        audioElement.removeEventListener('pause', onPause);
-      };
-    }
-  }, []);
-
   return (
     <Card className="overflow-hidden">
       <CardHeader>
@@ -480,7 +360,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() => handleReadAloud(result.recommendation + '\n\n' + result.disclaimer)}
+                    onClick={() => readAloud(result.recommendation + '\n\n' + result.disclaimer)}
                     disabled={loadingAudio}
                     aria-label={t('readAloud')}
                   >
