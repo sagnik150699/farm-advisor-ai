@@ -9,8 +9,14 @@ import {
   SITE_URL,
 } from '@/lib/site';
 
+// Stable per-page dates. `new Date()` would stamp every URL with the build
+// time on every deploy, which trains Google to ignore <lastmod> entirely.
+// Bump these only when the page content actually changes.
+const HOME_LAST_MODIFIED = new Date('2026-06-04T00:00:00.000Z');
+const LICENSE_LAST_MODIFIED = new Date('2026-06-04T00:00:00.000Z');
+const LLMS_LAST_MODIFIED = new Date('2026-05-24T00:00:00.000Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
 
   // hreflang map for the home page across every supported language.
   const homeLanguages: Record<string, string> = { 'x-default': SITE_URL };
@@ -29,27 +35,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...supportedLanguages.map(({ value }) => ({
       url: getLanguageUrl(value),
-      lastModified,
+      lastModified: HOME_LAST_MODIFIED,
       changeFrequency: 'weekly' as const,
       priority: value === 'en' ? 1 : 0.8,
       alternates: { languages: homeLanguages },
     })),
     ...supportedLanguages.map(({ value }) => ({
       url: getLocalizedUrl(COMMERCIAL_LICENSE_PATH, value),
-      lastModified,
+      lastModified: LICENSE_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: value === 'en' ? 0.7 : 0.6,
       alternates: { languages: licenseLanguages },
     })),
     {
       url: LLMS_TXT_URL,
-      lastModified,
+      lastModified: LLMS_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.3,
     },
     {
       url: LLMS_FULL_TXT_URL,
-      lastModified,
+      lastModified: LLMS_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.3,
     },

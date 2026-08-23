@@ -3,9 +3,10 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { homeHeadlines } from '@/locales/home-headlines';
-import { translations, languages, type Language } from '@/lib/i18n';
+import { defaultLanguage, translations, languages, type Language } from '@/lib/i18n';
 import { getLanguageUrl, getLocalizedHref } from '@/lib/localized-href';
 import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
+import { SiteShell } from '@/components/site-shell';
 
 export const LANGUAGE_CODES = languages.map((language) => language.value);
 
@@ -153,15 +154,7 @@ export function generateHomeMetadata(lang: Language): Metadata {
   };
 }
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}): Promise<Metadata> {
-  const { lang: langParam } = await searchParams;
-  const lang = getActiveLanguage(langParam);
-  return generateHomeMetadata(lang);
-}
+export const metadata: Metadata = generateHomeMetadata(defaultLanguage);
 
 function t(lang: string, key: string): string {
   const keys = key.split('.');
@@ -510,23 +503,16 @@ function SearchOverview({ lang }: { lang: Language }) {
 
 export function HomePage({ lang }: { lang: Language }) {
   return (
-    <>
+    <SiteShell lang={lang}>
       <JsonLd lang={lang} />
       <Suspense>
         <HomeClient />
       </Suspense>
       <SearchOverview lang={lang} />
-    </>
+    </SiteShell>
   );
 }
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}) {
-  const { lang: langParam } = await searchParams;
-  const lang = getActiveLanguage(langParam);
-
-  return <HomePage lang={lang} />;
+export default function Home() {
+  return <HomePage lang={defaultLanguage} />;
 }

@@ -25,6 +25,7 @@ import {
 } from '@/lib/site';
 import { defaultLanguage, languages, type Language } from '@/lib/i18n';
 import { getLocalizedHref, getLocalizedUrl } from '@/lib/localized-href';
+import { SiteShell } from '@/components/site-shell';
 import {
   commercialLicenseCopy,
   type CommercialLicenseCopy,
@@ -111,7 +112,7 @@ export function CommercialLicenseContent({ lang }: { lang: Language }) {
   const copy = getCopy(lang);
 
   return (
-    <>
+    <SiteShell lang={lang}>
       <JsonLd lang={lang} />
 
       <main className="section-shell pb-16 pt-6 md:pb-24 md:pt-10">
@@ -206,6 +207,6 @@ export function CommercialLicenseContent({ lang }: { lang: Language }) {
           </div>
         </section>
       </main>
-    </>
+    </SiteShell>
   );
 }

@@ -1,15 +1,8 @@
-
-import { headers } from 'next/headers';
-import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Space_Grotesk } from 'next/font/google';
 
 import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
-import { I18nProvider } from '@/context/i18n-provider';
-import { Footer } from '@/components/footer';
-import { FirebaseAnalytics } from '@/components/firebase-analytics';
-import { defaultLanguage, languages, type Language } from '@/lib/i18n';
+import { languages } from '@/lib/i18n';
 
 const bodyFont = DM_Sans({
   subsets: ['latin'],
@@ -22,6 +15,13 @@ const headlineFont = Space_Grotesk({
   variable: '--font-headline',
   display: 'swap',
 });
+
+// Corrects <html lang> from the URL before first paint. The document is
+// prerendered with lang="en" so that every route stays static; this keeps
+// assistive technology on the right language without a per-request render.
+const SET_DOCUMENT_LANG = `(function(){try{var c=${JSON.stringify(
+  languages.map(({ value }) => value)
+)};var s=location.pathname.split('/')[1];if(c.indexOf(s)>-1){document.documentElement.lang=s;}}catch(e){}})();`;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -55,44 +55,20 @@ export const metadata: Metadata = {
   category: 'agriculture',
 };
 
-const MainLayout = ({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) => {
-  return (
-    <div className="flex-grow">
-      {children}
-    </div>
-  )
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headersList = await headers();
-  const langHeader = headersList.get('x-lang');
-  const lang = languages.some(({ value }) => value === langHeader)
-    ? (langHeader as Language)
-    : defaultLanguage;
-
   return (
-    <html lang={lang}>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <link rel="manifest" href="/manifest.json" />
+        <script dangerouslySetInnerHTML={{ __html: SET_DOCUMENT_LANG }} />
       </head>
       <body className={`${bodyFont.variable} ${headlineFont.variable} font-body antialiased flex min-h-screen flex-col`}>
-        <I18nProvider initialLanguage={lang}>
-          <Suspense>
-            <FirebaseAnalytics />
-          </Suspense>
-          <MainLayout>{children}</MainLayout>
-          <Toaster />
-          <Footer />
-        </I18nProvider>
+        {children}
       </body>
     </html>
   );

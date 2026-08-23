@@ -42,14 +42,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl, 308);
   }
 
-  const validLang = pathLang ?? DEFAULT_LANGUAGE;
-
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-lang', validLang);
-
-  return NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  // Language now comes from the route segment, not a request header, so
+  // pages stay statically prerendered. Middleware only normalises legacy URLs.
+  return NextResponse.next();
 }
 
 export const config = {
