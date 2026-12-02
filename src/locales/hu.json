@@ -159,7 +159,7 @@
   "readAloud": "Olvassa fel",
   "audioFailed": {
     "title": "Hanghiba",
-    "description": "Nem sikerült hangot generálni a szöveghez."
+    "description": "A böngészőjében vagy az eszközén nincs hang ehhez a nyelvhez, ezért a szöveget nem lehet felolvasni."
   },
   "followUp": {
     "placeholder": "Tegyen fel egy követő kérdést...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Minden jog fenntartva.",
     "orgPrompt": "Szükséged van erre a szervezetednél?",
-    "reviewLicensing": "Kereskedelmi licencelés megtekintése"
+    "reviewLicensing": "Kereskedelmi licencelés megtekintése",
+    "privacy": "Adatvédelem"
+  },
+  "cookieConsent": {
+    "title": "Sütik és adatvédelem",
+    "message": "Egyetlen nélkülözhetetlen sütit használunk, amely megvédi az AI-funkciókat a botoktól. Az Ön engedélyével a Google Analyticset is használjuk, hogy lássuk, mely funkciókat használják, és így fejleszthessük az alkalmazást.",
+    "accept": "Elfogadom",
+    "reject": "Elutasítom",
+    "privacyLink": "Adatvédelmi részletek",
+    "settings": "Sütibeállítások"
   }
 }

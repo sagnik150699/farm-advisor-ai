@@ -159,7 +159,7 @@
   "readAloud": "Loe ette",
   "audioFailed": {
     "title": "Heli ebaõnnestus",
-    "description": "Teksti jaoks ei õnnestunud heli genereerida."
+    "description": "Teie brauseris või seadmes pole selle keele jaoks häält, seega ei saa teksti ette lugeda."
   },
   "followUp": {
     "placeholder": "Küsige järelküsimus...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Kõik õigused kaitstud.",
     "orgPrompt": "Kas vajad seda oma organisatsiooni jaoks?",
-    "reviewLicensing": "Vaata ärilitsentsimist"
+    "reviewLicensing": "Vaata ärilitsentsimist",
+    "privacy": "Privaatsus"
+  },
+  "cookieConsent": {
+    "title": "Küpsised ja privaatsus",
+    "message": "Kasutame üht hädavajalikku küpsist, mis kaitseb tehisintellekti funktsioone robotite eest. Teie loal kasutame ka Google Analyticsit, et näha, milliseid funktsioone kasutatakse, ja rakendust paremaks muuta.",
+    "accept": "Nõustu",
+    "reject": "Keeldu",
+    "privacyLink": "Privaatsuse üksikasjad",
+    "settings": "Küpsiste seaded"
   }
 }

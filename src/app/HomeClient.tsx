@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -39,6 +39,15 @@ const formSchema = z.object({
 
 export type CropRecFormType = z.infer<typeof formSchema>;
 
+function useSettledValue<T>(value: T, delayMs: number): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delayMs);
+    return () => clearTimeout(timer);
+  }, [value, delayMs]);
+  return settled;
+}
+
 export default function HomeClient() {
   const [loading, setLoading] = useState(false);
   const { language } = useI18n();
@@ -55,6 +64,9 @@ export default function HomeClient() {
   });
 
   const location = form.watch('location');
+  // The weather and price cards ask the AI on every change, so they get the
+  // location only once typing has paused, not one call per keystroke.
+  const settledLocation = useSettledValue(location.trim(), 800);
   const locationStatus = location.trim() || copy.locationPrompt;
 
   const heroHighlights = [
@@ -337,12 +349,12 @@ export default function HomeClient() {
           <MotionStagger className="grid gap-6 md:grid-cols-2" delayChildren={0.08}>
             <MotionItem>
               <MotionSlide direction="left" delay={0.1}>
-                <WeatherReport location={location} />
+                <WeatherReport location={settledLocation} />
               </MotionSlide>
             </MotionItem>
             <MotionItem>
               <MotionSlide direction="right" delay={0.1}>
-                <MarketPrices location={location} />
+                <MarketPrices location={settledLocation} />
               </MotionSlide>
             </MotionItem>
           </MotionStagger>

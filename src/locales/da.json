@@ -159,7 +159,7 @@
   "readAloud": "Læs højt",
   "audioFailed": {
     "title": "Lyd Fejlede",
-    "description": "Kunne ikke generere lyd til teksten."
+    "description": "Din browser eller enhed har ingen stemme til dette sprog, så teksten kan ikke læses op."
   },
   "followUp": {
     "placeholder": "Stil et opfølgende spørgsmål...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Alle rettigheder forbeholdes.",
     "orgPrompt": "Har du brug for det til din organisation?",
-    "reviewLicensing": "Se kommerciel licensering"
+    "reviewLicensing": "Se kommerciel licensering",
+    "privacy": "Privatliv"
+  },
+  "cookieConsent": {
+    "title": "Cookies og privatliv",
+    "message": "Vi bruger én nødvendig cookie, der beskytter AI-funktionerne mod bots. Med din tilladelse bruger vi også Google Analytics til at se, hvilke funktioner der bliver brugt, så vi kan forbedre appen.",
+    "accept": "Accepter",
+    "reject": "Afvis",
+    "privacyLink": "Oplysninger om privatliv",
+    "settings": "Cookieindstillinger"
   }
 }

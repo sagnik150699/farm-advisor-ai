@@ -6,7 +6,7 @@ import {
   generateHomeMetadata,
   HomePage,
   LANGUAGE_CODES,
-} from '../page';
+} from '../(en)/page';
 
 function isSupportedLanguageParam(lang: string): lang is Language {
   return (LANGUAGE_CODES as readonly string[]).includes(lang);

@@ -159,7 +159,7 @@
   "readAloud": "Lire à voix haute",
   "audioFailed": {
     "title": "Échec de l'Audio",
-    "description": "Impossible de générer l'audio pour le texte."
+    "description": "Votre navigateur ou votre appareil n'a pas de voix pour cette langue, le texte ne peut donc pas être lu à voix haute."
   },
   "followUp": {
     "placeholder": "Posez une question de suivi...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Tous droits réservés.",
     "orgPrompt": "Vous en avez besoin pour votre organisation ?",
-    "reviewLicensing": "Voir les licences commerciales"
+    "reviewLicensing": "Voir les licences commerciales",
+    "privacy": "Confidentialité"
+  },
+  "cookieConsent": {
+    "title": "Cookies et confidentialité",
+    "message": "Nous utilisons un cookie essentiel qui protège les fonctions d'IA contre les robots. Avec votre accord, nous utilisons aussi Google Analytics pour voir quelles fonctions sont utilisées et améliorer l'application.",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "privacyLink": "Détails sur la confidentialité",
+    "settings": "Paramètres des cookies"
   }
 }

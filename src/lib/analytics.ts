@@ -1,20 +1,92 @@
-'use client';
-
-import {
-  getAnalytics,
-  initializeAnalytics,
-  isSupported,
-  logEvent,
-  setUserProperties,
-  type Analytics,
-} from 'firebase/analytics';
-
-import { app, firebaseConfig } from '@/lib/firebase';
+import { readConsent, type ConsentChoice } from '@/lib/consent';
+import { GA_MEASUREMENT_ID } from '@/lib/site';
 
 type AnalyticsPrimitive = string | number | boolean | null | undefined;
 type AnalyticsParams = Record<string, AnalyticsPrimitive>;
 
-let analyticsPromise: Promise<Analytics | null> | null = null;
+type Gtag = (...args: unknown[]) => void;
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: Gtag;
+  }
+}
+
+let started = false;
+
+/** Google's own off switch: while this flag is true, gtag.js sends nothing. */
+function setDisabled(disabled: boolean): void {
+  (window as unknown as Record<string, boolean>)[`ga-disable-${GA_MEASUREMENT_ID}`] = disabled;
+}
+
+/**
+ * Starts Google Analytics 4 with the plain gtag.js snippet. Only ever runs
+ * after the visitor accepted analytics in the cookie notice.
+ */
+function start(): boolean {
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID) {
+    return false;
+  }
+  if (readConsent() !== 'granted') {
+    return false;
+  }
+  if (started) {
+    return true;
+  }
+  started = true;
+
+  window.dataLayer = window.dataLayer ?? [];
+  // gtag.js only understands the `arguments` object itself, not a copied array.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  };
+  window.gtag('js', new Date());
+  // Keep the analytics cookies on this hostname only, not the whole parent domain.
+  window.gtag('config', GA_MEASUREMENT_ID, {
+    cookie_domain: window.location.hostname,
+    debug_mode: process.env.NODE_ENV !== 'production',
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(script);
+  return true;
+}
+
+function clearAnalyticsCookies(): void {
+  for (const part of document.cookie.split(';')) {
+    const name = part.split('=')[0].trim();
+    if (name === '_ga' || name.startsWith('_ga_')) {
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}`;
+    }
+  }
+}
+
+/**
+ * Applies the visitor's cookie choice. Accepting starts analytics; rejecting
+ * (or having made no choice) keeps it off, and switches it off and removes its
+ * cookies if it had been running.
+ */
+export function applyAnalyticsConsent(choice: ConsentChoice | null): void {
+  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID) {
+    return;
+  }
+  try {
+    if (choice === 'granted') {
+      setDisabled(false);
+      start();
+    } else {
+      setDisabled(true);
+      clearAnalyticsCookies();
+    }
+  } catch {
+    // Analytics must never break the page.
+  }
+}
 
 function sanitizeParamKey(key: string) {
   return key.replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 40) || 'param';
@@ -23,7 +95,7 @@ function sanitizeParamKey(key: string) {
 function sanitizeParamValue(value: AnalyticsPrimitive) {
   if (typeof value === 'string') {
     const normalized = value.trim();
-    return normalized ? normalized.slice(0, 300) : undefined;
+    return normalized ? normalized.slice(0, 100) : undefined;
   }
 
   if (typeof value === 'number') {
@@ -31,97 +103,45 @@ function sanitizeParamValue(value: AnalyticsPrimitive) {
   }
 
   if (typeof value === 'boolean') {
-    return value;
+    return value ? 'true' : 'false';
   }
 
   return undefined;
 }
 
 function buildAnalyticsParams(params: AnalyticsParams = {}) {
-  const sanitized: Record<string, string | number | boolean> = {};
+  const sanitized: Record<string, string | number> = {};
 
   for (const [key, value] of Object.entries(params)) {
     const normalizedValue = sanitizeParamValue(value);
-
-    if (normalizedValue === undefined) {
-      continue;
+    if (normalizedValue !== undefined) {
+      sanitized[sanitizeParamKey(key)] = normalizedValue;
     }
-
-    sanitized[sanitizeParamKey(key)] = normalizedValue;
-  }
-
-  if (process.env.NODE_ENV !== 'production') {
-    sanitized.debug_mode = true;
   }
 
   return sanitized;
 }
 
-async function createAnalyticsInstance() {
-  if (typeof window === 'undefined' || !firebaseConfig.measurementId) {
-    return null;
-  }
-
+export async function trackAnalyticsEvent(eventName: string, params: AnalyticsParams = {}) {
   try {
-    const supported = await isSupported();
-
-    if (!supported) {
-      return null;
-    }
-
-    return initializeAnalytics(app, {
-      config: {
-        debug_mode: process.env.NODE_ENV !== 'production',
-      },
-    });
-  } catch (error) {
-    if (error instanceof Error && /already-initialized/i.test(error.message)) {
-      return getAnalytics(app);
-    }
-
-    console.error('Failed to initialize Firebase Analytics', error);
-    return null;
-  }
-}
-
-export async function getFirebaseAnalytics() {
-  analyticsPromise ??= createAnalyticsInstance();
-  return analyticsPromise;
-}
-
-export async function trackAnalyticsEvent(
-  eventName: string,
-  params: AnalyticsParams = {}
-) {
-  try {
-    const analytics = await getFirebaseAnalytics();
-
-    if (!analytics) {
+    if (!start() || !window.gtag) {
       return false;
     }
-
-    logEvent(analytics, eventName, buildAnalyticsParams(params));
+    window.gtag('event', eventName, buildAnalyticsParams(params));
     return true;
-  } catch (error) {
-    console.error(`Failed to log analytics event "${eventName}"`, error);
+  } catch {
     return false;
   }
 }
 
-export async function setAnalyticsUserProperties(
-  properties: AnalyticsParams = {}
-) {
+export async function setAnalyticsUserProperties(properties: AnalyticsParams = {}) {
   try {
-    const analytics = await getFirebaseAnalytics();
-
-    if (!analytics) {
+    if (!start() || !window.gtag) {
       return false;
     }
-
-    setUserProperties(analytics, buildAnalyticsParams(properties));
+    window.gtag('set', 'user_properties', buildAnalyticsParams(properties));
     return true;
-  } catch (error) {
-    console.error('Failed to set analytics user properties', error);
+  } catch {
     return false;
   }
 }

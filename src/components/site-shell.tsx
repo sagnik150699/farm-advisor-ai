@@ -3,7 +3,8 @@ import { Suspense } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { I18nProvider } from '@/context/i18n-provider';
 import { Footer } from '@/components/footer';
-import { FirebaseAnalytics } from '@/components/firebase-analytics';
+import { SiteAnalytics } from '@/components/site-analytics';
+import { CookieConsent } from '@/components/cookie-consent';
 import type { Language } from '@/lib/i18n';
 
 /**
@@ -21,11 +22,14 @@ export function SiteShell({
   return (
     <I18nProvider initialLanguage={lang}>
       <Suspense>
-        <FirebaseAnalytics />
+        <SiteAnalytics />
       </Suspense>
-      <div className="flex-grow">{children}</div>
+      {/* overflow-x-clip: slide-in animations start off-screen; without it they widen
+          the page on phones, and fixed panels (cookie notice) grow with it. */}
+      <div className="flex-grow overflow-x-clip">{children}</div>
       <Toaster />
       <Footer />
+      <CookieConsent />
     </I18nProvider>
   );
 }

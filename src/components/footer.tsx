@@ -5,6 +5,7 @@ import { useI18n } from '@/context/i18n-provider';
 import { languages } from '@/lib/i18n';
 import { MotionReveal } from '@/components/motion/motion-primitives';
 import { getLocalizedHref } from '@/lib/localized-href';
+import { openCookieSettings } from '@/lib/consent';
 
 export function Footer() {
   const { t, language } = useI18n();
@@ -36,6 +37,28 @@ export function Footer() {
             >
               {t('footer.reviewLicensing')} &rarr;
             </Link>
+            {' '}&middot;{' '}
+            <Link
+              href="/faq"
+              className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
+            >
+              FAQ
+            </Link>
+            {' '}&middot;{' '}
+            <Link
+              href="/privacy"
+              className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
+            >
+              {t('footer.privacy')}
+            </Link>
+            {' '}&middot;{' '}
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="font-medium text-primary hover:underline underline-offset-4 transition-colors hover:text-primary/80"
+            >
+              {t('cookieConsent.settings')}
+            </button>
           </p>
         </div>
 

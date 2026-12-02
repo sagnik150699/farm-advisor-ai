@@ -159,7 +159,7 @@
   "readAloud": "Läs högt",
   "audioFailed": {
     "title": "Ljudfel",
-    "description": "Kunde inte generera ljud för texten."
+    "description": "Din webbläsare eller enhet har ingen röst för det här språket, så texten kan inte läsas upp."
   },
   "followUp": {
     "placeholder": "Ställ en uppföljningsfråga...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Alla rättigheter förbehållna.",
     "orgPrompt": "Behöver du det för din organisation?",
-    "reviewLicensing": "Se kommersiell licensiering"
+    "reviewLicensing": "Se kommersiell licensiering",
+    "privacy": "Integritet"
+  },
+  "cookieConsent": {
+    "title": "Cookies och integritet",
+    "message": "Vi använder en nödvändig cookie som skyddar AI-funktionerna mot botar. Med ditt tillstånd använder vi också Google Analytics för att se vilka funktioner som används, så att vi kan förbättra appen.",
+    "accept": "Godkänn",
+    "reject": "Avvisa",
+    "privacyLink": "Integritetsinformation",
+    "settings": "Cookieinställningar"
   }
 }

@@ -4,120 +4,268 @@ import { generateCropRecommendations, type GenerateCropRecommendationsInput } fr
 import { identifyPestOrDisease, type IdentifyPestOrDiseaseInput } from '@/ai/flows/identify-pests-and-diseases';
 import { getLocationDetails, type GetLocationDetailsInput } from '@/ai/flows/get-location-details';
 import { getWeatherReport, type GetWeatherReportInput } from '@/ai/flows/get-weather-report';
-import { textToSpeech, type TextToSpeechInput } from '@/ai/flows/text-to-speech';
 import { getMarketPrices, type GetMarketPricesInput } from '@/ai/flows/get-market-prices';
 import { guessSoilType, type GuessSoilTypeInput } from '@/ai/flows/guess-soil-type';
 import { followUpRemedyQuestion, type FollowUpRemedyQuestionInput } from '@/ai/flows/follow-up-remedy-question';
 import { followUpCropQuestion, type FollowUpCropQuestionInput } from '@/ai/flows/follow-up-crop-question';
 import { generateCompleteRecommendations, type GenerateCompleteRecommendationsInput } from '@/ai/flows/generate-complete-recommendations';
+import { isProduction, readEnv } from '@/lib/cf-env';
+import { GuardError, guardError, type ActionErrorCode } from '@/lib/errors';
+import { takeDailyQuota, type QuotaBucket } from '@/lib/guard-store';
+import {
+  HUMAN_PASS_COOKIE,
+  HUMAN_PASS_TTL_SECONDS,
+  humanCheckEnforced,
+  isPassValid,
+  issuePass,
+  subjectFor,
+  verifyTurnstileToken,
+} from '@/lib/human-pass';
+import { getAiLanguageInstruction } from '@/lib/i18n';
+import { isRateLimited } from '@/lib/rate-limit';
+import { getRequestContext } from '@/lib/request-context';
+import { cachedShared, HOUR, MINUTE } from '@/lib/server-cache';
 
+type ActionResult<TOutput> =
+  | { success: true; data: TOutput; error?: never; code?: never }
+  | { success: false; error: string; code?: ActionErrorCode; data?: never };
+
+/** Feature calls one address may make per minute, per Worker instance. */
+const DEFAULT_BURST_PER_MINUTE = 30;
+
+function burstPerMinute(): number {
+  const configured = Number(readEnv('BURST_LIMIT_PER_MINUTE'));
+  return Number.isInteger(configured) && configured > 0 ? configured : DEFAULT_BURST_PER_MINUTE;
+}
+
+/** A visitor who passed the gate. Null only outside a request (unit tests). */
+type Admission = { subject: string } | null;
+
+/**
+ * The gate every feature passes before any model call: a burst limit, then
+ * the human pass. In production a request the gate cannot identify is refused.
+ */
+async function admit(): Promise<Admission> {
+  const context = await getRequestContext();
+  if (!context) {
+    if (isProduction) throw guardError('unavailable');
+    return null;
+  }
+
+  if (isRateLimited(context.ip, burstPerMinute())) throw guardError('rate_limited');
+
+  const subject = await subjectFor(context.ip);
+  if (humanCheckEnforced()) {
+    const passed = await isPassValid(context.getCookie(HUMAN_PASS_COOKIE), subject);
+    if (!passed) throw guardError('human_check_required');
+  }
+  return { subject };
+}
+
+/** Counts one use of a feature against the visitor's daily allowance. */
+async function spend(admission: Admission, bucket: QuotaBucket): Promise<void> {
+  if (admission) await takeDailyQuota(bucket, admission.subject);
+}
+
+async function handleAction<TOutput>(
+  name: string,
+  run: (admission: Admission) => Promise<TOutput>,
+  errorMessage: string
+): Promise<ActionResult<TOutput>> {
+  try {
+    const admission = await admit();
+    return { success: true, data: await run(admission) };
+  } catch (error) {
+    if (error instanceof GuardError) {
+      return { success: false, error: error.message, code: error.code };
+    }
+    // Log the error's own text only. Inputs can hold a farmer's photo or words.
+    console.error(
+      `Error in action ${name}:`,
+      error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error'
+    );
+    return { success: false, error: errorMessage };
+  }
+}
+
+// Never throws, whatever a caller sends: an action must always return a result.
+function withAiLanguage<TInput extends { language: string }>(input: TInput): TInput {
+  const language = typeof input?.language === 'string' ? input.language : '';
+  return {
+    ...input,
+    language: getAiLanguageInstruction(language),
+  };
+}
+
+/**
+ * Exchanges a Turnstile token for the human pass cookie. Called by the
+ * browser once before the first feature, and again when the pass runs out.
+ */
+export async function verifyHuman(
+  token: string
+): Promise<{ ok: true; expiresAt: number } | { ok: false }> {
+  try {
+    const context = await getRequestContext();
+    if (!context) return { ok: false };
+
+    if (!humanCheckEnforced()) {
+      return { ok: true, expiresAt: Date.now() + HUMAN_PASS_TTL_SECONDS * 1000 };
+    }
+    if (isRateLimited(`verify:${context.ip}`, 10)) return { ok: false };
+    if (!(await verifyTurnstileToken(token, context.ip))) return { ok: false };
+
+    const pass = await issuePass(await subjectFor(context.ip));
+    context.setCookie(HUMAN_PASS_COOKIE, pass.value, HUMAN_PASS_TTL_SECONDS);
+    return { ok: true, expiresAt: pass.expiresAt };
+  } catch (error) {
+    console.error(
+      'Error in action verifyHuman:',
+      error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error'
+    );
+    return { ok: false };
+  }
+}
 
 export async function handleCropRecommendation(input: GenerateCropRecommendationsInput) {
-  try {
-    const result = await generateCropRecommendations(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleCropRecommendation error:", error);
-    return { success: false, error: error.message || 'Failed to get crop recommendations. Please check your connection or try again later.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleCropRecommendation',
+        async (admission) => {
+            await spend(admission, 'advice');
+            return generateCropRecommendations(aiInput);
+        },
+        'Failed to get crop recommendations. Please check your connection or try again later.'
+    );
 }
 
 export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput) {
-  console.log("Server action handlePestIdentification called. Photo size:", input.photoDataUri?.length);
-  if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
-    const error = 'Invalid or missing image data. Please provide a valid plant image.';
-    console.error(error);
-    return { success: false, error };
-  }
-  try {
-    const result = await identifyPestOrDisease(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handlePestIdentification error:", error);
-    return { success: false, error: error.message || 'The plant diagnosis service is temporarily unavailable.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handlePestIdentification',
+        async (admission) => {
+            await spend(admission, 'vision');
+            return identifyPestOrDisease(aiInput);
+        },
+        'Failed to identify pest or disease. The AI may be unavailable, or the image may be invalid.'
+    );
+}
+
+/** A coordinate rounded to two decimals (about 1 km), or null if it is not a valid one. */
+function coordinate(value: unknown, limit: number): number | null {
+    if (typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > limit) return null;
+    return Math.round(value * 100) / 100;
 }
 
 export async function handleLocationDetails(input: GetLocationDetailsInput) {
-    console.log("Server action handleLocationDetails called with:", input);
-    if (input.latitude === undefined || input.longitude === undefined) {
-        return { success: false, error: 'Latitude and longitude are missing.' };
-    }
-    try {
-        const result = await getLocationDetails(input);
-        return { success: true, data: result };
-    } catch (error: any) {
-        console.error("handleLocationDetails error:", error);
-        return { success: false, error: error.message || 'Failed to determine location details.' };
-    }
+    return handleAction(
+        'handleLocationDetails',
+        async (admission) => {
+            // About 1 km is plenty to name a town and its climate. Nothing
+            // more exact is sent to the model or stored.
+            const latitude = coordinate(input?.latitude, 90);
+            const longitude = coordinate(input?.longitude, 180);
+            if (latitude === null || longitude === null) throw new Error('invalid coordinates');
+            const spot = `${latitude.toFixed(2)}:${longitude.toFixed(2)}`;
+            const place = typeof input.place === 'string' ? input.place.trim().slice(0, 200) : '';
+
+            if (!place) {
+                // The map lookup in the browser failed: the model names the place too.
+                return cachedShared(`location:${spot}`, 24 * HOUR, async () => {
+                    await spend(admission, 'lookup');
+                    return getLocationDetails({ latitude, longitude });
+                });
+            }
+
+            // The browser named the place, so only the climate type is looked
+            // up. The answer is stored under that exact name: a name one
+            // visitor sends never reaches another visitor.
+            const climate = await cachedShared(`climate:${spot}:${place.toLowerCase()}`, 7 * 24 * HOUR, async () => {
+                await spend(admission, 'lookup');
+                const details = await getLocationDetails({ latitude, longitude, place });
+                return { weatherPatterns: details.weatherPatterns };
+            });
+            return { location: place, weatherPatterns: climate.weatherPatterns };
+        },
+        'Failed to get location details. Please try again.'
+    );
 }
 
 export async function handleGetWeatherReport(input: GetWeatherReportInput) {
-    try {
-        const result = await getWeatherReport(input);
-        return { success: true, data: result };
-    } catch (error: any) {
-        console.error("handleGetWeatherReport error:", error);
-        return { success: false, error: error.message || 'Weather information is currently unavailable.' };
-    }
-}
-
-export async function handleTextToSpeech(input: TextToSpeechInput) {
-  try {
-    const result = await textToSpeech(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleTextToSpeech error:", error);
-    return { success: false, error: error.message || 'Audio generation failed.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleGetWeatherReport',
+        async (admission) => {
+            const key = `weather:${String(aiInput.location).trim().toLowerCase().slice(0, 200)}:${aiInput.language}`;
+            return cachedShared(key, 30 * MINUTE, async () => {
+                await spend(admission, 'lookup');
+                return getWeatherReport(aiInput);
+            });
+        },
+        'Failed to get weather report. Please check the location and try again.'
+    );
 }
 
 export async function handleGetMarketPrices(input: GetMarketPricesInput) {
-  try {
-    const result = await getMarketPrices(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleGetMarketPrices error:", error);
-    return { success: false, error: error.message || 'Market data is currently unavailable.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleGetMarketPrices',
+        async (admission) => {
+            const key = `prices:${String(aiInput.location).trim().toLowerCase().slice(0, 200)}:${aiInput.language}`;
+            return cachedShared(key, 3 * HOUR, async () => {
+                await spend(admission, 'lookup');
+                return getMarketPrices(aiInput);
+            });
+        },
+        'Failed to get market prices. Please check the location and try again.'
+    );
 }
 
 export async function handleGuessSoilType(input: GuessSoilTypeInput) {
-  try {
-    const result = await guessSoilType(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleGuessSoilType error:", error);
-    return { success: false, error: error.message || 'Soil analysis guess failed.' };
-  }
+    return handleAction(
+        'handleGuessSoilType',
+        async (admission) => {
+            const key = `soil:${String(input.location).trim().toLowerCase().slice(0, 200)}`;
+            return cachedShared(key, 24 * HOUR, async () => {
+                await spend(admission, 'lookup');
+                return guessSoilType(input);
+            });
+        },
+        'Failed to guess soil type. Please select one manually.'
+    );
 }
 
 export async function handleFollowUpRemedyQuestion(input: FollowUpRemedyQuestionInput) {
-  try {
-    const result = await followUpRemedyQuestion(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleFollowUpRemedyQuestion error:", error);
-    return { success: false, error: error.message || 'Failed to answer follow-up question.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleFollowUpRemedyQuestion',
+        async (admission) => {
+            await spend(admission, 'advice');
+            return followUpRemedyQuestion(aiInput);
+        },
+        'Failed to get a follow-up answer. The AI may be temporarily unavailable.'
+    );
 }
 
 export async function handleFollowUpCropQuestion(input: FollowUpCropQuestionInput) {
-  try {
-    const result = await followUpCropQuestion(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleFollowUpCropQuestion error:", error);
-    return { success: false, error: error.message || 'Failed to answer follow-up question.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleFollowUpCropQuestion',
+        async (admission) => {
+            await spend(admission, 'advice');
+            return followUpCropQuestion(aiInput);
+        },
+        'Failed to get a follow-up answer. The AI may be temporarily unavailable.'
+    );
 }
 
 export async function handleCompleteRecommendation(input: GenerateCompleteRecommendationsInput) {
-  try {
-    const result = await generateCompleteRecommendations(input);
-    return { success: true, data: result };
-  } catch (error: any) {
-    console.error("handleCompleteRecommendation error:", error);
-    return { success: false, error: error.message || 'Full recommendation service failed.' };
-  }
+    const aiInput = withAiLanguage(input);
+    return handleAction(
+        'handleCompleteRecommendation',
+        async (admission) => {
+            await spend(admission, 'vision');
+            return generateCompleteRecommendations(aiInput);
+        },
+        'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.'
+    );
 }

@@ -1,79 +1,97 @@
-'use server';
 /**
- * @fileOverview A comprehensive agricultural recommendation AI agent.
+ * @fileOverview Full farm recommendations, including the poly house option,
+ * from an uploaded soil test report.
  *
- * - generateCompleteRecommendations - A function that handles the complete recommendation process based on a soil report.
- * - GenerateCompleteRecommendationsInput - The input type for the generateCompleteRecommendations function.
- * - GenerateCompleteRecommendationsOutput - The return type for the generateCompleteRecommendations function.
+ * - generateCompleteRecommendations - Reads the report and writes the advice.
+ * - GenerateCompleteRecommendationsInput - The input type.
+ * - GenerateCompleteRecommendationsOutput - The return type.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-import { primaryModel, fallbackModel } from '@/ai/model';
+import 'server-only';
+
+import { z } from 'zod';
+import * as zv4 from 'zod/v4';
+
+import { countInputTokens, generateStructured, mediaBlock } from '@/ai/claude';
+import { advisorSystem, tagged } from '@/ai/prompt';
+import { guardError } from '@/lib/errors';
+
+/** The upload form allows 4 MB; base64 adds a third. */
+const MAX_REPORT_DATA_URI_LENGTH = 5_800_000;
+
+/**
+ * A soil report is a few pages. A PDF is billed per page whatever it holds,
+ * so anything far beyond a real report is refused before it is paid for.
+ */
+const MAX_REPORT_INPUT_TOKENS = 50_000;
 
 const GenerateCompleteRecommendationsInputSchema = z.object({
   soilTestReportDataUri: z
     .string()
-    .describe(
-      "The user's soil test report, as a data URI that must include a MIME type and use Base64 encoding. It could be an image or a PDF. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-  location: z.string().describe('The location of the farm.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
+    .regex(
+      /^data:(image\/(png|jpe?g|webp|gif)|application\/pdf);base64,[A-Za-z0-9+/=]+$/,
+      'Must be a base64-encoded PNG, JPEG, WebP, GIF or PDF data URI.'
+    )
+    .max(MAX_REPORT_DATA_URI_LENGTH),
+  location: z.string().trim().min(1).max(200),
+  language: z.string().min(1).max(400),
 });
-export type GenerateCompleteRecommendationsInput = z.infer<typeof GenerateCompleteRecommendationsInputSchema>;
+export type GenerateCompleteRecommendationsInput = z.infer<
+  typeof GenerateCompleteRecommendationsInputSchema
+>;
 
-const GenerateCompleteRecommendationsOutputSchema = z.object({
-  recommendation: z.string().describe('A detailed, well-formatted markdown string containing the full agricultural recommendation. It should include sections for suggested crops, farming practices, and crop rotation strategies for maximum profit.'),
-  disclaimer: z.string().describe('A friendly disclaimer stating that these are AI-generated suggestions and local experts should be consulted for critical decisions.'),
+const OutputSchema = zv4.object({
+  recommendation: zv4
+    .string()
+    .describe('Well-formatted markdown: crops, practices, poly house option, rotation plan, profit.'),
+  disclaimer: zv4
+    .string()
+    .describe('Friendly note: AI-generated; consult a local agricultural expert for critical decisions.'),
 });
-export type GenerateCompleteRecommendationsOutput = z.infer<typeof GenerateCompleteRecommendationsOutputSchema>;
+export type GenerateCompleteRecommendationsOutput = zv4.infer<typeof OutputSchema>;
 
-export async function generateCompleteRecommendations(input: GenerateCompleteRecommendationsInput): Promise<GenerateCompleteRecommendationsOutput> {
-  return completeRecommendationsFlow(input);
-}
+const TASK = `You are also an agricultural scientist specialising in soil health, crop management and protected cultivation (poly house / polyhouse / greenhouse / polytunnel farming) for profitability. The farmer has attached a soil test report and given the farm's location.
 
-const prompt = ai.definePrompt({
-  name: 'generateCompleteRecommendationsPrompt',
-  input: { schema: GenerateCompleteRecommendationsInputSchema },
-  output: { schema: GenerateCompleteRecommendationsOutputSchema },
-  prompt: `You are an expert agricultural scientist specializing in soil health, crop management, and protected cultivation (poly house / polyhouse / greenhouse / polytunnel farming) for profitability. A farmer has provided their soil test report and location. Your task is to provide a complete set of agricultural recommendations covering both open-field and poly house options where relevant.
+Read the report in detail. From its findings and the location, write clear, well-structured markdown covering:
 
-Analyze the provided soil test report in detail. Based on the report's findings and the user's location, provide the following in a clear, well-structured response:
+1. **Best crops to plant:** 3 to 5 crops suited to these soil conditions and this location, with potential profitability in mind. Where it helps, say which do well in the open field and which would pay better under a poly house.
+2. **Best farming practices:** soil preparation, fertiliser needs taken from the report's figures, irrigation (drip / fertigation) and pest management.
+3. **Poly house farming option:** whether protected cultivation suits this farmer: the 1 to 3 crops that would gain most, a suitable structure type and covering material for the local climate, climate and humidity control, a drip and fertigation schedule, integrated pest and disease management inside the structure, and an indicative cost, yield and return comparison with the open field. If it is clearly not viable here, say so and why.
+4. **Crop rotation plan:** a 2 to 3 year rotation using the recommended crops, with why it protects soil health and income; where a poly house is recommended, also a year-round cropping calendar for it.
+5. **Maximising profit:** point out the choices that matter most for the farmer's return, including premium markets a poly house can open.
 
-1.  **Best Crops to Plant:** Recommend 3-5 crops that are best suited for the soil conditions and location, with a focus on potential profitability. Where appropriate, indicate which crops perform well in open-field conditions and which would be more profitable under poly house / greenhouse cultivation.
-2.  **Best Farming Practices:** Detail the specific farming practices the user should adopt. This should include advice on soil preparation, fertilizer requirements (based on the report), irrigation techniques (drip / fertigation), and pest management.
-3.  **Poly House Farming Option:** Add a clearly labeled section that evaluates whether poly house farming (polyhouse, polytunnel, or greenhouse / protected cultivation) is suitable for this farmer. Cover: which 1-3 crops would benefit most under polyhouse, recommended polyhouse type and covering material for the local climate, climate and humidity control, drip irrigation and fertigation schedule, integrated pest and disease management inside the structure, and an indicative cost / yield / ROI comparison vs open-field. If poly house farming is clearly not viable for the location or budget, say so and explain why.
-4.  **Crop Rotation Plan:** Suggest a 2-3 year crop rotation plan using the recommended crops to ensure long-term soil health and sustained profitability. Where polyhouse is recommended, also suggest a year-round polyhouse cropping calendar. Explain why this rotation is beneficial.
-5.  **Maximize Profit:** Throughout your recommendations, emphasize strategies and choices that will lead to maximum profit for the farmer, including premium-market opportunities unlocked by polyhouse production.
+Give the disclaimer separately: these are AI-generated suggestions, and a local agricultural expert should be consulted for critical decisions.
 
-Finally, include a friendly disclaimer. The disclaimer should state that these are AI-generated suggestions and that for critical decisions, consulting a local agricultural expert is highly recommended.
+If the attachment is not a soil test report, say so plainly in the recommendation instead of guessing values.`;
 
-IMPORTANT: You must respond entirely in the following language: {{{language}}}
+export async function generateCompleteRecommendations(
+  rawInput: GenerateCompleteRecommendationsInput
+): Promise<GenerateCompleteRecommendationsOutput> {
+  const input = GenerateCompleteRecommendationsInputSchema.parse(rawInput);
 
-Location: {{{location}}}
-Soil Test Report: {{media url=soilTestReportDataUri}}
-`,
-});
+  const system = advisorSystem(TASK, input.language);
+  const content = [
+    mediaBlock(input.soilTestReportDataUri),
+    { type: 'text' as const, text: tagged('farm_details', `Location: ${input.location}`) },
+  ];
 
-
-const completeRecommendationsFlow = ai.defineFlow(
-  {
-    name: 'completeRecommendationsFlow',
-    inputSchema: GenerateCompleteRecommendationsInputSchema,
-    outputSchema: GenerateCompleteRecommendationsOutputSchema,
-  },
-  async (input) => {
-    let response;
-    try {
-      response = await prompt(input, { model: primaryModel });
-    } catch (e) {
-      console.warn("Primary model failed for completeRecommendationsFlow, trying fallback", e);
-      response = await prompt(input, { model: fallbackModel });
-    }
-
-    if (!response || !response.output) {
-      throw new Error('No output from prompt after trying primary and fallback models.');
-    }
-    return response.output;
+  // Counting is free and exact; it keeps an oversized PDF from being billed.
+  const measuredInputTokens = await countInputTokens({ tier: 'vision', system, content });
+  if (measuredInputTokens > MAX_REPORT_INPUT_TOKENS) {
+    throw guardError('input_too_large');
   }
-);
+
+  return generateStructured({
+    flow: 'complete_recommendations',
+    tier: 'vision',
+    system,
+    content,
+    schema: OutputSchema,
+    maxTokens: 14000,
+    // The photo or PDF is read either way; most of this call's cost is the
+    // long written plan. Low effort keeps the reasoning short (as in the
+    // sister site, where it halved this flow's cost).
+    effort: 'low',
+    measuredInputTokens,
+  });
+}

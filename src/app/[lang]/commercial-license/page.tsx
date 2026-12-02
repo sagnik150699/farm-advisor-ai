@@ -5,7 +5,7 @@ import { defaultLanguage, languages, type Language } from '@/lib/i18n';
 import {
   buildLicenseMetadata,
   CommercialLicenseContent,
-} from '../../commercial-license/license-content';
+} from '../../(en)/commercial-license/license-content';
 
 const LANGUAGE_CODES = languages.map(({ value }) => value);
 

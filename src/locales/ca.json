@@ -159,7 +159,7 @@
   "readAloud": "Llegeix en veu alta",
   "audioFailed": {
     "title": "Error d'Àudio",
-    "description": "No s'ha pogut generar l'àudio per al text."
+    "description": "El vostre navegador o dispositiu no té cap veu per a aquest idioma, de manera que el text no es pot llegir en veu alta."
   },
   "followUp": {
     "placeholder": "Feu una pregunta de seguiment...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Tots els drets reservats.",
     "orgPrompt": "El necessites per a la teva organització?",
-    "reviewLicensing": "Consulta les llicències comercials"
+    "reviewLicensing": "Consulta les llicències comercials",
+    "privacy": "Privadesa"
+  },
+  "cookieConsent": {
+    "title": "Galetes i privadesa",
+    "message": "Fem servir una galeta essencial que protegeix les funcions d'IA dels bots. Amb el vostre permís, també fem servir Google Analytics per veure quines funcions s'utilitzen i millorar l'aplicació.",
+    "accept": "Accepta",
+    "reject": "Rebutja",
+    "privacyLink": "Detalls de privadesa",
+    "settings": "Configuració de galetes"
   }
 }

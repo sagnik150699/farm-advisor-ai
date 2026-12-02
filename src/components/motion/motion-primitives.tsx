@@ -204,25 +204,39 @@ export function MotionCounter({ value, className }: MotionCounterProps) {
 
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { stiffness: 80, damping: 22 });
-  const [display, setDisplay] = useState(reduceMotion || numericPart === null ? value : '0' + suffix);
+  // The real value is what the server renders, so the page reads correctly to
+  // crawlers and without JavaScript. The count-up plays only for a counter
+  // that is still below the screen when the page loads.
+  const [display, setDisplay] = useState(value);
+  const [counting, setCounting] = useState(false);
 
   useEffect(() => {
     if (numericPart === null || reduceMotion) {
       setDisplay(value);
       return;
     }
-    if (isInView) {
-      motionValue.set(numericPart);
+    const box = ref.current?.getBoundingClientRect();
+    if (box && box.top > window.innerHeight) {
+      setDisplay('0' + suffix);
+      setCounting(true);
+    } else {
+      setDisplay(value);
     }
-  }, [isInView, numericPart, motionValue, reduceMotion, value]);
+  }, [numericPart, reduceMotion, suffix, value]);
 
   useEffect(() => {
-    if (numericPart === null || reduceMotion) return;
+    if (counting && isInView && numericPart !== null) {
+      motionValue.set(numericPart);
+    }
+  }, [counting, isInView, numericPart, motionValue]);
+
+  useEffect(() => {
+    if (!counting) return;
     const unsub = springValue.on('change', (v) => {
       setDisplay(Math.round(v) + suffix);
     });
     return unsub;
-  }, [springValue, suffix, numericPart, reduceMotion]);
+  }, [counting, springValue, suffix]);
 
   return (
     <span ref={ref} className={className}>

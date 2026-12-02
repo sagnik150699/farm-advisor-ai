@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { handlePestIdentification, handleFollowUpRemedyQuestion } from '@/lib/actions';
+import { handlePestIdentification, handleFollowUpRemedyQuestion } from '@/lib/client-actions';
 import { useReadAloud } from '@/hooks/use-read-aloud';
 import {
   getFileAnalyticsDetails,
@@ -102,7 +102,6 @@ const RemedyChat = ({
         isLoading: loadingAudio,
         isPlaying,
         activeId: activeAudio,
-        audioRef,
     } = useReadAloud();
 
      useEffect(() => {
@@ -276,7 +275,6 @@ const RemedyChat = ({
               {isRecording ? <MicOff /> : <Mic />}
             </Button>
           </form>
-           <audio ref={audioRef} className="hidden" />
         </div>
     )
 }
@@ -293,7 +291,7 @@ export function PestIdentification() {
   const [crop, setCrop] = useState<CropType>();
   const [completedCrop, setCompletedCrop] = useState<CropType>();
   const imgRef = useRef<HTMLImageElement | null>(null);
-  const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
+  const { readAloud, isLoading: loadingAudio, isPlaying } = useReadAloud();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -563,7 +561,6 @@ export function PestIdentification() {
           </motion.div>
         )}
       </AnimatePresence>
-       <audio ref={audioRef} className="hidden" />
     </Card>
   );
 }

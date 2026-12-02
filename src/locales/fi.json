@@ -159,7 +159,7 @@
   "readAloud": "Lue ääneen",
   "audioFailed": {
     "title": "Äänivirhe",
-    "description": "Ääntä ei voitu luoda tekstille."
+    "description": "Selaimessasi tai laitteessasi ei ole ääntä tälle kielelle, joten tekstiä ei voi lukea ääneen."
   },
   "followUp": {
     "placeholder": "Kysy jatkokysymys...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Kaikki oikeudet pidätetään.",
     "orgPrompt": "Tarvitsetko tämän organisaatiollesi?",
-    "reviewLicensing": "Katso kaupalliset lisenssit"
+    "reviewLicensing": "Katso kaupalliset lisenssit",
+    "privacy": "Tietosuoja"
+  },
+  "cookieConsent": {
+    "title": "Evästeet ja tietosuoja",
+    "message": "Käytämme yhtä välttämätöntä evästettä, joka suojaa tekoälytoimintoja boteilta. Luvallasi käytämme myös Google Analyticsia nähdäksemme, mitä toimintoja käytetään, jotta voimme parantaa sovellusta.",
+    "accept": "Hyväksy",
+    "reject": "Hylkää",
+    "privacyLink": "Tietosuojatiedot",
+    "settings": "Evästeasetukset"
   }
 }

@@ -30,7 +30,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { handleCropRecommendation, handleLocationDetails, handleGuessSoilType, handleFollowUpCropQuestion } from '@/lib/actions';
+import { handleCropRecommendation, handleLocationDetails, handleFollowUpCropQuestion } from '@/lib/client-actions';
+import { LocationInput } from '@/components/location-input';
+import { useAutoLocation } from '@/hooks/use-auto-location';
 import { useReadAloud } from '@/hooks/use-read-aloud';
 import { trackAnalyticsEvent } from '@/lib/analytics';
 import type { GenerateCropRecommendationsOutput } from '@/ai/flows/generate-crop-recommendations';
@@ -56,7 +58,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
     const [isRecording, setIsRecording] = useState(false);
-    const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
+    const { readAloud, isLoading: loadingAudio, isPlaying } = useReadAloud();
     const recognitionRef = useRef<SpeechRecognition | null>(null);
 
      useEffect(() => {
@@ -211,7 +213,6 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
               {isRecording ? <MicOff /> : <Mic />}
             </Button>
           </form>
-           <audio ref={audioRef} className="hidden" />
         </div>
     )
 }
@@ -225,123 +226,10 @@ interface CropRecommendationProps {
 export function CropRecommendation({ form, loading, setLoading }: CropRecommendationProps) {
   const { t, language } = useI18n();
   const reduceMotion = useReducedMotion();
-  const [loadingLocation, setLoadingLocation] = useState(false);
   const [result, setResult] = useState<{ cropRecommendations: string } | null>(null);
   const { toast } = useToast();
-  const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
-
-
-  const handleGeoLocation = () => {
-    void trackAnalyticsEvent('geolocation_requested');
-
-    if (!navigator.geolocation) {
-      void trackAnalyticsEvent('geolocation_failed', {
-        reason: 'not_supported',
-      });
-      toast({
-        variant: 'destructive',
-        title: t('geolocationNotSupported.title'),
-        description: t('geolocationNotSupported.description'),
-      });
-      return;
-    }
-
-    setLoadingLocation(true);
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        try {
-          const locationResponse = await handleLocationDetails({ latitude, longitude });
-
-          if (locationResponse.success && locationResponse.data) {
-            const { location, weatherPatterns } = locationResponse.data;
-            form.setValue('location', location, { shouldValidate: true });
-            form.setValue('weatherPatterns', weatherPatterns, { shouldValidate: true });
-            void trackAnalyticsEvent('geolocation_success', {
-              location_chars: location.length,
-            });
-            toast({
-              title: t('locationDetected.title'),
-              description: t('locationDetected.description'),
-            });
-            await handleSoilTypeGuess(location);
-          } else {
-            const errorMsg = locationResponse.error || 'Failed to get location details.';
-            console.error("Geolocation API error:", errorMsg);
-            void trackAnalyticsEvent('geolocation_failed', {
-              reason: 'location_lookup_failed',
-            });
-            toast({
-              variant: 'destructive',
-              title: t('error.title'),
-              description: errorMsg,
-            });
-          }
-        } catch (apiError: any) {
-          console.error("Geolocation API error:", apiError);
-          void trackAnalyticsEvent('geolocation_failed', {
-            reason: 'location_lookup_exception',
-          });
-          toast({
-            variant: 'destructive',
-            title: t('error.title'),
-            description: apiError.message || t('geolocationError.descriptionApi'),
-          });
-        } finally {
-          setLoadingLocation(false);
-        }
-      },
-      (error) => {
-        console.error(`Geolocation error: Code ${error.code}, Message: ${error.message}`);
-        let description = t('geolocationError.description');
-        let reason = 'unknown';
-        if (error.code === error.PERMISSION_DENIED) {
-          description = t('geolocationError.permissionDenied');
-          reason = 'permission_denied';
-        } else if (error.code === error.TIMEOUT) {
-          description = t('geolocationError.timeout');
-          reason = 'timeout';
-        }
-        void trackAnalyticsEvent('geolocation_failed', { reason });
-        toast({
-          variant: 'destructive',
-          title: t('geolocationError.title'),
-          description: `${description}`,
-        });
-        setLoadingLocation(false);
-      },
-      {
-        enableHighAccuracy: false,
-        timeout: 120000,
-        maximumAge: 0,
-      }
-    );
-  };
-
-  const handleSoilTypeGuess = async (location: string) => {
-    if (!location) return;
-    try {
-      const response = await handleGuessSoilType({ location });
-      if (response.success && response.data) {
-        const soilType = response.data.soilType;
-        form.setValue('soilType', soilType, { shouldValidate: true });
-        void trackAnalyticsEvent('soil_type_guess_success', {
-          soil_type: soilType,
-        });
-         toast({
-          title: t('soilTypeGuessed.title'),
-          description: `${t('soilTypeGuessed.description')} ${t(`soilType.${soilType.toLowerCase().replace(/ and /g, 'And')}`)}`
-        });
-      } else {
-        // Don't show an error toast if soil guess fails, it's a non-critical enhancement
-        console.warn("Failed to guess soil type:", response.error);
-      }
-    } catch (error) {
-       console.error("Exception in handleSoilTypeGuess:", error);
-    }
-  };
-
+  const { readAloud, isLoading: loadingAudio, isPlaying } = useReadAloud();
+  const { locate, guessSoilType, loadingLocation } = useAutoLocation(form);
 
   async function onSubmit(values: CropRecFormType) {
     setLoading(true);
@@ -395,7 +283,7 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-end">
-                <Button type="button" variant="default" onClick={handleGeoLocation} disabled={loadingLocation} className="w-full sm:w-auto">
+                <Button type="button" variant="default" onClick={() => locate()} disabled={loadingLocation} className="w-full sm:w-auto">
                   {loadingLocation ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
@@ -412,10 +300,25 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
                   <FormItem>
                     <FormLabel>{t('location')}</FormLabel>
                     <FormControl>
-                      <Input
+                      <LocationInput
+                        value={field.value}
+                        onChange={field.onChange}
                         placeholder={t('location.placeholder')}
-                        {...field}
-                        onBlur={() => handleSoilTypeGuess(field.value)}
+                        onBlur={() => guessSoilType(field.value)}
+                        onLocationSelect={async (place, latitude, longitude) => {
+                          // A chosen place also fills the weather pattern and suggests a soil type.
+                          if (latitude !== undefined && longitude !== undefined) {
+                            try {
+                              const response = await handleLocationDetails({ latitude, longitude, place });
+                              if (response.success && response.data) {
+                                form.setValue('weatherPatterns', response.data.weatherPatterns, { shouldValidate: true });
+                              }
+                            } catch (error) {
+                              console.warn('Failed to fill in the weather pattern:', error);
+                            }
+                          }
+                          await guessSoilType(place);
+                        }}
                       />
                     </FormControl>
                     <FormMessage />
@@ -522,7 +425,6 @@ export function CropRecommendation({ form, loading, setLoading }: CropRecommenda
           </motion.div>
         )}
       </AnimatePresence>
-       <audio ref={audioRef} className="hidden" />
     </Card>
   );
 }

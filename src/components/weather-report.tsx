@@ -13,7 +13,7 @@ import { Thermometer, Droplets, Wind, CloudSun, Loader2 } from "lucide-react";
 import { useI18n } from "@/context/i18n-provider";
 import { useToast } from '@/hooks/use-toast';
 import { trackAnalyticsEvent } from '@/lib/analytics';
-import { handleGetWeatherReport } from '@/lib/actions';
+import { handleGetWeatherReport } from '@/lib/client-actions';
 import type { GetWeatherReportOutput } from '@/ai/flows/get-weather-report';
 
 interface WeatherReportProps {

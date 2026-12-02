@@ -20,7 +20,7 @@ import {
 import { TrendingUp, Loader2 } from "lucide-react";
 import { useI18n } from "@/context/i18n-provider";
 import { trackAnalyticsEvent } from '@/lib/analytics';
-import { handleGetMarketPrices } from '@/lib/actions';
+import { handleGetMarketPrices } from '@/lib/client-actions';
 import type { GetMarketPricesOutput } from '@/ai/flows/get-market-prices';
 import { useToast } from '@/hooks/use-toast';
 

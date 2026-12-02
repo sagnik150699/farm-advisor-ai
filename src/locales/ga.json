@@ -159,7 +159,7 @@
   "readAloud": "Léigh os ard",
   "audioFailed": {
     "title": "Theip ar an Fuaim",
-    "description": "Níorbh fhéidir fuaim a ghiniúint don téacs."
+    "description": "Níl guth don teanga seo ag do bhrabhsálaí ná ag do ghléas, mar sin ní féidir an téacs a léamh os ard."
   },
   "followUp": {
     "placeholder": "Cuir ceist leantach...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Gach ceart ar cosaint.",
     "orgPrompt": "An bhfuil sé seo uait do d’eagraíocht?",
-    "reviewLicensing": "Féach ar cheadúnú tráchtála"
+    "reviewLicensing": "Féach ar cheadúnú tráchtála",
+    "privacy": "Príobháideachas"
+  },
+  "cookieConsent": {
+    "title": "Fianáin agus príobháideachas",
+    "message": "Úsáidimid fianán riachtanach amháin a chosnaíonn na gnéithe AI ar róbónna. Le do chead, úsáidimid Google Analytics freisin chun a fheiceáil cé na gnéithe a úsáidtear, ionas gur féidir linn an aip a fheabhsú.",
+    "accept": "Glac leis",
+    "reject": "Diúltaigh",
+    "privacyLink": "Sonraí príobháideachais",
+    "settings": "Socruithe fianán"
   }
 }

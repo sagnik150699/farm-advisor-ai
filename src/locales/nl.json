@@ -159,7 +159,7 @@
   "readAloud": "Lees voor",
   "audioFailed": {
     "title": "Audio Mislukt",
-    "description": "Kon geen audio genereren voor de tekst."
+    "description": "Uw browser of apparaat heeft geen stem voor deze taal, dus de tekst kan niet worden voorgelezen."
   },
   "followUp": {
     "placeholder": "Stel een vervolgvraag...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Alle rechten voorbehouden.",
     "orgPrompt": "Nodig voor jouw organisatie?",
-    "reviewLicensing": "Bekijk commerciële licenties"
+    "reviewLicensing": "Bekijk commerciële licenties",
+    "privacy": "Privacy"
+  },
+  "cookieConsent": {
+    "title": "Cookies en privacy",
+    "message": "We gebruiken één essentiële cookie die de AI-functies tegen bots beschermt. Met uw toestemming gebruiken we ook Google Analytics om te zien welke functies worden gebruikt, zodat we de app kunnen verbeteren.",
+    "accept": "Accepteren",
+    "reject": "Weigeren",
+    "privacyLink": "Privacydetails",
+    "settings": "Cookie-instellingen"
   }
 }

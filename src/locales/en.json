@@ -159,7 +159,7 @@
   "readAloud": "Read aloud",
   "audioFailed": {
     "title": "Audio Failed",
-    "description": "Could not generate audio for the text."
+    "description": "Your browser or device has no voice for this language, so the text cannot be read aloud."
   },
   "followUp": {
     "placeholder": "Ask a follow-up question...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "All rights reserved.",
     "orgPrompt": "Need this for your organization?",
-    "reviewLicensing": "Review commercial licensing"
+    "reviewLicensing": "Review commercial licensing",
+    "privacy": "Privacy"
+  },
+  "cookieConsent": {
+    "title": "Cookies and privacy",
+    "message": "We use one essential cookie that keeps the AI features safe from bots. With your permission, we also use Google Analytics to see which features are used so we can improve the app.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "privacyLink": "Privacy details",
+    "settings": "Cookie settings"
   }
 }

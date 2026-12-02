@@ -31,6 +31,8 @@ export function GET() {
     '## Core Pages',
     `- [Homepage](${SITE_URL}/): Public product page for Farm Advisor AI, covering AI crop recommendations, AI plant doctor pest and disease diagnosis, organic and inorganic product suggestions, soil-report analysis, nearby crop prices, weather context, voice chat/read-aloud support, multilingual support, and protected-cultivation guidance.`,
     `- [Commercial licensing](${COMMERCIAL_LICENSE_URL}): Licensing page for government, NGO, private deployment, white-label delivery, reseller use, SaaS integration, branding changes, regional agronomy customization, product-catalogue customization, and workflow customization.`,
+    `- [FAQ](${SITE_URL}/faq): Short answers for growers about crop suggestions, plant disease diagnosis from a photo, soil reports, languages, voice, data use and cost.`,
+    `- [Privacy and data use](${SITE_URL}/privacy): What data the app handles and which services see it.`,
     '',
     '## AI References',
     `- [Full AI reference](${LLMS_FULL_TXT_URL}): Expanded Markdown reference with canonical URLs, product facts, workflow descriptions, commercial licensing details, FAQ content, citation guidance, and safety notes.`,

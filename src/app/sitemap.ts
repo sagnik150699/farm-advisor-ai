@@ -8,12 +8,16 @@ import {
   LLMS_TXT_URL,
   SITE_URL,
 } from '@/lib/site';
+import { FAQ_PATH } from '@/lib/faq-content';
+import { PRIVACY_PATH } from '@/lib/privacy-content';
 
 // Stable per-page dates. `new Date()` would stamp every URL with the build
 // time on every deploy, which trains Google to ignore <lastmod> entirely.
 // Bump these only when the page content actually changes.
 const HOME_LAST_MODIFIED = new Date('2026-06-04T00:00:00.000Z');
 const LICENSE_LAST_MODIFIED = new Date('2026-06-04T00:00:00.000Z');
+const PRIVACY_LAST_MODIFIED = new Date('2026-12-02T00:00:00.000Z');
+const FAQ_LAST_MODIFIED = new Date('2026-12-02T00:00:00.000Z');
 const LLMS_LAST_MODIFIED = new Date('2026-05-24T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -47,6 +51,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: value === 'en' ? 0.7 : 0.6,
       alternates: { languages: licenseLanguages },
     })),
+    {
+      url: `${SITE_URL}${FAQ_PATH}`,
+      lastModified: FAQ_LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}${PRIVACY_PATH}`,
+      lastModified: PRIVACY_LAST_MODIFIED,
+      changeFrequency: 'yearly' as const,
+      priority: 0.4,
+    },
     {
       url: LLMS_TXT_URL,
       lastModified: LLMS_LAST_MODIFIED,

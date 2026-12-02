@@ -46,3 +46,14 @@ firestore-debug.log
 
 # claude
 .claude
+# local secrets for the Workers dev server
+.dev.vars*
+*.cpuprofile
+/dist/
+.vinext/
+.cloudflare/
+
+# end-to-end test output
+/test-results/
+/playwright-report/
+!.dev.vars.e2e

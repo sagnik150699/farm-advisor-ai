@@ -159,7 +159,7 @@
   "readAloud": "Citește cu voce tare",
   "audioFailed": {
     "title": "Eroare Audio",
-    "description": "Nu s-a putut genera audio pentru text."
+    "description": "Browserul sau dispozitivul dvs. nu are o voce pentru această limbă, așa că textul nu poate fi citit cu voce tare."
   },
   "followUp": {
     "placeholder": "Pune o întrebare suplimentară...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Toate drepturile rezervate.",
     "orgPrompt": "Ai nevoie de asta pentru organizația ta?",
-    "reviewLicensing": "Vezi licențierea comercială"
+    "reviewLicensing": "Vezi licențierea comercială",
+    "privacy": "Confidențialitate"
+  },
+  "cookieConsent": {
+    "title": "Cookie-uri și confidențialitate",
+    "message": "Folosim un singur cookie esențial, care protejează funcțiile de AI împotriva boților. Cu permisiunea dvs., folosim și Google Analytics pentru a vedea ce funcții sunt utilizate și a îmbunătăți aplicația.",
+    "accept": "Accept",
+    "reject": "Refuz",
+    "privacyLink": "Detalii despre confidențialitate",
+    "settings": "Setări cookie"
   }
 }

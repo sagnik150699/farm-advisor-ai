@@ -3,65 +3,17 @@
 /**
  * @fileOverview Shared "read aloud" behaviour for recommendation and remedy text.
  *
- * Browser-first: if the visitor's device has a Web Speech voice for the active
- * language we speak locally — instant, free, and zero bytes over the wire.
- * Only when no local voice exists do we fall back to the Gemini TTS flow, which
- * returns an uncompressed WAV data URI (~48 KB per second of audio).
+ * Uses only the browser's built-in speechSynthesis: free, instant, and this
+ * site's servers generate no audio. If the device has no voice for the active
+ * language, the visitor is told that audio is unavailable.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { handleTextToSpeech } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import { useI18n } from '@/context/i18n-provider';
+import { chunkText, pickVoice } from '@/lib/speech';
 
 export const DEFAULT_AUDIO_ID = 'default';
-
-/**
- * Chrome silently truncates utterances longer than ~15s, so we queue the text
- * as sentence-aligned chunks instead of one long utterance.
- */
-const MAX_CHUNK_CHARS = 180;
-
-function chunkForSpeech(text: string): string[] {
-  const sentences = text.match(/[^.!?\n]+[.!?]*\s*|\n+/g) ?? [text];
-  const chunks: string[] = [];
-  let current = '';
-
-  for (const sentence of sentences) {
-    if (current && current.length + sentence.length > MAX_CHUNK_CHARS) {
-      chunks.push(current);
-      current = '';
-    }
-    // A single sentence can still exceed the budget; split it on whitespace.
-    if (sentence.length > MAX_CHUNK_CHARS) {
-      for (const word of sentence.split(/\s+/)) {
-        if (current.length + word.length + 1 > MAX_CHUNK_CHARS) {
-          chunks.push(current);
-          current = '';
-        }
-        current += (current ? ' ' : '') + word;
-      }
-    } else {
-      current += sentence;
-    }
-  }
-
-  if (current.trim()) chunks.push(current);
-  return chunks.filter((chunk) => chunk.trim().length > 0);
-}
-
-/** Picks the best local voice for `language`, or null when the device has none. */
-function pickVoice(voices: SpeechSynthesisVoice[], language: string): SpeechSynthesisVoice | null {
-  const matches = voices.filter(
-    (voice) => voice.lang?.toLowerCase().split(/[-_]/)[0] === language.toLowerCase()
-  );
-  if (matches.length === 0) return null;
-  return (
-    matches.find((voice) => voice.default) ??
-    matches.find((voice) => voice.localService) ??
-    matches[0]
-  );
-}
 
 export function useReadAloud() {
   const { t, language } = useI18n();
@@ -71,17 +23,12 @@ export function useReadAloud() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  const audioRef = useRef<HTMLAudioElement>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   // Bumped on every stop/new request so late callbacks from a cancelled
-  // utterance or an in-flight Gemini request can be ignored.
+  // utterance can be ignored.
   const generationRef = useRef(0);
   const activeIdRef = useRef<string | null>(null);
   const busyRef = useRef(false);
-  // Generation the <audio> element is currently serving. `pause()` fires its
-  // event asynchronously, so without this a stopped clip can clear the state
-  // of the request that replaced it.
-  const audioGenerationRef = useRef(-1);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -116,27 +63,20 @@ export function useReadAloud() {
     ) {
       window.speechSynthesis.cancel();
     }
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
     resetState();
   }, [resetState]);
 
-  const notifyFailure = useCallback(
-    (description?: string) => {
-      toast({
-        variant: 'destructive',
-        title: t('audioFailed.title'),
-        description: description || t('audioFailed.description'),
-      });
-    },
-    [t, toast]
-  );
+  const notifyFailure = useCallback(() => {
+    toast({
+      variant: 'destructive',
+      title: t('audioFailed.title'),
+      description: t('audioFailed.description'),
+    });
+  }, [t, toast]);
 
   /**
-   * Speaks via the Web Speech API. Must stay fully synchronous up to the
-   * `speak()` call — iOS Safari only honours it inside the user gesture.
+   * Speaks via the Web Speech API. Stays fully synchronous up to the
+   * `speak()` call, because iOS Safari only honours it inside the user gesture.
    * Returns false when the device has no voice for the active language.
    */
   const speakLocally = useCallback(
@@ -151,7 +91,7 @@ export function useReadAloud() {
       const voice = pickVoice(voicesRef.current, language);
       if (!voice) return false;
 
-      const chunks = chunkForSpeech(text);
+      const chunks = chunkText(text);
       if (chunks.length === 0) return false;
 
       chunks.forEach((chunk, index) => {
@@ -176,7 +116,7 @@ export function useReadAloud() {
           if (generationRef.current !== generation) return;
           // `cancel()` surfaces as an error on some browsers; not worth a toast.
           if (event.error === 'interrupted' || event.error === 'canceled') return;
-          console.error('Local speech synthesis failed', event.error);
+          console.error('Speech synthesis failed', event.error);
           resetState();
           notifyFailure();
         };
@@ -187,38 +127,6 @@ export function useReadAloud() {
       return true;
     },
     [language, notifyFailure, resetState]
-  );
-
-  /** Server-rendered Gemini audio, used only when no local voice exists. */
-  const speakWithGemini = useCallback(
-    async (text: string, generation: number) => {
-      try {
-        const response = await handleTextToSpeech({ text });
-        if (generationRef.current !== generation) return;
-
-        if (!response.success || !response.data || !audioRef.current) {
-          console.error('Text-to-speech failed:', response.error);
-          resetState();
-          notifyFailure(response.error);
-          return;
-        }
-
-        audioGenerationRef.current = generation;
-        audioRef.current.src = response.data.audioDataUri;
-        audioRef.current.play().catch((error) => {
-          if (generationRef.current !== generation) return;
-          console.error('Audio play failed', error);
-          resetState();
-          notifyFailure();
-        });
-      } catch (error) {
-        if (generationRef.current !== generation) return;
-        console.error('An unexpected error occurred during text-to-speech:', error);
-        resetState();
-        notifyFailure();
-      }
-    },
-    [notifyFailure, resetState]
   );
 
   const readAloud = useCallback(
@@ -236,39 +144,13 @@ export function useReadAloud() {
       setActiveId(id);
       setIsLoading(true);
 
-      if (speakLocally(text, generation)) return;
-      void speakWithGemini(text, generation);
+      if (!speakLocally(text, generation)) {
+        resetState();
+        notifyFailure();
+      }
     },
-    [speakLocally, speakWithGemini, stop]
+    [notifyFailure, resetState, speakLocally, stop]
   );
 
-  useEffect(() => {
-    const audioElement = audioRef.current;
-    if (!audioElement) return;
-
-    const isCurrent = () => audioGenerationRef.current === generationRef.current;
-    const onPlaying = () => {
-      if (!isCurrent()) return;
-      setIsLoading(false);
-      setIsPlaying(true);
-    };
-    const onEnded = () => {
-      if (isCurrent()) resetState();
-    };
-    const onPause = () => {
-      if (isCurrent()) resetState();
-    };
-
-    audioElement.addEventListener('playing', onPlaying);
-    audioElement.addEventListener('ended', onEnded);
-    audioElement.addEventListener('pause', onPause);
-
-    return () => {
-      audioElement.removeEventListener('playing', onPlaying);
-      audioElement.removeEventListener('ended', onEnded);
-      audioElement.removeEventListener('pause', onPause);
-    };
-  }, [resetState]);
-
-  return { readAloud, stop, isLoading, isPlaying, activeId, audioRef };
+  return { readAloud, stop, isLoading, isPlaying, activeId };
 }

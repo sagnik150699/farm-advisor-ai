@@ -159,7 +159,7 @@
   "readAloud": "Czytaj na głos",
   "audioFailed": {
     "title": "Błąd Audio",
-    "description": "Nie można wygenerować audio dla tekstu."
+    "description": "Twoja przeglądarka lub urządzenie nie ma głosu dla tego języka, więc tekstu nie można odczytać na głos."
   },
   "followUp": {
     "placeholder": "Zadaj pytanie uzupełniające...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Wszelkie prawa zastrzeżone.",
     "orgPrompt": "Potrzebujesz tego dla swojej organizacji?",
-    "reviewLicensing": "Zobacz licencje komercyjne"
+    "reviewLicensing": "Zobacz licencje komercyjne",
+    "privacy": "Prywatność"
+  },
+  "cookieConsent": {
+    "title": "Pliki cookie i prywatność",
+    "message": "Używamy jednego niezbędnego pliku cookie, który chroni funkcje AI przed botami. Za Twoją zgodą korzystamy też z Google Analytics, aby sprawdzać, które funkcje są używane, i ulepszać aplikację.",
+    "accept": "Akceptuj",
+    "reject": "Odrzuć",
+    "privacyLink": "Szczegóły prywatności",
+    "settings": "Ustawienia plików cookie"
   }
 }

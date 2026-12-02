@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { handleCompleteRecommendation, handleFollowUpCropQuestion } from '@/lib/actions';
+import { handleCompleteRecommendation, handleFollowUpCropQuestion } from '@/lib/client-actions';
 import { useReadAloud } from '@/hooks/use-read-aloud';
 import {
   getFileAnalyticsDetails,
@@ -43,7 +43,7 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
     const reduceMotion = useReducedMotion();
     const [followUp, setFollowUp] = useState<FollowUpState>({ question: '', loading: false, messages: [] });
     const [isRecording, setIsRecording] = useState(false);
-    const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
+    const { readAloud, isLoading: loadingAudio, isPlaying } = useReadAloud();
     const recognitionRef = useRef<SpeechRecognition | null>(null);
 
      useEffect(() => {
@@ -197,7 +197,6 @@ const FollowUpChat = ({ recommendation }: { recommendation: string }) => {
               {isRecording ? <MicOff /> : <Mic />}
             </Button>
           </form>
-           <audio ref={audioRef} className="hidden" />
         </div>
     )
 }
@@ -214,7 +213,7 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
   const [fileName, setFileName] = useState('');
   const [result, setResult] = useState<{ recommendation: string; disclaimer: string } | null>(null);
   const { toast } = useToast();
-  const { readAloud, isLoading: loadingAudio, isPlaying, audioRef } = useReadAloud();
+  const { readAloud, isLoading: loadingAudio, isPlaying } = useReadAloud();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -372,7 +371,6 @@ export function CompleteRecommendation({ form }: CompleteRecommendationProps) {
           </motion.div>
         )}
       </AnimatePresence>
-       <audio ref={audioRef} className="hidden" />
     </Card>
   );
 }

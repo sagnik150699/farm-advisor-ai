@@ -159,7 +159,7 @@
   "readAloud": "Vorlesen",
   "audioFailed": {
     "title": "Audio fehlgeschlagen",
-    "description": "Audio für den Text konnte nicht generiert werden."
+    "description": "Ihr Browser oder Gerät hat keine Stimme für diese Sprache, daher kann der Text nicht vorgelesen werden."
   },
   "followUp": {
     "placeholder": "Stellen Sie eine Folgefrage...",
@@ -200,6 +200,15 @@
   "footer": {
     "rightsReserved": "Alle Rechte vorbehalten.",
     "orgPrompt": "Brauchst du das für deine Organisation?",
-    "reviewLicensing": "Kommerzielle Lizenzierung ansehen"
+    "reviewLicensing": "Kommerzielle Lizenzierung ansehen",
+    "privacy": "Datenschutz"
+  },
+  "cookieConsent": {
+    "title": "Cookies und Datenschutz",
+    "message": "Wir verwenden ein notwendiges Cookie, das die KI-Funktionen vor Bots schützt. Mit Ihrer Erlaubnis nutzen wir außerdem Google Analytics, um zu sehen, welche Funktionen verwendet werden, und die App zu verbessern.",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen",
+    "privacyLink": "Details zum Datenschutz",
+    "settings": "Cookie-Einstellungen"
   }
 }

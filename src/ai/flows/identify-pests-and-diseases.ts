@@ -1,92 +1,110 @@
-'use server';
 /**
- * @fileOverview An AI agent that identifies pests and diseases in plants from images.
+ * @fileOverview Diagnoses a plant pest or disease from a photo and suggests remedies.
  *
- * - identifyPestOrDisease - A function that handles the plant pest and disease identification process.
- * - IdentifyPestOrDiseaseInput - The input type for the identifyPestOrDisease function.
- * - IdentifyPestOrDiseaseOutput - The return type for the identifyPestOrDisease function.
+ * - identifyPestOrDisease - Runs the diagnosis.
+ * - IdentifyPestOrDiseaseInput - The input type.
+ * - IdentifyPestOrDiseaseOutput - The return type.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-import { primaryModel, fallbackModel } from '@/ai/model';
+import 'server-only';
+
+import { z } from 'zod';
+import * as zv4 from 'zod/v4';
+
+import { generateStructured, mediaBlock } from '@/ai/claude';
+import { advisorSystem } from '@/ai/prompt';
+
+/** About 5 MB of image once decoded, the largest single image the model accepts. */
+const MAX_PHOTO_DATA_URI_LENGTH = 6_900_000;
 
 const IdentifyPestOrDiseaseInputSchema = z.object({
   photoDataUri: z
     .string()
-    .describe(
-      "A photo of a plant, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-   language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
+    .regex(
+      /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/,
+      'Must be a base64-encoded PNG, JPEG, WebP or GIF data URI.'
+    )
+    .max(MAX_PHOTO_DATA_URI_LENGTH),
+  language: z.string().min(1).max(400),
 });
 export type IdentifyPestOrDiseaseInput = z.infer<typeof IdentifyPestOrDiseaseInputSchema>;
 
-const ProductSuggestionSchema = z.object({
-    name: z.string().describe('The name of the product.'),
-    buyLink: z.string().url().describe("A valid, working URL to a search results page for this product on a major online retailer (like amazon). The URL should be a search query (e.g., 'https://www.amazon.com/s?k=product+name'). This link must not be broken."),
-    imageUrl: z.string().url().describe("The direct URL of the product's thumbnail image from an e-commerce page. This must be a direct link to an image file (e.g., .jpg, .png), not a webpage. If a real image URL cannot be found, return an empty string.").optional(),
-    dataAiHint: z.string().describe('One or two keywords for the product image, e.g., "neem oil".'),
+const ProductSuggestionSchema = zv4.object({
+  name: zv4.string().describe('Product name.'),
+  dataAiHint: zv4.string().describe('One or two keywords for the product, e.g. "neem oil".'),
 });
 
-const IdentifyPestOrDiseaseOutputSchema = z.object({
-  diagnosis: z.string().describe('The diagnosis of the plant issue, pest or disease. If the image is not a plant or is unclear, state that you can only analyze clear images of plants.'),
-  organicRemedies: z.string().describe('Suggested organic remedies for the identified issue. If no plant is detected, state that remedies cannot be provided.'),
-  inorganicRemedies: z.string().describe('Suggested inorganic or chemical remedies for the identified issue. If no plant is detected, state that remedies cannot be provided.'),
-  suggestedOrganicProducts: z.array(ProductSuggestionSchema).describe('A list of up to 4 suggested organic products to buy for the remedies.'),
-  suggestedInorganicProducts: z.array(ProductSuggestionSchema).describe('A list of up to 4 suggested inorganic products to buy for the remedies.'),
-  disclaimer: z.string().describe('A friendly disclaimer stating that this is an AI-generated diagnosis and a local expert should be consulted for confirmation.'),
+// Model-facing schema: the model only names the product. The buy link is never
+// model-written (models invent URLs); it is built in code from the product name.
+// No product image URL is asked for either, for the same reason: the product
+// card shows its placeholder image.
+const ModelOutputSchema = zv4.object({
+  diagnosis: zv4
+    .string()
+    .describe('The plant issue, pest or disease. If the photo is not a clear plant, say so.'),
+  organicRemedies: zv4.string().describe('Organic remedies for the issue.'),
+  inorganicRemedies: zv4.string().describe('Inorganic or chemical remedies for the issue.'),
+  suggestedOrganicProducts: zv4
+    .array(ProductSuggestionSchema)
+    .describe('Up to 4 organic products to buy.'),
+  suggestedInorganicProducts: zv4
+    .array(ProductSuggestionSchema)
+    .describe('Up to 4 inorganic products to buy.'),
+  disclaimer: zv4
+    .string()
+    .describe('Friendly note: AI-generated diagnosis; confirm with a local expert.'),
 });
-export type IdentifyPestOrDiseaseOutput = z.infer<typeof IdentifyPestOrDiseaseOutputSchema>;
 
-export async function identifyPestOrDisease(input: IdentifyPestOrDiseaseInput): Promise<IdentifyPestOrDiseaseOutput> {
-  return identifyPestOrDiseaseFlow(input);
+type ProductSuggestion = zv4.infer<typeof ProductSuggestionSchema>;
+type ProductSuggestionWithLink = ProductSuggestion & { buyLink: string; imageUrl?: string };
+
+export type IdentifyPestOrDiseaseOutput = Omit<
+  zv4.infer<typeof ModelOutputSchema>,
+  'suggestedOrganicProducts' | 'suggestedInorganicProducts'
+> & {
+  suggestedOrganicProducts: ProductSuggestionWithLink[];
+  suggestedInorganicProducts: ProductSuggestionWithLink[];
+};
+
+const TASK = `You are also an expert in plant pathology. The farmer has sent a photo of a plant. Diagnose the plant issue, pest or disease you can see, then suggest both organic and inorganic (chemical) remedies.
+
+For each remedy type, list up to 4 commercially available products. For each product give its name (for example "Neem Oil Concentrate") and one or two keywords describing it.
+
+End with a friendly disclaimer that this is an AI-generated diagnosis and that a local expert should confirm it.
+
+If the photo does not show a plant, or is too unclear to judge, say that you can only analyse clear photos of plants, explain that no diagnosis or remedies can be given, and return empty product lists.`;
+
+const MAX_PRODUCTS = 4;
+
+function withBuyLink(product: ProductSuggestion): ProductSuggestionWithLink {
+  return {
+    ...product,
+    buyLink: `https://www.amazon.com/s?k=${encodeURIComponent(product.name)}`,
+  };
 }
 
-const prompt = ai.definePrompt({
-  name: 'identifyPestOrDiseasePrompt',
-  input: { schema: IdentifyPestOrDiseaseInputSchema },
-  output: { schema: IdentifyPestOrDiseaseOutputSchema },
-  prompt: `You are an expert in plant pathology. A farmer will provide a photo of a plant and you must diagnose the plant issue, pest or disease. Then, suggest both organic and inorganic (chemical) remedies.
+export async function identifyPestOrDisease(
+  rawInput: IdentifyPestOrDiseaseInput
+): Promise<IdentifyPestOrDiseaseOutput> {
+  const input = IdentifyPestOrDiseaseInputSchema.parse(rawInput);
 
-For each remedy type (organic and inorganic), provide a list of up to 4 commercially available products. For each product, you must provide:
-1. The product name (e.g., "Neem Oil Concentrate").
-2. A valid, working search URL. To get this, generate a search query URL for the product on a major online retailer like Amazon for the user's likely region (e.g., amazon.de, amazon.fr, amazon.es). For example, for "Neem Oil", the URL should be 'https://www.amazon.com/s?k=Neem+Oil'. **The most important rule is that this URL must be a search link and must work.**
-3. A preview image URL. To get this, inspect a product page for a thumbnail or an Open Graph image meta tag (og:image). Provide the direct URL to that image. This must be a full, valid image URL ending in a file extension like .jpg or .png. It CANNOT be a webpage link. If you absolutely cannot find a real, direct image URL, you must return an empty string for the imageUrl.
-4. A 'dataAiHint' with one or two keywords for the product (e.g., "neem oil", "pesticide bottle").
+  const output = await generateStructured({
+    flow: 'pest_identification',
+    tier: 'vision',
+    system: advisorSystem(TASK, input.language),
+    content: [
+      mediaBlock(input.photoDataUri),
+      { type: 'text', text: 'Please diagnose the plant in this photo.' },
+    ],
+    schema: ModelOutputSchema,
+    maxTokens: 8000,
+  });
 
-Finally, include a friendly disclaimer. The disclaimer should state that this is an AI-generated diagnosis and that for confirmation, consulting a local expert is recommended.
-
-If the image is not a plant or is unclear, state that you can only analyze clear images of plants and cannot provide a diagnosis or remedies.
-
-IMPORTANT: You must provide your entire response, including the diagnosis, remedies, product names, and disclaimer, in the following language: {{{language}}}
-
-Photo: {{media url=photoDataUri}}
-`});
-
-const identifyPestOrDiseaseFlow = ai.defineFlow(
-  {
-    name: 'identifyPestOrDiseaseFlow',
-    inputSchema: IdentifyPestOrDiseaseInputSchema,
-    outputSchema: IdentifyPestOrDiseaseOutputSchema,
-  },
-  async input => {
-    if (!input.photoDataUri || !input.photoDataUri.startsWith('data:image/')) {
-        throw new Error('A valid plant image is required for identification.');
-    }
-
-    let result;
-    try {
-      const response = await prompt(input, { model: primaryModel });
-      result = response.output;
-    } catch (e) {
-      console.warn("Primary model failed for identifyPestOrDiseaseFlow, trying fallback", e);
-      const response = await prompt(input, { model: fallbackModel });
-      result = response.output;
-    }
-
-    if (!result) {
-      throw new Error('No output from prompt after trying primary and fallback models.');
-    }
-    return result;
-  }
-);
+  return {
+    ...output,
+    suggestedOrganicProducts: output.suggestedOrganicProducts.slice(0, MAX_PRODUCTS).map(withBuyLink),
+    suggestedInorganicProducts: output.suggestedInorganicProducts
+      .slice(0, MAX_PRODUCTS)
+      .map(withBuyLink),
+  };
+}

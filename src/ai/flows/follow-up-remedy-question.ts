@@ -1,69 +1,46 @@
-'use server';
 /**
- * @fileOverview An AI agent that answers follow-up questions about plant remedies.
+ * @fileOverview Answers a farmer's follow-up question about a plant remedy.
  *
- * - followUpRemedyQuestion - A function that handles answering follow-up questions.
- * - FollowUpRemedyQuestionInput - The input type for the followUpRemedyQuestion function.
- * - FollowUpRemedyQuestionOutput - The return type for the followUpRemedyQuestion function.
+ * - followUpRemedyQuestion - Answers the question.
+ * - FollowUpRemedyQuestionInput - The input type.
+ * - FollowUpRemedyQuestionOutput - The return type.
  */
 
-import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-import { primaryModel, fallbackModel } from '@/ai/model';
+import 'server-only';
+
+import { z } from 'zod';
+
+import { generateText } from '@/ai/claude';
+import { advisorSystem, tagged } from '@/ai/prompt';
 
 const FollowUpRemedyQuestionInputSchema = z.object({
-  diagnosis: z.string().describe('The original diagnosis of the plant issue.'),
-  remedy: z.string().describe('The specific remedy the user is asking about.'),
-  question: z.string().describe('The user\'s follow-up question.'),
-  language: z.string().describe('The language for the response (e.g., "English", "Polish", "Ukrainian").'),
+  diagnosis: z.string().max(20000),
+  remedy: z.string().max(20000),
+  question: z.string().trim().min(1).max(2000),
+  language: z.string().min(1).max(400),
 });
 export type FollowUpRemedyQuestionInput = z.infer<typeof FollowUpRemedyQuestionInputSchema>;
 
-const FollowUpRemedyQuestionOutputSchema = z.object({
-  answer: z.string().describe('The answer to the user\'s follow-up question.'),
-});
-export type FollowUpRemedyQuestionOutput = z.infer<typeof FollowUpRemedyQuestionOutputSchema>;
+export type FollowUpRemedyQuestionOutput = { answer: string };
 
-export async function followUpRemedyQuestion(input: FollowUpRemedyQuestionInput): Promise<FollowUpRemedyQuestionOutput> {
-  return followUpRemedyQuestionFlow(input);
+const TASK = `The farmer received the plant diagnosis in the <diagnosis> tags and the suggested remedy in the <remedy> tags, and now asks the question in the <question> tags. Answer that question directly, clearly and concisely, using the diagnosis and remedy as context. Reply with the answer only, as plain text.`;
+
+export async function followUpRemedyQuestion(
+  rawInput: FollowUpRemedyQuestionInput
+): Promise<FollowUpRemedyQuestionOutput> {
+  const input = FollowUpRemedyQuestionInputSchema.parse(rawInput);
+
+  const answer = await generateText({
+    flow: 'follow_up_remedy',
+    tier: 'advice',
+    system: advisorSystem(TASK, input.language),
+    content: [
+      tagged('diagnosis', input.diagnosis),
+      tagged('remedy', input.remedy),
+      tagged('question', input.question),
+    ].join('\n\n'),
+    maxTokens: 3000,
+  });
+
+  return { answer };
 }
-
-const prompt = ai.definePrompt({
-    name: 'followUpRemedyQuestionPrompt',
-    input: { schema: FollowUpRemedyQuestionInputSchema },
-    output: { schema: FollowUpRemedyQuestionOutputSchema },
-    prompt: `You are an expert agricultural advisor. Your role is to assist with farming-related questions. If the user asks a question that is not about agriculture, plant health, or farming practices, politely decline to answer and state that you can only help with farming topics.
-
-A user has received a diagnosis and a suggested remedy for their plant. They now have a follow-up question. Provide a clear and concise answer to their question based on the context provided.
-
-IMPORTANT: You must respond entirely in the following language: {{{language}}}
-
-Original Diagnosis: {{{diagnosis}}}
-Suggested Remedy: {{{remedy}}}
-User's Question: {{{question}}}
-
-Answer the user's question directly and helpfully.`,
-});
-
-
-const followUpRemedyQuestionFlow = ai.defineFlow(
-  {
-    name: 'followUpRemedyQuestionFlow',
-    inputSchema: FollowUpRemedyQuestionInputSchema,
-    outputSchema: FollowUpRemedyQuestionOutputSchema,
-  },
-  async (input) => {
-    let response;
-    try {
-      response = await prompt(input, { model: primaryModel });
-    } catch (e) {
-      console.warn("Primary model failed for followUpRemedyQuestionFlow, trying fallback", e);
-      response = await prompt(input, { model: fallbackModel });
-    }
-    
-    if (!response || !response.output) {
-      throw new Error('No output from prompt after trying primary and fallback models.');
-    }
-    return response.output;
-  }
-);

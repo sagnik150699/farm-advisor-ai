@@ -44,6 +44,68 @@ export type Language = typeof languages[number]['value'];
 
 export const defaultLanguage: Language = 'en';
 
+/** BCP-47 tags for <html lang> and the browser's speech APIs. */
+const htmlLangs: Record<Language, string> = {
+  en: 'en-GB',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  it: 'it-IT',
+  pl: 'pl-PL',
+  pt: 'pt-PT',
+  uk: 'uk-UA',
+  nl: 'nl-NL',
+  da: 'da-DK',
+  sv: 'sv-SE',
+  ro: 'ro-RO',
+  bg: 'bg-BG',
+  ca: 'ca-ES',
+  fi: 'fi-FI',
+  ga: 'ga-IE',
+  et: 'et-EE',
+  hu: 'hu-HU',
+};
+
+/** English names, used only to tell the AI which language to answer in. */
+const englishNames: Record<Language, string> = {
+  en: 'English',
+  es: 'Spanish',
+  fr: 'French',
+  de: 'German',
+  it: 'Italian',
+  pl: 'Polish',
+  pt: 'Portuguese',
+  uk: 'Ukrainian',
+  nl: 'Dutch',
+  da: 'Danish',
+  sv: 'Swedish',
+  ro: 'Romanian',
+  bg: 'Bulgarian',
+  ca: 'Catalan',
+  fi: 'Finnish',
+  ga: 'Irish',
+  et: 'Estonian',
+  hu: 'Hungarian',
+};
+
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(htmlLangs, value);
+}
+
+export function getHtmlLang(language: Language): string {
+  return htmlLangs[language] ?? htmlLangs[defaultLanguage];
+}
+
+export function getAiLanguageInstruction(language: string) {
+  // Only ever forward a known, safelisted language code into the prompt.
+  // Arbitrary caller-supplied strings are never injected as raw text here,
+  // since that would let a caller smuggle prompt-injection content through
+  // the "language" field.
+  const resolvedLanguage = isLanguage(language) ? language : defaultLanguage;
+
+  return `${englishNames[resolvedLanguage]}. Locale tag: ${getHtmlLang(resolvedLanguage)}. Use this language for the entire response, including headings, lists, units, prices, and disclaimers. Prefer the native script for this language.`;
+}
+
 export const translations = {
   en,
   es,

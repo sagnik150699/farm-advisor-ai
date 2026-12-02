@@ -1,0 +1,4 @@
+# Used only by the end-to-end tests (vite dev --mode e2e). These are NOT real
+# credentials: the tests talk to a local stand-in for the Claude API, and having
+# this file keeps the real key in .dev.vars out of the test run.
+ANTHROPIC_API_KEY=e2e-not-a-real-key
