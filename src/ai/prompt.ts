@@ -17,7 +17,15 @@ export function advisorSystem(task: string, language: string): string {
 /** Wraps farmer-supplied text in a tag, removing any copy of that tag from the text itself. */
 export function tagged(name: string, value: string): string {
   const ownTag = new RegExp(`<\\s*/?\\s*${name}\\b[^>]*>`, 'gi');
-  return `<${name}>\n${value.replace(ownTag, '').trim()}\n</${name}>`;
+  // Removing a tag can join the text around it into a new one
+  // ("</no</notes>tes>"), so repeat until nothing is left to remove. Every
+  // pass shortens the text, so this always ends.
+  let text = value;
+  for (let previous = ''; previous !== text; ) {
+    previous = text;
+    text = text.replace(ownTag, '');
+  }
+  return `<${name}>\n${text.trim()}\n</${name}>`;
 }
 
 /** Today's date in UTC, for prompts that reason about the season. */

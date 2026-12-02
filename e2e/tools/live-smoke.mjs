@@ -17,6 +17,12 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
+// The same rule the server uses to decide what counts as one visitor.
+import { addressScope } from '../../src/lib/address.ts';
+
+/** Must match SITE_ID in src/lib/site.ts: the pass is signed for this site only. */
+const SITE_ID = 'farm-advisor-ai';
+
 const args = process.argv.slice(2);
 const url = args.find((arg) => arg.startsWith('http')) ?? 'https://farmadvisorai.codingliquids.com';
 const useChrome = args.includes('--chrome');
@@ -72,9 +78,11 @@ try {
     const ip = /^ip=(.+)$/m.exec(trace)?.[1]?.trim();
     if (!ip) throw new Error('Could not read the visitor address from /cdn-cgi/trace');
 
-    const subject = createHash('sha256').update(`${secret}|${ip}`).digest('hex').slice(0, 32);
+    const subject = createHash('sha256').update(`${secret}|${addressScope(ip)}`).digest('hex').slice(0, 32);
     const expires = Math.floor(Date.now() / 1000) + 600;
-    const signature = createHmac('sha256', secret).update(`${expires}.${subject}`).digest('base64url');
+    const signature = createHmac('sha256', secret)
+      .update(`${SITE_ID}.${expires}.${subject}`)
+      .digest('base64url');
     await context.addCookies([
       {
         name: '__Host-human_pass',

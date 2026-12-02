@@ -6,28 +6,16 @@
 const hits = new Map<string, number[]>();
 const MAX_KEYS = 1000;
 
-function prune(key: string, windowStart: number): number[] {
-  const timestamps = hits.get(key) ?? [];
-  const kept = timestamps.filter((t) => t > windowStart);
-  if (kept.length > 0) {
-    hits.set(key, kept);
-  } else {
-    hits.delete(key);
-  }
-  return kept;
-}
-
-function pruneMapOpportunistically(windowStart: number) {
-  if (hits.size <= MAX_KEYS) {
-    return;
-  }
-  for (const [key, timestamps] of hits) {
-    const kept = timestamps.filter((t) => t > windowStart);
-    if (kept.length > 0) {
-      hits.set(key, kept);
-    } else {
-      hits.delete(key);
-    }
+/**
+ * Keeps the map bounded with a fixed amount of work per call: the oldest
+ * entries go first. An entry is moved to the end each time it is used, so the
+ * ones dropped are the callers that have been quiet the longest.
+ */
+function makeRoom(): void {
+  while (hits.size >= MAX_KEYS) {
+    const oldest = hits.keys().next().value;
+    if (oldest === undefined) return;
+    hits.delete(oldest);
   }
 }
 
@@ -35,15 +23,16 @@ export function isRateLimited(key: string, limit = 30, windowMs = 60_000): boole
   const now = Date.now();
   const windowStart = now - windowMs;
 
-  pruneMapOpportunistically(windowStart);
+  const recent = (hits.get(key) ?? []).filter((time) => time > windowStart);
+  hits.delete(key);
 
-  const timestamps = prune(key, windowStart);
-
-  if (timestamps.length >= limit) {
+  if (recent.length >= limit) {
+    hits.set(key, recent);
     return true;
   }
 
-  timestamps.push(now);
-  hits.set(key, timestamps);
+  recent.push(now);
+  makeRoom();
+  hits.set(key, recent);
   return false;
 }

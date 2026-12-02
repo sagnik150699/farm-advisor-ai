@@ -1,10 +1,13 @@
 import 'server-only';
 
+import { addressScope } from '@/lib/address';
 import { isProduction } from '@/lib/cf-env';
 
 export type RequestContext = {
   /** The visitor's address as Cloudflare saw it. */
   ip: string;
+  /** What per-visitor limits are counted against: the address, or the /64 of an IPv6 one. */
+  scope: string;
   getCookie(name: string): string | undefined;
   setCookie(name: string, value: string, maxAgeSeconds: number): void;
 };
@@ -26,6 +29,7 @@ export async function getRequestContext(): Promise<RequestContext | null> {
 
     return {
       ip,
+      scope: addressScope(ip),
       getCookie: (name) => cookieStore.get(name)?.value,
       setCookie: (name, value, maxAgeSeconds) => {
         cookieStore.set(name, value, {

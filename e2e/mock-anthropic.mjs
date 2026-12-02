@@ -175,6 +175,13 @@ function reply(body) {
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? '/', `http://127.0.0.1:${PORT}`);
 
+  // Only this machine talks to the stand-in. A web page that points some other
+  // name at 127.0.0.1 is turned away.
+  const host = (request.headers.host ?? '').toLowerCase();
+  if (host !== `127.0.0.1:${PORT}` && host !== `localhost:${PORT}`) {
+    return send(response, 403, { error: 'forbidden' });
+  }
+
   if (url.pathname === '/__health') return send(response, 200, { ok: true });
   if (url.pathname === '/__requests') return send(response, 200, requests);
   if (url.pathname === '/__reset') {

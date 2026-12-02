@@ -35,16 +35,21 @@ type Setup = { production?: boolean; budgetUsd?: string; withDatabase?: boolean 
 async function loadStore({ production = false, budgetUsd, withDatabase = true }: Setup = {}) {
   vi.resetModules()
   const { db, raw } = createDatabase()
+  // Work the store hands to the runtime to finish after the response.
+  const background: Promise<unknown>[] = []
   vi.doMock('@/lib/cf-env', () => ({
     isProduction: production,
     getDb: () => (withDatabase ? db : undefined),
     readEnv: (name: string) => (name === 'AI_MONTHLY_BUDGET_USD' ? budgetUsd : undefined),
+    keepAlive: (work: Promise<unknown>) => {
+      background.push(work)
+    },
   }))
   const store = await import('@/lib/guard-store')
   const spent = () =>
     (raw.prepare('SELECT spent_micro_usd AS spent FROM ai_budget').get() as { spent: number } | undefined)
       ?.spent ?? 0
-  return { store, raw, spent }
+  return { store, raw, spent, background }
 }
 
 const USD = 1_000_000
@@ -156,6 +161,77 @@ describe('daily quota', () => {
     // Another visitor, and another kind of feature, are unaffected.
     await store.takeDailyQuota('vision', 'visitor-b')
     await store.takeDailyQuota('advice', 'visitor-a')
+  })
+})
+
+describe('paid calls a visitor leaves unfinished', () => {
+  it('stops a visitor after six calls that never finished, and frees a place when one does', async () => {
+    const { store } = await loadStore()
+
+    const days: (string | null)[] = []
+    for (let call = 0; call < 6; call += 1) {
+      days.push(await store.startPaidCall('visitor-a'))
+    }
+    await expect(store.startPaidCall('visitor-a')).rejects.toMatchObject({ code: 'daily_limit' })
+
+    // Another visitor is unaffected.
+    await store.startPaidCall('visitor-b')
+
+    await store.finishPaidCall('visitor-a', days[0])
+    await store.startPaidCall('visitor-a')
+    await expect(store.startPaidCall('visitor-a')).rejects.toMatchObject({ code: 'daily_limit' })
+  })
+
+  it('leaves no mark behind when every call finishes', async () => {
+    const { store, raw } = await loadStore()
+    for (let call = 0; call < 20; call += 1) {
+      await store.finishPaidCall('visitor-a', await store.startPaidCall('visitor-a'))
+    }
+    const row = raw.prepare("SELECT used FROM daily_quota WHERE bucket = 'unfinished'").get()
+    expect(row).toEqual({ used: 0 })
+  })
+
+  it('does nothing without a database', async () => {
+    const { store } = await loadStore({ withDatabase: false })
+    expect(await store.startPaidCall('visitor-a')).toBeNull()
+    await store.finishPaidCall('visitor-a', null)
+  })
+})
+
+describe('clean-up of old rows', () => {
+  it('deletes rows past their keep time on the first use, then at most once an hour', async () => {
+    const { store, raw, background } = await loadStore()
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2026-12-02T09:00:00Z'))
+      await store.writeLookupCache('old', 1, 1000)
+      await store.writeLookupCache('fresh', 1, 3 * 24 * 60 * 60 * 1000)
+      raw.prepare("INSERT INTO daily_quota (day, bucket, subject, used) VALUES ('2026-11-01', 'vision', 'gone', 3)").run()
+      raw
+        .prepare(
+          "INSERT INTO ai_usage (at, site, flow, model, input_tokens, output_tokens, cost_micro_usd) VALUES (?, 's', 'f', 'm', 1, 1, 1)"
+        )
+        .run(Date.parse('2026-07-01T00:00:00Z'))
+
+      vi.setSystemTime(new Date('2026-12-02T10:00:00Z'))
+      await store.takeDailyQuota('lookup', 'visitor-a')
+      expect(background).toHaveLength(1)
+      await Promise.all(background)
+
+      expect(raw.prepare('SELECT key FROM lookup_cache').all()).toEqual([{ key: 'fresh' }])
+      expect(raw.prepare("SELECT COUNT(*) AS n FROM daily_quota WHERE subject = 'gone'").get()).toEqual({ n: 0 })
+      expect(raw.prepare('SELECT COUNT(*) AS n FROM ai_usage').get()).toEqual({ n: 0 })
+
+      // Within the hour: no second clean-up.
+      await store.takeDailyQuota('lookup', 'visitor-a')
+      expect(background).toHaveLength(1)
+
+      vi.setSystemTime(new Date('2026-12-02T11:00:01Z'))
+      await store.takeDailyQuota('lookup', 'visitor-a')
+      expect(background).toHaveLength(2)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 

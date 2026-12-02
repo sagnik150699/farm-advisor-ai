@@ -159,6 +159,47 @@ describe('search replies', () => {
     expect(await broken.text()).toContain('# Search Farm Advisor AI')
   })
 
+  it('refuses a body too large to be a question, without reading it all', async () => {
+    const post = (body: BodyInit, headers: Record<string, string> = {}) =>
+      handleAgentSearch(
+        new Request(SEARCH_URL, {
+          method: 'POST',
+          headers: { 'content-type': 'text/plain', 'cf-connecting-ip': '203.0.113.52', ...headers },
+          body,
+          // @ts-expect-error: Node needs this for a streamed body
+          duplex: 'half',
+        })
+      )
+
+    // Declared too large: refused from the header alone.
+    expect((await post('soil', { 'content-length': '900000' })).status).toBe(413)
+
+    // No honest length: the read stops as soon as the limit is passed.
+    let sent = 0
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        sent += 1
+        controller.enqueue(new Uint8Array(1024).fill(97))
+      },
+    })
+    expect((await post(endless)).status).toBe(413)
+    expect(sent).toBeLessThan(20)
+
+    // A question of ordinary size still works.
+    expect((await post('poly house farming')).status).toBe(200)
+  })
+
+  it('counts every address of one IPv6 /64 as the same searcher', async () => {
+    let refused = 0
+    for (let i = 0; i < 70; i += 1) {
+      const response = await get('soil report', {
+        headers: { 'cf-connecting-ip': `2001:db8:77:88::${(i + 1).toString(16)}` },
+      })
+      if (response.status === 429) refused += 1
+    }
+    expect(refused).toBe(10)
+  })
+
   it('limits how fast one address can search', async () => {
     let refused = 0
     for (let i = 0; i < 70; i += 1) {

@@ -9,9 +9,9 @@ import { guessSoilType, type GuessSoilTypeInput } from '@/ai/flows/guess-soil-ty
 import { followUpRemedyQuestion, type FollowUpRemedyQuestionInput } from '@/ai/flows/follow-up-remedy-question';
 import { followUpCropQuestion, type FollowUpCropQuestionInput } from '@/ai/flows/follow-up-crop-question';
 import { generateCompleteRecommendations, type GenerateCompleteRecommendationsInput } from '@/ai/flows/generate-complete-recommendations';
-import { isProduction, readEnv } from '@/lib/cf-env';
+import { isProduction, keepAlive, readEnv } from '@/lib/cf-env';
 import { GuardError, guardError, type ActionErrorCode } from '@/lib/errors';
-import { takeDailyQuota, type QuotaBucket } from '@/lib/guard-store';
+import { finishPaidCall, startPaidCall, takeDailyQuota, type QuotaBucket } from '@/lib/guard-store';
 import {
   HUMAN_PASS_COOKIE,
   HUMAN_PASS_TTL_SECONDS,
@@ -52,9 +52,10 @@ async function admit(): Promise<Admission> {
     return null;
   }
 
-  if (isRateLimited(context.ip, burstPerMinute())) throw guardError('rate_limited');
+  // Limits are counted per visitor: one address, or the /64 of an IPv6 one.
+  if (isRateLimited(context.scope, burstPerMinute())) throw guardError('rate_limited');
 
-  const subject = await subjectFor(context.ip);
+  const subject = await subjectFor(context.scope);
   if (humanCheckEnforced()) {
     const passed = await isPassValid(context.getCookie(HUMAN_PASS_COOKIE), subject);
     if (!passed) throw guardError('human_check_required');
@@ -67,25 +68,51 @@ async function spend(admission: Admission, bucket: QuotaBucket): Promise<void> {
   if (admission) await takeDailyQuota(bucket, admission.subject);
 }
 
+/**
+ * One call to the dearer models: the daily allowance first, then the call,
+ * marked while it runs so that calls a visitor starts and abandons are counted.
+ */
+async function paidCall<TOutput>(
+  admission: Admission,
+  bucket: 'vision' | 'advice',
+  call: () => Promise<TOutput>
+): Promise<TOutput> {
+  await spend(admission, bucket);
+  if (!admission) return call();
+
+  const startedOn = await startPaidCall(admission.subject);
+  try {
+    return await call();
+  } finally {
+    await finishPaidCall(admission.subject, startedOn);
+  }
+}
+
 async function handleAction<TOutput>(
   name: string,
   run: (admission: Admission) => Promise<TOutput>,
   errorMessage: string
 ): Promise<ActionResult<TOutput>> {
-  try {
-    const admission = await admit();
-    return { success: true, data: await run(admission) };
-  } catch (error) {
-    if (error instanceof GuardError) {
-      return { success: false, error: error.message, code: error.code };
+  const work = (async (): Promise<ActionResult<TOutput>> => {
+    try {
+      const admission = await admit();
+      return { success: true, data: await run(admission) };
+    } catch (error) {
+      if (error instanceof GuardError) {
+        return { success: false, error: error.message, code: error.code };
+      }
+      // Log the error's own text only. Inputs can hold a farmer's photo or words.
+      console.error(
+        `Error in action ${name}:`,
+        error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error'
+      );
+      return { success: false, error: errorMessage };
     }
-    // Log the error's own text only. Inputs can hold a farmer's photo or words.
-    console.error(
-      `Error in action ${name}:`,
-      error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error'
-    );
-    return { success: false, error: errorMessage };
-  }
+  })();
+  // A call that has started is paid for: let it finish and be written to the
+  // budget even if the visitor closes the page meanwhile.
+  keepAlive(work);
+  return work;
 }
 
 // Never throws, whatever a caller sends: an action must always return a result.
@@ -111,10 +138,10 @@ export async function verifyHuman(
     if (!humanCheckEnforced()) {
       return { ok: true, expiresAt: Date.now() + HUMAN_PASS_TTL_SECONDS * 1000 };
     }
-    if (isRateLimited(`verify:${context.ip}`, 10)) return { ok: false };
+    if (isRateLimited(`verify:${context.scope}`, 10)) return { ok: false };
     if (!(await verifyTurnstileToken(token, context.ip))) return { ok: false };
 
-    const pass = await issuePass(await subjectFor(context.ip));
+    const pass = await issuePass(await subjectFor(context.scope));
     context.setCookie(HUMAN_PASS_COOKIE, pass.value, HUMAN_PASS_TTL_SECONDS);
     return { ok: true, expiresAt: pass.expiresAt };
   } catch (error) {
@@ -130,10 +157,7 @@ export async function handleCropRecommendation(input: GenerateCropRecommendation
     const aiInput = withAiLanguage(input);
     return handleAction(
         'handleCropRecommendation',
-        async (admission) => {
-            await spend(admission, 'advice');
-            return generateCropRecommendations(aiInput);
-        },
+        (admission) => paidCall(admission, 'advice', () => generateCropRecommendations(aiInput)),
         'Failed to get crop recommendations. Please check your connection or try again later.'
     );
 }
@@ -142,10 +166,7 @@ export async function handlePestIdentification(input: IdentifyPestOrDiseaseInput
     const aiInput = withAiLanguage(input);
     return handleAction(
         'handlePestIdentification',
-        async (admission) => {
-            await spend(admission, 'vision');
-            return identifyPestOrDisease(aiInput);
-        },
+        (admission) => paidCall(admission, 'vision', () => identifyPestOrDisease(aiInput)),
         'Failed to identify pest or disease. The AI may be unavailable, or the image may be invalid.'
     );
 }
@@ -238,10 +259,7 @@ export async function handleFollowUpRemedyQuestion(input: FollowUpRemedyQuestion
     const aiInput = withAiLanguage(input);
     return handleAction(
         'handleFollowUpRemedyQuestion',
-        async (admission) => {
-            await spend(admission, 'advice');
-            return followUpRemedyQuestion(aiInput);
-        },
+        (admission) => paidCall(admission, 'advice', () => followUpRemedyQuestion(aiInput)),
         'Failed to get a follow-up answer. The AI may be temporarily unavailable.'
     );
 }
@@ -250,10 +268,7 @@ export async function handleFollowUpCropQuestion(input: FollowUpCropQuestionInpu
     const aiInput = withAiLanguage(input);
     return handleAction(
         'handleFollowUpCropQuestion',
-        async (admission) => {
-            await spend(admission, 'advice');
-            return followUpCropQuestion(aiInput);
-        },
+        (admission) => paidCall(admission, 'advice', () => followUpCropQuestion(aiInput)),
         'Failed to get a follow-up answer. The AI may be temporarily unavailable.'
     );
 }
@@ -262,10 +277,7 @@ export async function handleCompleteRecommendation(input: GenerateCompleteRecomm
     const aiInput = withAiLanguage(input);
     return handleAction(
         'handleCompleteRecommendation',
-        async (admission) => {
-            await spend(admission, 'vision');
-            return generateCompleteRecommendations(aiInput);
-        },
+        (admission) => paidCall(admission, 'vision', () => generateCompleteRecommendations(aiInput)),
         'Failed to get complete recommendations. The AI may be unavailable or the uploaded file may be invalid.'
     );
 }

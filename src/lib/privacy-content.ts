@@ -29,7 +29,7 @@ export const privacyPage = {
       title: 'Processing providers',
       paragraphs: [
         "The app uses Anthropic's Claude models to generate recommendations and explanatory text. If a user uploads a plant image or soil report, that file is sent to Anthropic to generate the answer the app returns. The app itself keeps no copy of uploaded photos or reports.",
-        'The site runs on Cloudflare Workers. To limit abuse and cost, the app stores a daily usage counter against a salted hash of the visitor network address (not the address itself), and briefly caches the generated weather, price, soil, and place answers by location name.',
+        'The site runs on Cloudflare Workers. To limit abuse and cost, the app stores a daily usage counter against a salted hash of the visitor network address (not the address itself; for an IPv6 address, of its network prefix). Counters older than two days are deleted when the service is next used. The generated weather, price, soil, and place answers are cached by location name for at most seven days. A log of each AI call (feature, model, size and cost, with nothing that identifies a visitor or their text) is kept for up to 120 days.',
       ],
     },
     {

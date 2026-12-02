@@ -84,4 +84,21 @@ describe('pricing', () => {
     ).toBe(12_000 * 5 + 8_000 * 25)
     expect(reservationMicroUsd(['claude-haiku-5-5'], 1_500, 900)).toBe(Math.ceil(150 + 450))
   })
+
+  it('reserves every attempt a refusal fallback can bill', () => {
+    const oneAttempt = 12_000 * 5 + 8_000 * 25
+    expect(
+      reservationMicroUsd(['claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8'], 12_000, 8_000, 2)
+    ).toBe(2 * oneAttempt)
+    // A fallback that bills two complete attempts is still inside the hold.
+    const billed = responseCostMicroUsd('claude-opus-5-5', 'claude-opus-5', {
+      input_tokens: 12_000,
+      output_tokens: 8_000,
+      iterations: [
+        { type: 'message', input_tokens: 12_000, output_tokens: 8_000 },
+        { type: 'fallback_message', input_tokens: 12_000, output_tokens: 8_000 },
+      ],
+    })
+    expect(billed).toBeLessThanOrEqual(2 * oneAttempt)
+  })
 })

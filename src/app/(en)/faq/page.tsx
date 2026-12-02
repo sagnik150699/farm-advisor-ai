@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { agentMetaTags } from '@/lib/agent-search';
 import { FAQ_LAST_UPDATED, FAQ_PATH, faqPage } from '@/lib/faq-content';
 import { defaultLanguage } from '@/lib/i18n';
+import { jsonLd } from '@/lib/json-ld';
 import { PRIVACY_PATH } from '@/lib/privacy-content';
 import { COMMERCIAL_LICENSE_PATH, SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -55,7 +56,7 @@ export default function FaqPage() {
     <SiteShell lang={defaultLanguage}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
       />
       <main className="section-shell pb-16 pt-6 md:pb-24 md:pt-10">
         <section className="glass-panel rounded-[2rem] px-6 py-10 md:px-10 md:py-14">

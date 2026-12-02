@@ -1,3 +1,4 @@
+import * as runtime from 'cloudflare:workers';
 import { env } from 'cloudflare:workers';
 
 /**
@@ -24,6 +25,24 @@ export function readEnv(name: string): string | undefined {
   if (typeof bound === 'string' && bound.length > 0) return bound;
   const fromProcess = typeof process !== 'undefined' ? process.env?.[name] : undefined;
   return fromProcess && fromProcess.length > 0 ? fromProcess : undefined;
+}
+
+/**
+ * Lets work that has started run to its end (for up to 30 seconds) even when
+ * the visitor disconnects first. Without it the runtime drops the request's
+ * pending work at that moment, and a model call that was already paid for
+ * would never be written to the budget.
+ */
+export function keepAlive(work: Promise<unknown>): void {
+  const settled = work.then(
+    () => undefined,
+    () => undefined
+  );
+  try {
+    (runtime as { waitUntil?: (promise: Promise<unknown>) => void }).waitUntil?.(settled);
+  } catch {
+    // No request is in progress (module start-up, unit tests): nothing to extend.
+  }
 }
 
 /** The shared D1 database that holds the monthly AI budget, daily quotas and lookup cache. */

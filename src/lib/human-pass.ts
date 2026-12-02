@@ -1,7 +1,9 @@
 import 'server-only';
 
+import { addressScope } from '@/lib/address';
 import { isProduction, readEnv } from '@/lib/cf-env';
 import { guardError } from '@/lib/errors';
+import { SITE_ID } from '@/lib/site';
 
 /**
  * Bot check for the features (never for page views, so crawlers read every
@@ -22,6 +24,14 @@ export const TURNSTILE_ACTION = 'human_pass';
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_TOKEN_LENGTH = 2048;
+
+/** A pass that claims to last longer than one this server issues (plus clock drift) is refused. */
+const CLOCK_DRIFT_SECONDS = 5 * 60;
+
+/** What the signature covers. The site name keeps a pass from being used on the sister site. */
+function signedText(expiresAtSeconds: number, subject: string) {
+  return new TextEncoder().encode(`${SITE_ID}.${expiresAtSeconds}.${subject}`);
+}
 
 const encoder = new TextEncoder();
 
@@ -72,12 +82,13 @@ export function humanCheckEnforced(): boolean {
 }
 
 /**
- * A stable stand-in for the visitor's address in the quota table and the
- * pass, so raw IP addresses are never stored. Salted with a server secret.
+ * A stable stand-in for the visitor in the quota table and the pass, so raw
+ * IP addresses are never stored. Salted with a server secret. Every address
+ * of one IPv6 /64 gives the same subject: see `addressScope`.
  */
 export async function subjectFor(ip: string): Promise<string> {
   const salt = readEnv('HUMAN_PASS_SECRET') ?? 'local-dev';
-  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}|${ip}`));
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}|${addressScope(ip)}`));
   return toHex(digest).slice(0, 32);
 }
 
@@ -92,7 +103,7 @@ export async function issuePass(
   const signature = await crypto.subtle.sign(
     'HMAC',
     await hmacKey(secret),
-    encoder.encode(`${expiresAtSeconds}.${subject}`)
+    signedText(expiresAtSeconds, subject)
   );
   return {
     value: `${expiresAtSeconds}.${toBase64Url(signature)}`,
@@ -115,6 +126,7 @@ export async function isPassValid(
   if (!/^\d{9,12}$/.test(expiresText)) return false;
   const expiresAtSeconds = Number(expiresText);
   if (expiresAtSeconds * 1000 <= now) return false;
+  if (expiresAtSeconds > Math.floor(now / 1000) + HUMAN_PASS_TTL_SECONDS + CLOCK_DRIFT_SECONDS) return false;
 
   const signature = fromBase64Url(cookieValue.slice(separator + 1));
   if (!signature) return false;
@@ -124,7 +136,7 @@ export async function isPassValid(
     'HMAC',
     await hmacKey(secret),
     signature,
-    encoder.encode(`${expiresAtSeconds}.${subject}`)
+    signedText(expiresAtSeconds, subject)
   );
 }
 

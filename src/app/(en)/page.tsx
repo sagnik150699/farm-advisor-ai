@@ -7,6 +7,7 @@ import { defaultLanguage, translations, languages, type Language } from '@/lib/i
 import { getLanguageUrl, getLocalizedHref } from '@/lib/localized-href';
 import { COMMERCIAL_LICENSE_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 import { agentMetaTags } from '@/lib/agent-search';
+import { jsonLd } from '@/lib/json-ld';
 import { SiteShell } from '@/components/site-shell';
 
 export const LANGUAGE_CODES = languages.map((language) => language.value);
@@ -366,7 +367,7 @@ function JsonLd({ lang }: { lang: string }) {
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
         />
       ))}
     </>

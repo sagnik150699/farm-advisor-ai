@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { readLookupCache, writeLookupCache } from '@/lib/guard-store';
+import { SITE_ID } from '@/lib/site';
 
 // TTL cache for server actions whose answers change slowly (weather, market
 // prices, soil type, place names).
@@ -16,6 +17,20 @@ const MAX_ENTRIES = 500;
 
 export const MINUTE = 60 * 1000;
 export const HOUR = 60 * MINUTE;
+
+/**
+ * Raise this when a cached lookup changes shape (a new soil type, a renamed
+ * field): every answer stored under the old number is then ignored.
+ */
+const CACHE_VERSION = 2;
+
+/**
+ * The key an answer is stored under. The sister sites share the store but not
+ * the shape of their answers, so each site reads only what it wrote itself.
+ */
+export function storedKey(key: string): string {
+  return `${SITE_ID}:v${CACHE_VERSION}:${key}`;
+}
 
 /** In-memory layer only. */
 export async function cached<T>(key: string, ttlMs: number, fetcher: () => Promise<T>): Promise<T> {
@@ -38,11 +53,12 @@ export async function cachedShared<T>(
   ttlMs: number,
   fetcher: () => Promise<T>
 ): Promise<T> {
-  return cached(key, ttlMs, async () => {
-    const stored = await readLookupCache<T>(key);
-    if (stored !== undefined) return stored;
+  const stored = storedKey(key);
+  return cached(stored, ttlMs, async () => {
+    const hit = await readLookupCache<T>(stored);
+    if (hit !== undefined) return hit;
     const value = await fetcher();
-    await writeLookupCache(key, value, ttlMs);
+    await writeLookupCache(stored, value, ttlMs);
     return value;
   });
 }

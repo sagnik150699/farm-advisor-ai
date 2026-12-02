@@ -48,6 +48,47 @@ describe('human pass cookie', () => {
     expect(await isPassValid(forged, subject, NOW + 1000)).toBe(false)
   })
 
+  it('rejects a correctly signed pass that claims to last longer than this server allows', async () => {
+    const subject = await subjectFor('203.0.113.7')
+    // Signed with the real secret, but as if issued ten days from now.
+    const farFuture = await issuePass(subject, NOW + 10 * 24 * 60 * 60 * 1000)
+    expect(await isPassValid(farFuture.value, subject, NOW)).toBe(false)
+  })
+
+  it('rejects a pass signed for another site with the same secret', async () => {
+    const subject = await subjectFor('203.0.113.7')
+    const expires = Math.floor(NOW / 1000) + HUMAN_PASS_TTL_SECONDS
+    const sign = async (text: string) => {
+      const key = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode('test-signing-secret'),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+      )
+      const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text)))
+      return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    }
+
+    const otherSite = `${expires}.${await sign(`another-site.${expires}.${subject}`)}`
+    const noSite = `${expires}.${await sign(`${expires}.${subject}`)}`
+    expect(await isPassValid(otherSite, subject, NOW + 1000)).toBe(false)
+    expect(await isPassValid(noSite, subject, NOW + 1000)).toBe(false)
+
+    // The same construction with this site's name is what the server issues.
+    const own = await issuePass(subject, NOW)
+    expect(await isPassValid(own.value, subject, NOW + 1000)).toBe(true)
+  })
+
+  it('treats every address of one IPv6 /64 as the same visitor', async () => {
+    const subject = await subjectFor('2001:db8:12:34::1')
+    expect(await subjectFor('2001:db8:12:34:aaaa:bbbb:cccc:dddd')).toBe(subject)
+    expect(await subjectFor('2001:db8:12:35::1')).not.toBe(subject)
+
+    const pass = await issuePass(subject, NOW)
+    expect(await isPassValid(pass.value, await subjectFor('2001:db8:12:34::2'), NOW + 1000)).toBe(true)
+  })
+
   it('rejects a pass signed with another secret', async () => {
     const subject = await subjectFor('203.0.113.7')
     const pass = await issuePass(subject, NOW)

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { getDb, isProduction, readEnv, type SqlDatabase } from '@/lib/cf-env';
+import { getDb, isProduction, keepAlive, readEnv, type SqlDatabase } from '@/lib/cf-env';
 import { guardError } from '@/lib/errors';
 import { SITE_ID } from '@/lib/site';
 
@@ -61,7 +61,17 @@ export const DAILY_LIMITS = {
 
 export type QuotaBucket = keyof typeof DAILY_LIMITS;
 
+/**
+ * Paid calls one visitor may leave unfinished in a day. A call that is cut
+ * off (the visitor went away and it could not finish in time) keeps its
+ * budget hold for the rest of the month, so a visitor who keeps doing that is
+ * stopped here, long before the holds add up to the monthly budget.
+ */
+const UNFINISHED_CALLS_PER_DAY = 6;
+const UNFINISHED_BUCKET = 'unfinished';
+
 const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
 
 let schemaReady: Promise<void> | null = null;
 
@@ -218,7 +228,54 @@ export async function takeDailyQuota(bucket: QuotaBucket, subject: string): Prom
   }
 
   if (!row) throw guardError('daily_limit');
-  if (Math.random() < 0.02) void prune(db);
+  pruneWhenDue(db);
+}
+
+/**
+ * Marks a paid call as started for this visitor and returns the day the mark
+ * was written under. `finishPaidCall` takes the mark away again; a call that
+ * never finishes leaves it in place.
+ */
+export async function startPaidCall(subject: string): Promise<string | null> {
+  const db = await openStore();
+  if (!db) return null;
+
+  const day = dayKey();
+  let row: { used: number } | null;
+  try {
+    row = await db
+      .prepare(
+        `INSERT INTO daily_quota (day, bucket, subject, used) VALUES (?1, ?2, ?3, 1)
+         ON CONFLICT(day, bucket, subject) DO UPDATE SET used = daily_quota.used + 1
+         WHERE daily_quota.used < ?4
+         RETURNING used`
+      )
+      .bind(day, UNFINISHED_BUCKET, subject, UNFINISHED_CALLS_PER_DAY)
+      .first<{ used: number }>();
+  } catch (error) {
+    console.error('Paid-call mark failed:', error);
+    throw guardError('unavailable');
+  }
+
+  if (!row) throw guardError('daily_limit');
+  return day;
+}
+
+/** Takes away the mark `startPaidCall` set. A failure only leaves the mark, which errs on the strict side. */
+export async function finishPaidCall(subject: string, startedOn: string | null): Promise<void> {
+  const db = getDb();
+  if (!db || !startedOn) return;
+  try {
+    await db
+      .prepare(
+        `UPDATE daily_quota SET used = MAX(0, used - 1)
+          WHERE day = ?1 AND bucket = ?2 AND subject = ?3`
+      )
+      .bind(startedOn, UNFINISHED_BUCKET, subject)
+      .run();
+  } catch (error) {
+    console.error('Paid-call mark could not be cleared:', error);
+  }
 }
 
 /** Cross-instance cache read. A cache problem is never an error for the visitor. */
@@ -250,6 +307,19 @@ export async function writeLookupCache(key: string, value: unknown, ttlMs: numbe
   } catch (error) {
     console.error('Lookup cache write failed:', error);
   }
+}
+
+let lastPruneAt = 0;
+
+/**
+ * Deletes rows that are past their keep time: at most once an hour per Worker
+ * instance, and allowed to finish after the response has gone out.
+ */
+function pruneWhenDue(db: SqlDatabase): void {
+  const now = Date.now();
+  if (now - lastPruneAt < HOUR_MS) return;
+  lastPruneAt = now;
+  keepAlive(prune(db));
 }
 
 async function prune(db: SqlDatabase): Promise<void> {

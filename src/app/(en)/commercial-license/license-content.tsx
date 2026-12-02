@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { jsonLd } from '@/lib/json-ld';
 import {
   Accordion,
   AccordionContent,
@@ -106,7 +107,7 @@ function JsonLd({ lang }: { lang: Language }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
     />
   );
 }

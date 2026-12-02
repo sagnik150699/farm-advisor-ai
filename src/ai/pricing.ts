@@ -101,14 +101,20 @@ export function responseCostMicroUsd(
   return Math.max(topLevel, perAttempt);
 }
 
-/** Worst-case cost of a call that has not been made yet: full output budget, dearest rate. */
+/**
+ * Worst-case cost of a call that has not been made yet. Every attempt the API
+ * may bill for one request (the requested model, then a refusal fallback) is
+ * counted as the whole prompt plus the full output budget at the dearest rate.
+ */
 export function reservationMicroUsd(
   models: readonly string[],
   estimatedInputTokens: number,
-  maxOutputTokens: number
+  maxOutputTokens: number,
+  attempts = 1
 ): number {
   const price = models
     .map((model) => priceFor(model, estimatedInputTokens))
     .reduce((dearest, next) => maxPrice(dearest, next));
-  return Math.ceil(estimatedInputTokens * price.input + maxOutputTokens * price.output);
+  const oneAttempt = estimatedInputTokens * price.input + maxOutputTokens * price.output;
+  return Math.ceil(Math.max(1, attempts) * oneAttempt);
 }

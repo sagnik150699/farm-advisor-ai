@@ -1,3 +1,4 @@
+import { addressScope } from '@/lib/address';
 import { isRateLimited } from '@/lib/rate-limit';
 import {
   COMMERCIAL_LICENSE_PATH,
@@ -319,12 +320,47 @@ const MARKDOWN_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
 };
 
-async function readQuery(request: Request): Promise<string> {
+/** A search question is short. A larger body is refused without being read. */
+const MAX_BODY_BYTES = 8 * 1024;
+
+/** The request body as text, or null when it is larger than `MAX_BODY_BYTES`. */
+async function readBody(request: Request): Promise<string | null> {
+  const declared = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return null;
+  if (!request.body) return '';
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/** The question a request asks, or null when its body is too large to be one. */
+async function readQuery(request: Request): Promise<string | null> {
   const fromUrl = new URL(request.url).searchParams.get('q');
   if (fromUrl !== null) return fromUrl;
   if (request.method === 'GET' || request.method === 'HEAD') return '';
 
-  const body = (await request.text()).slice(0, 4000);
+  const whole = await readBody(request);
+  if (whole === null) return null;
+  const body = whole.slice(0, 4000);
   const contentType = request.headers.get('content-type') ?? '';
   if (contentType.includes('application/json')) {
     try {
@@ -339,7 +375,8 @@ async function readQuery(request: Request): Promise<string> {
 
 /** Answers a search request. Shared by the route handler and the QUERY-method path in middleware. */
 export async function handleAgentSearch(request: Request): Promise<Response> {
-  const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  // Counted per visitor: one address, or the /64 of an IPv6 one.
+  const visitor = addressScope(request.headers.get('cf-connecting-ip') ?? 'unknown');
   if (isRateLimited(`search:${visitor}`, SEARCHES_PER_MINUTE)) {
     return new Response('Too many searches. Please wait a minute and try again.\n', {
       status: 429,
@@ -347,7 +384,14 @@ export async function handleAgentSearch(request: Request): Promise<Response> {
     });
   }
 
-  const query = (await readQuery(request)).trim();
+  const asked = await readQuery(request);
+  if (asked === null) {
+    return new Response('The search question is too long. Send a short question.\n', {
+      status: 413,
+      headers: MARKDOWN_HEADERS,
+    });
+  }
+  const query = asked.trim();
   const body = query ? renderSearchMarkdown(searchSite(query)) : renderSearchHelpMarkdown();
 
   return new Response(request.method === 'HEAD' ? null : body, {

@@ -58,6 +58,20 @@ const TIERS: Record<Tier, TierConfig> = {
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
+/**
+ * Attempts one request can be billed for when the refusal fallback is on: the
+ * requested model, then one retry on the model the API picks for the kind of
+ * refusal. The budget hold is sized for both.
+ */
+const ATTEMPTS_WITH_FALLBACK = 2;
+
+/**
+ * Answers the API gives before any tokens are billed and that are worth one
+ * more try: rate limit, conflict, request timeout, server error, overloaded.
+ */
+const RETRYABLE_STATUS = new Set([408, 409, 429, 500, 502, 503, 504, 529]);
+const RETRY_DELAY_MS = 800;
+
 /** Upper bound used to size the budget hold for one image, whatever its resolution. */
 const IMAGE_TOKEN_BOUND = 10_000;
 /** Covers the system framing and the structured-output schema. */
@@ -78,7 +92,11 @@ function getClient(): Anthropic {
     // Only local runs may point the SDK elsewhere (the end-to-end tests use a
     // stand-in server). Production always talks to Anthropic.
     const baseURL = isProduction ? undefined : readEnv('ANTHROPIC_BASE_URL');
-    client = new Anthropic({ apiKey, maxRetries: 1, ...(baseURL ? { baseURL } : {}) });
+    // The SDK never retries by itself: it would also retry after a timeout or
+    // a dropped connection, when the first attempt may already have been
+    // billed, and the budget would count only one of the two. `run()` retries
+    // the cases that are known to be free.
+    client = new Anthropic({ apiKey, maxRetries: 0, ...(baseURL ? { baseURL } : {}) });
   }
   return client;
 }
@@ -161,15 +179,18 @@ async function run<Schema extends z.ZodType | undefined>(
     options.measuredInputTokens !== undefined
       ? options.measuredInputTokens + OVERHEAD_TOKENS
       : estimateInputTokens(options.system, options.content);
+  const useFallback = config.fallbackModels.length > 0;
   const hold = await holdBudget(
-    reservationMicroUsd([config.model, ...config.fallbackModels], estimatedInput, options.maxTokens)
+    reservationMicroUsd(
+      [config.model, ...config.fallbackModels],
+      estimatedInput,
+      options.maxTokens,
+      useFallback ? ATTEMPTS_WITH_FALLBACK : 1
+    )
   );
 
-  const useFallback = config.fallbackModels.length > 0;
-
-  let response;
-  try {
-    response = await anthropic.beta.messages.parse(
+  const request = () =>
+    anthropic.beta.messages.parse(
       {
         model: config.model,
         max_tokens: options.maxTokens,
@@ -186,14 +207,25 @@ async function run<Schema extends z.ZodType | undefined>(
       },
       { timeout: config.timeoutMs }
     );
-  } catch (error) {
-    // An error that carries an HTTP status was rejected before any tokens were
-    // billed, so the hold is released. A dropped connection or timeout may
-    // have been billed, so there the hold stays.
-    if (error instanceof Anthropic.APIError && typeof error.status === 'number') {
+
+  let response: Awaited<ReturnType<typeof request>>;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      response = await request();
+      break;
+    } catch (error) {
+      // An error that carries an HTTP status was rejected before any tokens
+      // were billed. A dropped connection or a timeout may have been billed:
+      // the hold stays in place and the call is not tried again.
+      const status = error instanceof Anthropic.APIError ? error.status : undefined;
+      if (typeof status !== 'number') throw error;
+      if (attempt === 1 && RETRYABLE_STATUS.has(status)) {
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+        continue;
+      }
       await settleBudget(hold, 0);
+      throw error;
     }
-    throw error;
   }
 
   const usage = response.usage;
