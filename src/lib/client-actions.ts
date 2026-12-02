@@ -12,7 +12,7 @@ type Failure = { success: false; error: string; code?: string; data?: never };
 
 const HUMAN_CHECK_FAILED =
   'We could not confirm you are human. Please check your connection and try again.';
-const NETWORK_FAILED = 'Could not reach the server. Please check your connection and try again.';
+const NETWORK_FAILED = 'Could not reach the server. Please reload the page and try again.';
 
 function guarded<TInput, TResult extends { success: boolean; code?: string }>(
   action: (input: TInput) => Promise<TResult>

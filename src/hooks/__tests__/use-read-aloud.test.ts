@@ -75,6 +75,15 @@ describe('pickVoice', () => {
     expect(pickVoice([voice('uk_UA')], 'uk')?.lang).toBe('uk_UA')
   })
 
+  it('falls back to the closest related voice when the device has none for the language', () => {
+    const voices = [voice('en-US'), voice('it-IT'), voice('es-ES')]
+    expect(pickVoice(voices, 'ro')?.lang).toBe('it-IT')
+    expect(pickVoice(voices, 'ca')?.lang).toBe('es-ES')
+    expect(pickVoice([voice('en-US'), voice('fi-FI')], 'et')?.lang).toBe('fi-FI')
+    // Its own voice always wins over a relative.
+    expect(pickVoice([voice('it-IT'), voice('ro-RO')], 'ro')?.lang).toBe('ro-RO')
+  })
+
   it('returns nothing rather than a voice for an unrelated language', () => {
     const voices = [voice('en-US'), voice('de-DE')]
     expect(pickVoice(voices, 'ga')).toBeUndefined()

@@ -54,7 +54,8 @@ export const privacyPage = {
       title: 'Location-related services',
       paragraphs: [
         "Place suggestions under the location field come from OpenStreetMap Nominatim, which receives the text typed there.",
-        "If the user chooses device location, the browser geolocation API reads the device position with permission. The position is rounded to about one kilometre in the browser before it is sent anywhere: to OpenStreetMap Nominatim to name the place, and to Anthropic's Claude to pick the climate type. The exact position is never sent to this site or to those services. The site caches the climate answer for up to a week under the rounded coordinates and the place name, and keeps nothing else.",
+        "The location, soil type and weather pattern entered in the crop form are saved in the visitor's own browser, so the form is filled in on the next visit. They are not stored on the site's servers, and clearing the browser's site data removes them.",
+        "If the user chooses device location, the browser geolocation API reads the device position with permission; on a later first visit it is read again only if that permission is still granted. The position is rounded to about one kilometre in the browser before it is sent anywhere: to OpenStreetMap Nominatim to name the place, and to Anthropic's Claude to pick the climate type. The exact position is never sent to this site or to those services. The site caches the climate answer for up to a week under the rounded coordinates and the place name, and keeps nothing else.",
       ],
     },
     {

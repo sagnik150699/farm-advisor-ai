@@ -147,15 +147,20 @@ export async function searchPlaces(text: string, languageTag: string): Promise<P
   if (!Array.isArray(results)) return [];
 
   const suggestions: PlaceSuggestion[] = [];
+  const seen = new Set<string>();
   for (const result of results) {
     const latitude = Number(result.lat);
     const longitude = Number(result.lon);
     const label = result.display_name?.trim();
     if (!label || !Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
+    const place = formatPlace(result.address, result.name) || label.split(',').slice(0, 2).join(',').trim();
+    // The list shows the short name, so two results with the same one would look identical.
+    if (seen.has(place.toLowerCase())) continue;
+    seen.add(place.toLowerCase());
     suggestions.push({
       id: result.place_id ?? suggestions.length,
       label,
-      place: formatPlace(result.address, result.name) || label.split(',').slice(0, 2).join(',').trim(),
+      place,
       latitude: roundCoordinate(latitude),
       longitude: roundCoordinate(longitude),
     });

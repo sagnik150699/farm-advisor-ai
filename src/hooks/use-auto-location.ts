@@ -47,6 +47,16 @@ let soilSuggestedFor = '';
 
 const placeKey = (location: string) => location.trim().toLowerCase();
 
+/** Marks a place as already having its soil type, e.g. a form restored from the last visit. */
+export function rememberSoilLocation(location: string): void {
+  soilSuggestedFor = placeKey(location);
+}
+
+interface LocateOptions {
+  /** No error messages: for a fill the visitor did not ask for. */
+  silent?: boolean;
+}
+
 /**
  * Detects the user's location and fills the crop form: the place name, the
  * weather pattern and a suggested soil type.
@@ -87,18 +97,21 @@ export function useAutoLocation(form: UseFormReturn<CropRecFormType>) {
     }
   }, [form, t, toast]);
 
-  const locate = useCallback(async () => {
+  const locate = useCallback(async (options: LocateOptions = {}) => {
+    const { silent = false } = options;
     void trackAnalyticsEvent('geolocation_requested');
 
     if (!navigator.geolocation) {
       void trackAnalyticsEvent('geolocation_failed', {
         reason: 'not_supported',
       });
-      toast({
-        variant: 'destructive',
-        title: t('geolocationNotSupported.title'),
-        description: t('geolocationNotSupported.description'),
-      });
+      if (!silent) {
+        toast({
+          variant: 'destructive',
+          title: t('geolocationNotSupported.title'),
+          description: t('geolocationNotSupported.description'),
+        });
+      }
       return;
     }
 
@@ -120,11 +133,13 @@ export function useAutoLocation(form: UseFormReturn<CropRecFormType>) {
         reason = 'timeout';
       }
       void trackAnalyticsEvent('geolocation_failed', { reason });
-      toast({
-        variant: 'destructive',
-        title: t('geolocationError.title'),
-        description,
-      });
+      if (!silent) {
+        toast({
+          variant: 'destructive',
+          title: t('geolocationError.title'),
+          description,
+        });
+      }
       setLoadingLocation(false);
       return;
     }
@@ -144,6 +159,9 @@ export function useAutoLocation(form: UseFormReturn<CropRecFormType>) {
       });
 
       if (locationResponse.success && locationResponse.data) {
+        // An unprompted fill never replaces what the visitor typed meanwhile.
+        if (silent && form.getValues('location').trim()) return;
+
         const { location, weatherPatterns } = locationResponse.data;
         form.setValue('location', location, { shouldValidate: true });
         form.setValue('weatherPatterns', weatherPatterns, { shouldValidate: true });
@@ -160,22 +178,26 @@ export function useAutoLocation(form: UseFormReturn<CropRecFormType>) {
         void trackAnalyticsEvent('geolocation_failed', {
           reason: 'location_lookup_failed',
         });
-        toast({
-          variant: 'destructive',
-          title: t('error.title'),
-          description: locationResponse.error || t('geolocationError.descriptionApi'),
-        });
+        if (!silent) {
+          toast({
+            variant: 'destructive',
+            title: t('error.title'),
+            description: locationResponse.error || t('geolocationError.descriptionApi'),
+          });
+        }
       }
     } catch (apiError) {
       console.error('Geolocation API error:', apiError);
       void trackAnalyticsEvent('geolocation_failed', {
         reason: 'location_lookup_exception',
       });
-      toast({
-        variant: 'destructive',
-        title: t('error.title'),
-        description: t('geolocationError.descriptionApi'),
-      });
+      if (!silent) {
+        toast({
+          variant: 'destructive',
+          title: t('error.title'),
+          description: t('geolocationError.descriptionApi'),
+        });
+      }
     } finally {
       setLoadingLocation(false);
     }

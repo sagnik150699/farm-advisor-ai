@@ -13,7 +13,8 @@ import {
 } from '@/lib/consent';
 
 /**
- * Cookie notice with equal Accept and Reject buttons. It appears until the
+ * Cookie notice: one short line with equal Accept and Reject buttons, kept
+ * small so it does not cover the page. It appears until the
  * visitor chooses, and again from "Cookie settings" in the footer. Rendered
  * only in the browser, so crawlers and the static HTML never contain it.
  */
@@ -37,25 +38,23 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-labelledby="cookie-consent-title"
-      aria-describedby="cookie-consent-message"
       data-testid="cookie-consent"
-      className="fixed inset-x-0 bottom-0 z-50 p-3 md:p-4"
+      className="fixed inset-x-0 bottom-0 z-50 p-2 md:p-3"
     >
-      <div className="glass-panel mx-auto max-w-3xl rounded-[1.75rem] border border-border bg-background/95 p-4 shadow-xl backdrop-blur md:p-5">
-        <h2 id="cookie-consent-title" className="text-base font-semibold text-foreground">
-          {t('cookieConsent.title')}
-        </h2>
-        <p id="cookie-consent-message" className="mt-1 text-sm leading-6 text-muted-foreground">
-          {t('cookieConsent.message')}{' '}
+      <div className="glass-panel mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-border bg-background/95 px-4 py-2.5 shadow-lg backdrop-blur">
+        {/* One short line: what the choice is about, and where the details are. */}
+        <p id="cookie-consent-title" className="text-sm text-foreground">
+          <span className="font-semibold">{t('cookieConsent.title')}</span>
+          <span className="text-muted-foreground">: Google Analytics. </span>
           <Link href="/privacy" className="font-medium text-primary underline underline-offset-4">
             {t('cookieConsent.privacyLink')}
           </Link>
         </p>
-        <div className="mt-3 flex flex-wrap justify-end gap-2">
-          <Button variant="outline" className="min-w-28" onClick={() => choose('denied')}>
+        <div className="ml-auto flex shrink-0 gap-2">
+          <Button size="sm" variant="outline" onClick={() => choose('denied')}>
             {t('cookieConsent.reject')}
           </Button>
-          <Button className="min-w-28" onClick={() => choose('granted')}>
+          <Button size="sm" onClick={() => choose('granted')}>
             {t('cookieConsent.accept')}
           </Button>
         </div>

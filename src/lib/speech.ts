@@ -36,16 +36,50 @@ function normalizeLang(lang: string): string {
   return lang.toLowerCase().replace('_', '-');
 }
 
-/** Picks the best local voice for `language`, or undefined when the device has none. */
-export function pickVoice(
-  voices: SpeechSynthesisVoice[],
-  language: Language
-): SpeechSynthesisVoice | undefined {
-  const target = normalizeLang(getHtmlLang(language));
+// When a device has no voice for a language, the closest relative it does
+// have still reads the text, with an accent. Free, and better than silence.
+// Each list holds language codes a browser may report, nearest first.
+const RELATED_VOICES: Partial<Record<Language, string[]>> = {
+  ro: ['it', 'es', 'ca', 'pt'],
+  ca: ['es', 'it', 'pt', 'fr'],
+  es: ['ca', 'it', 'pt'],
+  pt: ['es', 'it', 'ca'],
+  it: ['es', 'ca', 'ro'],
+  fr: ['ca', 'it', 'es'],
+  nl: ['af', 'de'],
+  de: ['nl'],
+  da: ['nb', 'no', 'sv'],
+  sv: ['nb', 'no', 'da'],
+  et: ['fi'],
+  fi: ['et'],
+  pl: ['cs', 'sk'],
+  uk: ['bg', 'ru'],
+  bg: ['mk', 'ru', 'uk'],
+};
+
+function findVoice(voices: SpeechSynthesisVoice[], tag: string): SpeechSynthesisVoice | undefined {
+  const target = normalizeLang(tag);
   const primary = target.split('-')[0];
   return (
     voices.find((v) => normalizeLang(v.lang) === target) ||
     voices.find((v) => normalizeLang(v.lang).startsWith(primary + '-')) ||
     voices.find((v) => normalizeLang(v.lang) === primary)
   );
+}
+
+/**
+ * Picks the best local voice for `language`: its own voice, or else the
+ * closest related one. Undefined when the device has neither.
+ */
+export function pickVoice(
+  voices: SpeechSynthesisVoice[],
+  language: Language
+): SpeechSynthesisVoice | undefined {
+  const own = findVoice(voices, getHtmlLang(language));
+  if (own) return own;
+  for (const code of RELATED_VOICES[language] ?? []) {
+    const related = findVoice(voices, code);
+    if (related) return related;
+  }
+  return undefined;
 }

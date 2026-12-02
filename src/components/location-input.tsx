@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { Input } from '@/components/ui/input';
 import { Loader2 } from 'lucide-react';
 import { useI18n } from '@/context/i18n-provider';
@@ -25,9 +26,9 @@ interface LocationInputProps {
 const SEARCH_DELAY_MS = 600;
 
 /**
- * A text input with place suggestions from OpenStreetMap Nominatim.
- * No API key required; places anywhere in the world. Any text is accepted:
- * the suggestions are a help, not a requirement.
+ * A text input with place suggestions from OpenStreetMap Nominatim (a map
+ * database, not AI). No API key required; places anywhere in the world. Any
+ * text is accepted: the suggestions are a help, not a requirement.
  */
 export function LocationInput({
   value,
@@ -47,19 +48,25 @@ export function LocationInput({
   const [open, setOpen] = useState(false);
   // The suggestion highlighted with the arrow keys; -1 for none.
   const [active, setActive] = useState(-1);
+  // Where the list goes on screen. It is drawn at the top level of the page,
+  // so a card that hides its overflow cannot cut it off.
+  const [spot, setSpot] = useState<{ left: number; top: number; width: number } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   // Only the answer to the latest search may update the list.
   const searchIdRef = useRef(0);
 
-  // Close dropdown when clicking outside
+  const listOpen = open && suggestions.length > 0;
+
+  // Close the list when clicking outside the field and the list.
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
+      const target = e.target as Node;
+      if (containerRef.current?.contains(target) || listRef.current?.contains(target)) return;
+      setOpen(false);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
@@ -72,6 +79,22 @@ export function LocationInput({
     },
     []
   );
+
+  // Keep the list under the field while the page scrolls or resizes.
+  useEffect(() => {
+    if (!listOpen) return;
+    const place = () => {
+      const box = inputRef.current?.getBoundingClientRect();
+      if (box) setSpot({ left: box.left, top: box.bottom + 4, width: box.width });
+    };
+    place();
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    return () => {
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+    };
+  }, [listOpen]);
 
   const fetchSuggestions = useCallback(async (query: string) => {
     searchIdRef.current += 1;
@@ -113,8 +136,6 @@ export function LocationInput({
     // Pass the coordinates so upstream can fill in the weather pattern.
     onLocationSelect?.(suggestion.place, suggestion.latitude, suggestion.longitude);
   };
-
-  const listOpen = open && suggestions.length > 0;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!listOpen) return;
@@ -167,32 +188,37 @@ export function LocationInput({
           <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
         )}
       </div>
-      {listOpen && (
-        <ul
-          id={listId}
-          role="listbox"
-          className="absolute z-50 mt-1 w-full rounded-md border border-border bg-popover text-popover-foreground shadow-md overflow-hidden"
-        >
-          {suggestions.map((s, index) => (
-            <li
-              key={`${s.id}-${index}`}
-              id={`${listId}-${index}`}
-              role="option"
-              aria-selected={index === active}
-              className={`cursor-pointer px-3 py-2 text-sm transition-colors line-clamp-1 hover:bg-accent hover:text-accent-foreground ${
-                index === active ? 'bg-accent text-accent-foreground' : ''
-              }`}
-              onMouseDown={(e) => {
-                e.preventDefault(); // prevent input blur before click registers
-                handleSelect(s);
-              }}
-              title={s.label}
-            >
-              {s.label}
-            </li>
-          ))}
-        </ul>
-      )}
+      {listOpen &&
+        spot &&
+        createPortal(
+          <ul
+            ref={listRef}
+            id={listId}
+            role="listbox"
+            style={{ position: 'fixed', left: spot.left, top: spot.top, width: spot.width }}
+            className="z-[60] max-h-64 overflow-y-auto rounded-md border border-border bg-popover py-1 text-popover-foreground shadow-md"
+          >
+            {suggestions.map((s, index) => (
+              <li
+                key={`${s.id}-${index}`}
+                id={`${listId}-${index}`}
+                role="option"
+                aria-selected={index === active}
+                className={`cursor-pointer break-words px-3 py-1.5 text-sm leading-5 transition-colors hover:bg-accent hover:text-accent-foreground ${
+                  index === active ? 'bg-accent text-accent-foreground' : ''
+                }`}
+                onMouseDown={(e) => {
+                  e.preventDefault(); // prevent input blur before click registers
+                  handleSelect(s);
+                }}
+                title={s.label}
+              >
+                {s.place}
+              </li>
+            ))}
+          </ul>,
+          document.body
+        )}
     </div>
   );
 }

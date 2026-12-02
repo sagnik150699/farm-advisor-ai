@@ -415,25 +415,25 @@ function SearchOverview({ lang }: { lang: Language }) {
       </div>
 
       <section
-        className="section-shell py-6 md:py-10"
+        className="section-shell py-4 md:py-6"
         aria-labelledby="overview-title"
       >
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-          <article className="glass-panel rounded-[1.75rem] p-6 md:p-8">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <article className="glass-panel rounded-2xl p-5 md:p-6">
             <span className="section-kicker">{copy.badge}</span>
             <h2
               id="overview-title"
-              className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl"
+              className="mt-3 text-2xl font-semibold text-foreground sm:text-3xl"
             >
               {copy.panelTitle}
             </h2>
-            <p className="mt-4 text-base leading-7 text-foreground/72 sm:text-lg">
+            <p className="mt-3 text-sm leading-6 text-foreground/72 md:text-base">
               {summary}
             </p>
-            <p className="mt-4 text-base leading-7 text-foreground/70">
+            <p className="mt-2 text-sm leading-6 text-foreground/70 md:text-base">
               {copy.description}
             </p>
-            <p className="mt-4 text-base leading-7 text-foreground/70">
+            <p className="mt-2 text-sm leading-6 text-foreground/70 md:text-base">
               {copy.commercialPrompt}
               <Link
                 href={getLocalizedHref('/commercial-license', lang)}
@@ -444,11 +444,11 @@ function SearchOverview({ lang }: { lang: Language }) {
               .
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2 text-sm text-foreground/70">
+            <div className="mt-4 flex flex-wrap gap-2 text-xs text-foreground/70 md:text-sm">
               {featureCards.map((card) => (
                 <span
                   key={card.title}
-                  className="rounded-full border border-primary/15 bg-primary/10 px-3 py-2"
+                  className="rounded-full border border-primary/15 bg-primary/10 px-3 py-1"
                 >
                   {card.title}
                 </span>
@@ -456,14 +456,14 @@ function SearchOverview({ lang }: { lang: Language }) {
             </div>
           </article>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-3 md:grid-cols-2">
             {featureCards.map((card) => (
               <article
                 key={card.title}
-                className="glass-panel rounded-[1.5rem] p-5 md:p-6"
+                className="glass-panel rounded-2xl p-4 md:p-5"
               >
-                <h3 className="text-xl font-semibold text-foreground">{card.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-foreground/70 md:text-base">
+                <h3 className="text-base font-semibold text-foreground md:text-lg">{card.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground/70">
                   {card.description}
                 </p>
               </article>
@@ -473,25 +473,25 @@ function SearchOverview({ lang }: { lang: Language }) {
 
         <article
           id="poly-house-farming"
-          className="glass-panel mt-8 rounded-[1.75rem] p-6 md:p-8"
+          className="glass-panel mt-4 rounded-2xl p-5 md:p-6"
           aria-labelledby="poly-house-farming-title"
         >
           <span className="section-kicker">Polyhouse · Greenhouse · Protected cultivation</span>
           <h2
             id="poly-house-farming-title"
-            className="mt-4 text-2xl font-semibold text-foreground sm:text-3xl"
+            className="mt-3 text-xl font-semibold text-foreground sm:text-2xl"
           >
             {polyHouseTitle}
           </h2>
-          <p className="mt-4 text-base leading-7 text-foreground/72 sm:text-lg">
+          <p className="mt-2 text-sm leading-6 text-foreground/72 md:text-base">
             {polyHouseDescription}
           </p>
           {polyHouseTopicList.length > 0 && (
-            <ul className="mt-5 grid gap-2 text-sm leading-6 text-foreground/75 md:grid-cols-2 md:text-base md:leading-7">
+            <ul className="mt-3 grid gap-2 text-sm leading-6 text-foreground/75 md:grid-cols-2">
               {polyHouseTopicList.map((topic) => (
                 <li
                   key={topic}
-                  className="rounded-2xl border border-primary/10 bg-primary/5 px-4 py-3"
+                  className="rounded-xl border border-primary/10 bg-primary/5 px-3 py-2"
                 >
                   {topic}
                 </li>
